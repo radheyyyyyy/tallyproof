@@ -1,11 +1,26 @@
-# Moving Tickfig to its own domain
+# Tickfig's own address
 
-These are Radhey's steps: each one is in your own accounts, and buying the domain costs money. Nothing here was done for you.
-Below, `tickfig.in` stands for whichever domain you buy (tickfig.in or tickfig.com). About 30 minutes, plus waiting time.
+## Now: tickfig.devs.surf (free, set up on 31 Dec 2026)
 
-The old address, `tallyproof-f3kk.onrender.com`, keeps working the whole time. Render can't rename it (its staff say an
-onrender.com name can't be changed once a service exists), so once step 4 is done the app itself forwards every page at
-the old address to the same page on the new domain. Proof links and sign-in links already sent keep working.
+Done:
+- On devs.surf, the one record for `tickfig.devs.surf` is a CNAME to `tallyproof-f3kk.onrender.com`.
+- In Render, `tickfig.devs.surf` is a custom domain on the tallyproof service (verified, certificate issued).
+- In Render, `TALLYPROOF_BASE_URL` is `https://tickfig.devs.surf`. Sign-in and proof links now use it, and pages opened
+  at the old onrender.com address move to the same page there. The API and `/api/health` answer on both addresses.
+
+Limits of a devs.surf address:
+- devs.surf only allows TXT records for site-ownership codes (google-site-verification and similar). SPF, DMARC and
+  Brevo's own "brevo-code" record can't be added, so Brevo can't send from `@tickfig.devs.surf`. Email stays on the
+  verified Gmail sender until Tickfig has a domain of its own.
+- A CNAME can't sit beside an MX record, so mail to `@tickfig.devs.surf` can't be received either.
+- devs.surf itself is registered until 10 Jan 2027 (Spaceship). If its owner doesn't renew, the address stops working,
+  and because onrender.com pages now forward to it, empty `TALLYPROOF_BASE_URL` in Render to undo the forwarding.
+- Google Search Console can verify it: add a TXT record named @ with the google-site-verification value.
+
+## Later: a domain of your own
+
+The steps below are for when you buy tickfig.in or tickfig.com. Then change `TALLYPROOF_BASE_URL` again, and the old
+addresses (onrender.com) keep forwarding. Remove tickfig.devs.surf from Render only after the new one works.
 
 ## 1. Buy the domain (yours to pay)
 
