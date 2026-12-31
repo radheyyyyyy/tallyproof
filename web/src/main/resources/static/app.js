@@ -91,7 +91,8 @@ async function openCheck(id) {
           await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
   }
   $('files').textContent = c.filesKept ? 'Kept encrypted until ' + when(c.filesDeletedBy) + ', so you can fix a recipe. Then deleted.' : 'Deleted. Results keep only the figures and the cells used.';
-  $('delfiles').classList.toggle('hidden', !c.filesKept);
+  // files are in use until the check finishes, so they can only be deleted afterwards
+  $('delfiles').classList.toggle('hidden', !c.filesKept || c.status === 'QUEUED' || c.status === 'RUNNING');
 }
 
 $('mkproof').addEventListener('click', async () => {

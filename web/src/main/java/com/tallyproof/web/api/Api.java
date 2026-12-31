@@ -165,6 +165,8 @@ public class Api {
     public ResponseEntity<?> deleteFiles(@PathVariable UUID id, HttpServletRequest req) {
         Optional<CheckJob> o = mine(id, req);
         if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
+        if (o.get().status == CheckJob.Status.QUEUED || o.get().status == CheckJob.Status.RUNNING)
+            return err(HttpStatus.CONFLICT, "The files are still being checked. You can delete them once the check finishes.");
         checks.deleteFiles(o.get());
         return ResponseEntity.ok(Map.of("ok", true));
     }

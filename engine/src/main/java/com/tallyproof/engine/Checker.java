@@ -53,7 +53,7 @@ public class Checker {
                 if (covered.contains(i + "|" + f.start)) continue;
                 Result r = new Result();
                 r.figure = f; r.sentenceText = report.sentences.get(i);
-                r.verdict = Result.Verdict.NOT_CHECKED; r.note = "no recipe written for this number";
+                r.verdict = Result.Verdict.NOT_CHECKED; r.note = "the AI didn't say which cells this number comes from";
                 out.add(r);
             }
         }
@@ -64,7 +64,7 @@ public class Checker {
     private void judge(Result r) {
         if (r.recipe == null || r.recipe.isNull()) {
             r.verdict = Result.Verdict.NOT_CHECKED;
-            r.note = "no recipe";
+            r.note = "no cells in the spreadsheets were found for this figure";
             return;
         }
         RecipeRunner run = new RecipeRunner(store);
