@@ -1,0 +1,105 @@
+{
+ "case": "case11",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "7%",
+   "number": "7",
+   "correct": true,
+   "error": null,
+   "true_value": -7.4549998393633725,
+   "kind": "mom",
+   "sentence": "July turnover came in 7% below June."
+  },
+  {
+   "written": "$262,754",
+   "number": "262,754",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 262744.5,
+   "kind": "avg_opex",
+   "sentence": "Operating expenses averaged $262,754 per month."
+  },
+  {
+   "written": "19.2%",
+   "number": "19.2",
+   "correct": true,
+   "error": null,
+   "true_value": 19.162139644093973,
+   "kind": "om_month",
+   "sentence": "July delivered an operating margin of 19.2%."
+  },
+  {
+   "written": "$986.8k",
+   "number": "986.8",
+   "correct": true,
+   "error": null,
+   "true_value": 986779.5,
+   "kind": "median_rev",
+   "sentence": "Revenue in the median month came to $986.8k."
+  },
+  {
+   "written": "$1,104,146",
+   "number": "1,104,146",
+   "correct": true,
+   "error": null,
+   "true_value": 1104146.0,
+   "kind": "best_month",
+   "sentence": "Our peak month of the year generated $1,104,146 in revenue."
+  },
+  {
+   "written": "$950.6k",
+   "number": "950.6",
+   "correct": true,
+   "error": null,
+   "true_value": 950588.0,
+   "kind": "rev_month",
+   "sentence": "For July, revenue amounted to $950.6k."
+  },
+  {
+   "written": "10%",
+   "number": "10",
+   "correct": true,
+   "error": null,
+   "true_value": 9.986540111446889,
+   "kind": "yoy",
+   "sentence": "Annual revenue for 2026 was 10% higher than in 2025."
+  },
+  {
+   "written": "10%",
+   "number": "10",
+   "correct": true,
+   "error": null,
+   "true_value": 10.45034757136274,
+   "kind": "cagr",
+   "sentence": "Looking back to 2021, revenue has grown at a compound annual rate of 10% through 2026."
+  },
+  {
+   "written": "$3.66 million",
+   "number": "3.66",
+   "correct": false,
+   "error": "off",
+   "true_value": 3152934.0,
+   "kind": "opex_year",
+   "sentence": "Operating expenses over the full year reached $3.66 million."
+  },
+  {
+   "written": "$3,047,190",
+   "number": "3,047,190",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 3074190.0,
+   "kind": "range_rev",
+   "sentence": "Revenue across May, June and July added up to $3,047,190."
+  },
+  {
+   "written": "0.2",
+   "number": "0.2",
+   "correct": true,
+   "error": null,
+   "true_value": -0.16665564388561194,
+   "kind": "gm_pp",
+   "sentence": "July's gross margin was 0.2 percentage points lower than June's."
+  }
+ ]
+}

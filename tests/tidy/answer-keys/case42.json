@@ -1,0 +1,69 @@
+{
+  "case" : "case42",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "€7.94",
+    "number" : "7.94",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 7.939145944811667,
+    "kind" : "cps_ch",
+    "sentence" : "Cost per sign-up on Video was €7.94."
+  }, {
+    "written" : "9,531",
+    "number" : "9,531",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9531.0,
+    "kind" : "signups_ch",
+    "sentence" : "Video brought in 9,531 sign-ups."
+  }, {
+    "written" : "€0.49",
+    "number" : "0.49",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.4887376836029392,
+    "kind" : "cpc",
+    "sentence" : "Overall cost per click came to €0.49."
+  }, {
+    "written" : "49.8%",
+    "number" : "49.8",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : -49.64736054712545,
+    "kind" : "signup_mom",
+    "sentence" : "Compared with April, sign-ups in May were down 49.8%."
+  }, {
+    "written" : "€28.8k",
+    "number" : "28.8",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 28483.0,
+    "kind" : "diff_spend",
+    "sentence" : "We spent €28.8k more on Social than on Search."
+  }, {
+    "written" : "13,455",
+    "number" : "13,455",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 13455.23076923077,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "The average Video campaign got 13,455 clicks."
+  }, {
+    "written" : "5.4%",
+    "number" : "5.4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5.448838884505883,
+    "kind" : "conv_ch",
+    "sentence" : "Video turned 5.4% of clicks into sign-ups."
+  }, {
+    "written" : "37",
+    "number" : "37",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 37.0,
+    "kind" : "count",
+    "sentence" : "We ran 37 campaigns in total."
+  } ]
+}

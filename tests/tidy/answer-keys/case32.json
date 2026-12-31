@@ -1,0 +1,93 @@
+{
+  "case" : "case32",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "9.9%",
+    "number" : "9.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9.944306216188469,
+    "kind" : "cagr",
+    "sentence" : "Revenue grew at a compound annual rate of 9.9% from 2021 to 2026."
+  }, {
+    "written" : "€388.8k",
+    "number" : "388.8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 388759.0,
+    "kind" : "avg_opex",
+    "sentence" : "Operating costs averaged €388.8k a month."
+  }, {
+    "written" : "9.2%",
+    "number" : "9.2",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 11.435333295902081,
+    "kind" : "pm_year",
+    "sentence" : "In 2023, the profit margin came to 9.2%."
+  }, {
+    "written" : "5.2",
+    "number" : "5.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5.186259530773832,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin was up 5.2 points in September compared with August."
+  }, {
+    "written" : "€6.19 million",
+    "number" : "6.19",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 6185954.0,
+    "kind" : "range_rev",
+    "sentence" : "Between June and September, revenue totalled €6.19 million."
+  }, {
+    "written" : "11.4%",
+    "number" : "11.4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 11.353801491980043,
+    "kind" : "yoy",
+    "sentence" : "Full-year revenue grew 11.4% from 2025 to 2026."
+  }, {
+    "written" : "€4.32M",
+    "number" : "4.32",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 4665108.0,
+    "kind" : "opex_year",
+    "sentence" : "Full-year operating costs came to €4.32M."
+  }, {
+    "written" : "1%",
+    "number" : "1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -0.931293078421075,
+    "kind" : "mom",
+    "sentence" : "Revenue fell 1% from August to September."
+  }, {
+    "written" : "€1,637,155",
+    "number" : "1,637,155",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1637155.0,
+    "kind" : "best_month",
+    "sentence" : "Revenue peaked at €1,637,155 in a single month."
+  }, {
+    "written" : "€1,518,540",
+    "number" : "1,518,540",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1518540.0,
+    "kind" : "rev_month",
+    "sentence" : "September revenue came in at €1,518,540."
+  }, {
+    "written" : "46.7%",
+    "number" : "46.7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 46.71638547552254,
+    "kind" : "gm_month",
+    "sentence" : "The gross margin for September stood at 46.7%."
+  } ]
+}

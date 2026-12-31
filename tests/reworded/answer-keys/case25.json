@@ -1,0 +1,87 @@
+{
+ "case": "case25",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$23.1k",
+   "number": "23.1",
+   "correct": true,
+   "error": null,
+   "true_value": 23110.94,
+   "kind": "total_sales",
+   "sentence": "Turnover for the second quarter was $23.1k."
+  },
+  {
+   "written": "251",
+   "number": "251",
+   "correct": true,
+   "error": null,
+   "true_value": 251.0,
+   "kind": "new_customers",
+   "sentence": "The June quarter brought in 251 new customers in total."
+  },
+  {
+   "written": "$226.44",
+   "number": "226.44",
+   "correct": true,
+   "error": null,
+   "true_value": 226.4370588235294,
+   "kind": "region_avg",
+   "sentence": "East orders were worth $226.44 on average in Q2."
+  },
+  {
+   "written": "110",
+   "number": "110",
+   "correct": true,
+   "error": null,
+   "true_value": 110.0,
+   "kind": "order_count",
+   "sentence": "The shop took 110 orders during the second quarter."
+  },
+  {
+   "written": "$1,245",
+   "number": "1,245",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 1243.41,
+   "kind": "largest_order",
+   "sentence": "The largest single order placed in Q2 was $1,245."
+  },
+  {
+   "written": "$162.50",
+   "number": "162.50",
+   "correct": false,
+   "error": "off",
+   "true_value": 210.09945454545453,
+   "kind": "avg_order",
+   "sentence": "The average order value in the three months to June was $162.50."
+  },
+  {
+   "written": "11.0%",
+   "number": "11.0",
+   "correct": true,
+   "error": null,
+   "true_value": 11.004655556305224,
+   "kind": "median_change",
+   "sentence": "At $164.52, the median Q2 order was 11.0% higher than in Q1."
+  },
+  {
+   "written": "$164.52",
+   "number": "164.52",
+   "correct": true,
+   "error": null,
+   "true_value": 164.51999999999998,
+   "kind": "median_change",
+   "sentence": "At $164.52, the median Q2 order was 11.0% higher than in Q1."
+  },
+  {
+   "written": "50%",
+   "number": "50",
+   "correct": true,
+   "error": null,
+   "true_value": -50.4930966469428,
+   "kind": "cust_growth",
+   "sentence": "New customers fell 50% from the first quarter to the second."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+{"sentence":2,"text":"111","label":"Q3 orders","recipe":{"op":"count","table":"orders","where":{"quarter":"Q3"}}},
+{"sentence":3,"text":"39.6%","label":"Store share of Q3 orders","recipe":{"op":"share","part":{"op":"count","table":"orders","where":{"quarter":"Q3","channel":"Store"}},"whole":{"op":"count","table":"orders","where":{"quarter":"Q3"}}}},
+{"sentence":5,"text":"$52.03","label":"Q3 sales per new customer","recipe":{"op":"ratio","of":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q3"}},"percent":false}},
+{"sentence":6,"text":"$186.79","label":"Average Q3 South order","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q3","region":"South"}}},
+{"sentence":7,"text":"$266.23","label":"Average Q3 order","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q3"}}},
+{"sentence":8,"text":"5%","label":"Q3 discounts as share of order value","recipe":{"op":"ratio","of":{"op":"sum","table":"orders","column":"discount","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3"}},"percent":true}},
+{"sentence":9,"text":"$2,432","label":"Q3 East sales minus South sales","recipe":{"op":"diff","a":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3","region":"East"}},"b":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3","region":"South"}}}},
+{"sentence":10,"text":"$27,837","label":"Q3 total sales","recipe":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3"}}},
+{"sentence":11,"text":"$1,506","label":"Largest Q3 order","recipe":{"op":"max","table":"orders","column":"order_value","where":{"quarter":"Q3"}}}
+]

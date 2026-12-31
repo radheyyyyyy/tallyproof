@@ -1,0 +1,12 @@
+[
+{"sentence": 2, "text": "€453.13", "label": "June revenue per customer", "recipe": {"op": "ratio", "of": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "June"}}, "to": {"op": "value", "table": "monthly", "column": "customers", "where": {"month": "June"}}, "percent": false}},
+{"sentence": 3, "text": "10.6%", "label": "Revenue growth 2025 to 2026", "recipe": {"op": "pct_change", "from": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2025}}, "to": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2026}}}},
+{"sentence": 5, "text": "€291.9k", "label": "Average monthly opex", "recipe": {"op": "avg", "table": "monthly", "column": "opex"}},
+{"sentence": 6, "text": "10%", "label": "Revenue CAGR 2023 to 2026", "recipe": {"op": "cagr", "from": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2023}}, "to": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2026}}, "years": 3}},
+{"sentence": 7, "text": "€3.44M", "label": "February to April revenue", "recipe": {"op": "sum", "table": "monthly", "column": "revenue", "where": {"month": ["February", "March", "April"]}}},
+{"sentence": 9, "text": "40.3%", "label": "June gross margin", "recipe": {"op": "ratio", "of": {"op": "diff", "a": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "June"}}, "b": {"op": "value", "table": "monthly", "column": "cogs", "where": {"month": "June"}}}, "to": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "June"}}, "percent": true}},
+{"sentence": 10, "text": "3.0%", "label": "Revenue change May to June", "recipe": {"op": "pct_change", "from": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "May"}}, "to": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "June"}}}},
+{"sentence": 11, "text": "€1,262,775", "label": "Best month revenue", "recipe": {"op": "max", "table": "monthly", "column": "revenue"}},
+{"sentence": 12, "text": "€3.50M", "label": "Full-year opex", "recipe": {"op": "sum", "table": "monthly", "column": "opex"}},
+{"sentence": 13, "text": "€12.36 million", "label": "2025 revenue", "recipe": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2025}}}
+]

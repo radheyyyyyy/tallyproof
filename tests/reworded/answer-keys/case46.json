@@ -1,0 +1,87 @@
+{
+ "case": "case46",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac138.60",
+   "number": "138.60",
+   "correct": true,
+   "error": null,
+   "true_value": 138.5977700348432,
+   "kind": "sales_per_new",
+   "sentence": "In Q4, sales came to \u20ac138.60 per new customer."
+  },
+  {
+   "written": "46.4%",
+   "number": "46.4",
+   "correct": false,
+   "error": "off",
+   "true_value": -51.68350168350168,
+   "kind": "cust_growth",
+   "sentence": "The number of new customers dropped 46.4% between Q3 and Q4."
+  },
+  {
+   "written": "26.2%",
+   "number": "26.2",
+   "correct": true,
+   "error": null,
+   "true_value": 26.248823508906458,
+   "kind": "median_change",
+   "sentence": "In Q4, median order value rose 26.2% to \u20ac203.60."
+  },
+  {
+   "written": "\u20ac203.60",
+   "number": "203.60",
+   "correct": false,
+   "error": "off",
+   "true_value": 181.08499999999998,
+   "kind": "median_change",
+   "sentence": "In Q4, median order value rose 26.2% to \u20ac203.60."
+  },
+  {
+   "written": "23.8%",
+   "number": "23.8",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 20.49014570023903,
+   "kind": "region_share",
+   "sentence": "South made up 23.8% of sales in Q4."
+  },
+  {
+   "written": "\u20ac1,422",
+   "number": "1,422",
+   "correct": true,
+   "error": null,
+   "true_value": 1421.51,
+   "kind": "largest_order",
+   "sentence": "The biggest single order in the December quarter was \u20ac1,422."
+  },
+  {
+   "written": "114",
+   "number": "114",
+   "correct": false,
+   "error": "off",
+   "true_value": 146.0,
+   "kind": "order_count",
+   "sentence": "We received 114 orders in Q4."
+  },
+  {
+   "written": "\u20ac272.45",
+   "number": "272.45",
+   "correct": true,
+   "error": null,
+   "true_value": 272.4490410958904,
+   "kind": "avg_order",
+   "sentence": "Q4 orders averaged \u20ac272.45 in value."
+  },
+  {
+   "written": "55.8%",
+   "number": "55.8",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": 55.773570127861205,
+   "kind": "qoq",
+   "sentence": "Total sales slumped 55.8% from Q3 to Q4."
+  }
+ ]
+}

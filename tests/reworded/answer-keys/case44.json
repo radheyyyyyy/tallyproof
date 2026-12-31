@@ -1,0 +1,105 @@
+{
+ "case": "case44",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$1,421,669",
+   "number": "1,421,669",
+   "correct": true,
+   "error": null,
+   "true_value": 1421669.0,
+   "kind": "best_month",
+   "sentence": "The highest monthly revenue was $1,421,669."
+  },
+  {
+   "written": "8%",
+   "number": "8",
+   "correct": true,
+   "error": null,
+   "true_value": 7.959378059946485,
+   "kind": "pm_year",
+   "sentence": "For 2025, the profit margin was 8%."
+  },
+  {
+   "written": "$645.39",
+   "number": "645.39",
+   "correct": true,
+   "error": null,
+   "true_value": 645.3880597014926,
+   "kind": "rev_per_cust",
+   "sentence": "December turnover per customer came to $645.39."
+  },
+  {
+   "written": "$1.05 million",
+   "number": "1.05",
+   "correct": false,
+   "error": "off",
+   "true_value": 1297230.0,
+   "kind": "rev_month",
+   "sentence": "Revenue for December amounted to $1.05 million."
+  },
+  {
+   "written": "44.1%",
+   "number": "44.1",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 9.570840200534514,
+   "kind": "cagr",
+   "sentence": "From 2022 to 2026, revenue grew at a compound annual rate of 44.1%."
+  },
+  {
+   "written": "5.6%",
+   "number": "5.6",
+   "correct": true,
+   "error": null,
+   "true_value": 5.56400786082272,
+   "kind": "yoy",
+   "sentence": "Revenue for the full year rose 5.6% between 2025 and 2026."
+  },
+  {
+   "written": "$1,601,752",
+   "number": "1,601,752",
+   "correct": false,
+   "error": "off",
+   "true_value": 1307795.0,
+   "kind": "median_rev",
+   "sentence": "Median monthly revenue came to $1,601,752."
+  },
+  {
+   "written": "15.7%",
+   "number": "15.7",
+   "correct": true,
+   "error": null,
+   "true_value": 15.655666304356204,
+   "kind": "om_month",
+   "sentence": "The operating margin for December was 15.7%."
+  },
+  {
+   "written": "$421,543",
+   "number": "421,543",
+   "correct": false,
+   "error": "off",
+   "true_value": 355813.0,
+   "kind": "avg_opex",
+   "sentence": "On average, operating expenses ran at $421,543 a month."
+  },
+  {
+   "written": "$14.91M",
+   "number": "14.91",
+   "correct": true,
+   "error": null,
+   "true_value": 14912434.0,
+   "kind": "rev_year",
+   "sentence": "Revenue in 2025 reached $14.91M."
+  },
+  {
+   "written": "15.7%",
+   "number": "15.7",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 38.642337904612134,
+   "kind": "gm_month",
+   "sentence": "In December, the gross margin came in at 15.7%."
+  }
+ ]
+}

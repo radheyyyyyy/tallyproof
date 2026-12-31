@@ -1,0 +1,14 @@
+[
+{"sentence": 2, "text": "$1,320", "label": "Largest Q3 order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+{"sentence": 3, "text": "4.2%", "label": "Q3 discounts as share of sales", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "discount", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "percent": true}},
+{"sentence": 5, "text": "33.9%", "label": "Sales change Q2 to Q3", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}, "to": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}}},
+{"sentence": 6, "text": "38.1%", "label": "Store share of Q3 orders", "recipe": {"op": "share", "part": {"op": "count", "table": "orders", "where": {"quarter": "Q3", "channel": "Store"}}, "whole": {"op": "count", "table": "orders", "where": {"quarter": "Q3"}}}},
+{"sentence": 7, "text": "$63.74", "label": "Q3 sales per new customer", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}, "percent": false}},
+{"sentence": 8, "text": "$246.47", "label": "Q3 average order value", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+{"sentence": 10, "text": "406", "label": "Q3 new customers", "recipe": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}},
+{"sentence": 11, "text": "105", "label": "Q3 order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q3"}}},
+{"sentence": 12, "text": "$1,135", "label": "Q3 North sales minus West sales", "recipe": {"op": "diff", "a": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3", "region": "North"}}, "b": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3", "region": "West"}}}},
+{"sentence": 13, "text": "92.3%", "label": "Median order value change Q2 to Q3", "recipe": {"op": "pct_change", "from": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}, "to": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}}},
+{"sentence": 13, "text": "$167.85", "label": "Q3 median order value", "recipe": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+{"sentence": 14, "text": "$52.9k", "label": "Q3 total sales", "recipe": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}}
+]

@@ -1,0 +1,96 @@
+{
+ "case": "case49",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac66.41",
+   "number": "66.41",
+   "correct": true,
+   "error": null,
+   "true_value": 66.40532066508314,
+   "kind": "sales_per_new",
+   "sentence": "Q2 sales per new customer were \u20ac66.41."
+  },
+  {
+   "written": "5%",
+   "number": "5",
+   "correct": true,
+   "error": null,
+   "true_value": 4.637648131267106,
+   "kind": "median_change",
+   "sentence": "In Q2, median order value increased 5% to \u20ac137.75."
+  },
+  {
+   "written": "\u20ac137.75",
+   "number": "137.75",
+   "correct": true,
+   "error": null,
+   "true_value": 137.745,
+   "kind": "median_change",
+   "sentence": "In Q2, median order value increased 5% to \u20ac137.75."
+  },
+  {
+   "written": "7.3%",
+   "number": "7.3",
+   "correct": true,
+   "error": null,
+   "true_value": -7.2501848749866955,
+   "kind": "qoq",
+   "sentence": "Q2 sales were 7.3% lower than in Q1."
+  },
+  {
+   "written": "4.5%",
+   "number": "4.5",
+   "correct": true,
+   "error": null,
+   "true_value": 4.453074475330369,
+   "kind": "discount_share",
+   "sentence": "Discounts made up 4.5% of order value in Q2."
+  },
+  {
+   "written": "421",
+   "number": "421",
+   "correct": true,
+   "error": null,
+   "true_value": 421.0,
+   "kind": "new_customers",
+   "sentence": "In total, Q2 brought in 421 new customers."
+  },
+  {
+   "written": "16.4%",
+   "number": "16.4",
+   "correct": false,
+   "error": "wrong_segment",
+   "true_value": 42.23633455236395,
+   "kind": "region_share",
+   "sentence": "West accounted for 16.4% of Q2 sales."
+  },
+  {
+   "written": "38",
+   "number": "38",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 40.0,
+   "kind": "product_count",
+   "sentence": "There were 38 orders for Pro in Q2."
+  },
+  {
+   "written": "136",
+   "number": "136",
+   "correct": true,
+   "error": null,
+   "true_value": 136.0,
+   "kind": "order_count",
+   "sentence": "We handled 136 orders over the quarter to June."
+  },
+  {
+   "written": "\u20ac137.75",
+   "number": "137.75",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 205.5635294117647,
+   "kind": "avg_order",
+   "sentence": "The average Q2 order was worth \u20ac137.75."
+  }
+ ]
+}

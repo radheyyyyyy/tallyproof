@@ -1,0 +1,96 @@
+{
+ "case": "case26",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac453.13",
+   "number": "453.13",
+   "correct": true,
+   "error": null,
+   "true_value": 453.1330028913672,
+   "kind": "rev_per_cust",
+   "sentence": "In June, turnover per customer came to \u20ac453.13."
+  },
+  {
+   "written": "10.6%",
+   "number": "10.6",
+   "correct": true,
+   "error": null,
+   "true_value": 10.644523970641188,
+   "kind": "yoy",
+   "sentence": "Full-year takings for 2026 rose 10.6% compared with the prior year, 2025."
+  },
+  {
+   "written": "\u20ac291.9k",
+   "number": "291.9",
+   "correct": true,
+   "error": null,
+   "true_value": 291891.1666666667,
+   "kind": "avg_opex",
+   "sentence": "On a monthly basis, operating expenses averaged \u20ac291.9k."
+  },
+  {
+   "written": "10%",
+   "number": "10",
+   "correct": true,
+   "error": null,
+   "true_value": 9.755899390819845,
+   "kind": "cagr",
+   "sentence": "Turnover has compounded at an annual rate of 10% over the period from 2023 to 2026."
+  },
+  {
+   "written": "\u20ac3.44M",
+   "number": "3.44",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 3469600.0,
+   "kind": "range_rev",
+   "sentence": "Combined revenue for the February-to-April period amounted to \u20ac3.44M."
+  },
+  {
+   "written": "40.3%",
+   "number": "40.3",
+   "correct": true,
+   "error": null,
+   "true_value": 40.28513219724074,
+   "kind": "gm_month",
+   "sentence": "June closed with a gross margin of 40.3%."
+  },
+  {
+   "written": "3.0%",
+   "number": "3.0",
+   "correct": false,
+   "error": "off",
+   "true_value": -3.827659755395166,
+   "kind": "mom",
+   "sentence": "June turnover slipped 3.0% versus May."
+  },
+  {
+   "written": "\u20ac1,262,775",
+   "number": "1,262,775",
+   "correct": true,
+   "error": null,
+   "true_value": 1262775.0,
+   "kind": "best_month",
+   "sentence": "Our strongest single month delivered revenue of \u20ac1,262,775."
+  },
+  {
+   "written": "\u20ac3.50M",
+   "number": "3.50",
+   "correct": true,
+   "error": null,
+   "true_value": 3502694.0,
+   "kind": "opex_year",
+   "sentence": "Operating expenses for the full year amounted to \u20ac3.50M."
+  },
+  {
+   "written": "\u20ac12.36 million",
+   "number": "12.36",
+   "correct": true,
+   "error": null,
+   "true_value": 12355677.0,
+   "kind": "rev_year",
+   "sentence": "In 2025, the business recorded revenue of \u20ac12.36 million."
+  }
+ ]
+}

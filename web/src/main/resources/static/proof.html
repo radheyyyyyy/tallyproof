@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proof of checked figures · Tallyproof</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><a class="brand" href="/">Tally<span>proof</span></a><a href="/">Check your own report free</a></header>
+<main>
+  <div id="gone" class="card hidden"><h2>This proof isn't available</h2><p id="gonemsg"></p></div>
+  <div id="page" class="hidden">
+    <p class="hint">Proof of checked figures</p>
+    <h1 id="title"></h1>
+    <p id="summary" class="lead"></p>
+    <div class="counts" id="counts"></div>
+    <p id="sig"></p>
+    <div class="card"><h2>Every figure</h2><div id="figs"></div></div>
+    <div class="card">
+      <h2>Is this the same file you have?</h2>
+      <p class="hint">Pick your copy of the report or a spreadsheet. Your browser works out its fingerprint (SHA-256) and compares it with the one checked. The file never leaves your computer.</p>
+      <input type="file" id="mine">
+      <div class="msg" id="hashmsg"></div>
+      <div id="prints" class="detail"></div>
+    </div>
+    <div class="card">
+      <h2>Check this proof yourself</h2>
+      <p class="hint">The record below was signed by the Tallyproof server with an Ed25519 key. Download it and verify it with the open-source engine (<span class="mono">java -jar tallyproof.jar verify proof.json</span>) or any Ed25519 tool.</p>
+      <button class="quiet" id="dl">Download the signed proof</button>
+    </div>
+  </div>
+</main>
+<footer>Made with Tallyproof. <a href="/">Check your own report</a>.</footer>
+<script src="/common.js"></script>
+<script src="/proof.js"></script>
+</body>
+</html>

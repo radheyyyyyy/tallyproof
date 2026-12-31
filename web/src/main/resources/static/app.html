@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My checks · Tallyproof</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><a class="brand" href="/app.html">Tally<span>proof</span></a>
+  <div class="row"><span class="hint" id="who"></span><button class="quiet" id="logout">Sign out</button></div></header>
+<main>
+  <div id="home">
+    <div class="card">
+      <h2>Check a report</h2>
+      <p class="hint" id="usage"></p>
+      <form id="upload">
+        <label for="report">Report (.pdf, .docx, .txt or .md)</label>
+        <input type="file" id="report" accept=".pdf,.docx,.txt,.md" required>
+        <label for="sheets">Source spreadsheets (.xlsx or .csv, 1 to 5)</label>
+        <input type="file" id="sheets" accept=".xlsx,.csv" multiple required>
+        <p class="hint">Each sheet becomes a table. The first row must hold the column names.</p>
+        <button type="submit" id="send">Check figures</button>
+        <div class="msg" id="umsg"></div>
+      </form>
+    </div>
+    <div class="card"><h2>My checks</h2><ul class="list" id="checks"></ul></div>
+  </div>
+
+  <div id="one" class="hidden">
+    <p><a href="/app.html" id="back">← All checks</a></p>
+    <h1 id="title"></h1>
+    <p class="hint" id="meta"></p>
+    <div class="counts" id="counts"></div>
+    <div class="card" id="proofs">
+      <h2>Share a proof link</h2>
+      <p class="hint">Anyone with the link can see which figures match. Links expire after 90 days, and you can turn one off at any time.</p>
+      <div class="row">
+        <label class="row"><input type="checkbox" id="shownums"> Show the numbers (unticked: only the marks and how each was checked)</label>
+      </div>
+      <button id="mkproof">Make a proof link</button>
+      <div class="msg" id="pmsg"></div>
+      <ul class="list" id="links"></ul>
+    </div>
+    <div class="card"><h2>Every figure</h2><div id="figs"></div></div>
+    <div class="card" id="filesbox"><h2>Your files</h2><p class="hint" id="files"></p><button class="danger" id="delfiles">Delete my files now</button></div>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

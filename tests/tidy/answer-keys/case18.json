@@ -1,0 +1,85 @@
+{
+  "case" : "case18",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "36",
+    "number" : "36",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 36.0,
+    "kind" : "count",
+    "sentence" : "We ran 36 campaigns in total."
+  }, {
+    "written" : "1.2",
+    "number" : "1.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1.2048169141405567,
+    "kind" : "conv_pp",
+    "sentence" : "Overall conversion was up 1.2 percentage points in June compared with May."
+  }, {
+    "written" : "23.6%",
+    "number" : "23.6",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 23.600449251973657,
+    "kind" : "share_ch",
+    "sentence" : "Social took 23.6% of total spend."
+  }, {
+    "written" : "$183.3k",
+    "number" : "183.3",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 183416.0,
+    "kind" : "spend_total",
+    "sentence" : "Total ad spend from January to June came to $183.3k."
+  }, {
+    "written" : "$8,960",
+    "number" : "8,960",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8960.0,
+    "kind" : "max_spend",
+    "sentence" : "Our biggest single campaign spent $8,960."
+  }, {
+    "written" : "153.9%",
+    "number" : "153.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 153.9344262295082,
+    "kind" : "signup_mom",
+    "sentence" : "Compared with May, sign-ups in June were up 153.9%."
+  }, {
+    "written" : "772",
+    "number" : "772",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 772.0,
+    "kind" : "signups_ch",
+    "sentence" : "Social campaigns produced 772 sign-ups in total."
+  }, {
+    "written" : "$56.06",
+    "number" : "56.06",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 56.07124352331606,
+    "kind" : "cps_ch",
+    "sentence" : "Cost per sign-up on Social was $56.06."
+  }, {
+    "written" : "53,660",
+    "number" : "53,660",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 53660.0,
+    "kind" : "clicks_month",
+    "sentence" : "Campaigns in June drew 53,660 clicks."
+  }, {
+    "written" : "7,585",
+    "number" : "7,585",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 7587.5,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "The average Social campaign got 7,585 clicks."
+  } ]
+}

@@ -1,0 +1,105 @@
+{
+ "case": "case29",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$4.76 million",
+   "number": "4.76",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 4665994.0,
+   "kind": "opex_year",
+   "sentence": "Total operating expenses for the year came to $4.76 million."
+  },
+  {
+   "written": "11%",
+   "number": "11",
+   "correct": true,
+   "error": null,
+   "true_value": 10.930843032424638,
+   "kind": "yoy",
+   "sentence": "Revenue in 2026 increased by 11% over 2025."
+  },
+  {
+   "written": "$739.84",
+   "number": "739.84",
+   "correct": true,
+   "error": null,
+   "true_value": 739.8410232983098,
+   "kind": "rev_per_cust",
+   "sentence": "August turnover per customer was $739.84."
+  },
+  {
+   "written": "$1.58 million",
+   "number": "1.58",
+   "correct": true,
+   "error": null,
+   "true_value": 1578484.0,
+   "kind": "median_rev",
+   "sentence": "In the median month, revenue came in at $1.58 million."
+  },
+  {
+   "written": "1.2",
+   "number": "1.2",
+   "correct": true,
+   "error": null,
+   "true_value": 1.2398209234090842,
+   "kind": "gm_pp",
+   "sentence": "August's gross margin improved by 1.2 points on July."
+  },
+  {
+   "written": "$388.8k",
+   "number": "388.8",
+   "correct": true,
+   "error": null,
+   "true_value": 388832.8333333333,
+   "kind": "avg_opex",
+   "sentence": "Monthly operating expenses averaged $388.8k."
+  },
+  {
+   "written": "6.3%",
+   "number": "6.3",
+   "correct": true,
+   "error": null,
+   "true_value": 6.3261627970402285,
+   "kind": "pm_year",
+   "sentence": "The profit margin for 2025 stood at 6.3%."
+  },
+  {
+   "written": "2%",
+   "number": "2",
+   "correct": true,
+   "error": null,
+   "true_value": 1.8438025093825148,
+   "kind": "mom",
+   "sentence": "August revenue rose 2% month on month from July."
+  },
+  {
+   "written": "$16,863,178",
+   "number": "16,863,178",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 16683178.0,
+   "kind": "rev_year",
+   "sentence": "Revenue for 2025 came to $16,863,178."
+  },
+  {
+   "written": "43.1%",
+   "number": "43.1",
+   "correct": true,
+   "error": null,
+   "true_value": 43.13256091958565,
+   "kind": "gm_month",
+   "sentence": "For August, the gross margin was 43.1%."
+  },
+  {
+   "written": "20%",
+   "number": "20",
+   "correct": true,
+   "error": null,
+   "true_value": 19.596458686320325,
+   "kind": "om_month",
+   "sentence": "August's operating margin came in at 20%."
+  }
+ ]
+}

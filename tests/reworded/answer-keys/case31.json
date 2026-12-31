@@ -1,0 +1,87 @@
+{
+ "case": "case31",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac48.14",
+   "number": "48.14",
+   "correct": true,
+   "error": null,
+   "true_value": 48.14081128747795,
+   "kind": "sales_per_new",
+   "sentence": "In Q4, sales per new customer worked out at \u20ac48.14."
+  },
+  {
+   "written": "3.7%",
+   "number": "3.7",
+   "correct": false,
+   "error": "off",
+   "true_value": 4.719693550372511,
+   "kind": "discount_share",
+   "sentence": "Q4 discounts amounted to 3.7% of sales."
+  },
+  {
+   "written": "28",
+   "number": "28",
+   "correct": true,
+   "error": null,
+   "true_value": 28.0,
+   "kind": "product_count",
+   "sentence": "Pro accounted for 28 orders in the quarter to December."
+  },
+  {
+   "written": "\u20ac1,628",
+   "number": "1,628",
+   "correct": true,
+   "error": null,
+   "true_value": 1627.53,
+   "kind": "largest_order",
+   "sentence": "Q4's largest order was worth \u20ac1,628."
+  },
+  {
+   "written": "\u20ac259.79",
+   "number": "259.79",
+   "correct": true,
+   "error": null,
+   "true_value": 259.7910344827586,
+   "kind": "region_avg",
+   "sentence": "East orders averaged \u20ac259.79 in the October-to-December quarter."
+  },
+  {
+   "written": "\u20ac1,074",
+   "number": "1,074",
+   "correct": false,
+   "error": "off",
+   "true_value": 963.6500000000005,
+   "kind": "region_gap",
+   "sentence": "In Q4, East sales outpaced West sales by \u20ac1,074."
+  },
+  {
+   "written": "2.0%",
+   "number": "2.0",
+   "correct": true,
+   "error": null,
+   "true_value": 1.9784172661870503,
+   "kind": "cust_growth",
+   "sentence": "The number of new customers grew 2.0% quarter on quarter, from Q3 to Q4."
+  },
+  {
+   "written": "65.3%",
+   "number": "65.3",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 65.56630165454399,
+   "kind": "median_change",
+   "sentence": "Q4's median order of \u20ac207.14 was 65.3% higher than in Q3."
+  },
+  {
+   "written": "\u20ac207.14",
+   "number": "207.14",
+   "correct": true,
+   "error": null,
+   "true_value": 207.14,
+   "kind": "median_change",
+   "sentence": "Q4's median order of \u20ac207.14 was 65.3% higher than in Q3."
+  }
+ ]
+}

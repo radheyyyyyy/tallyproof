@@ -1,0 +1,12 @@
+[
+{"sentence":2,"text":"€66.41","label":"Q2 sales per new customer","recipe":{"op":"ratio","of":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q2"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q2"}},"percent":false}},
+{"sentence":3,"text":"5%","label":"median order value change Q1 to Q2","recipe":{"op":"pct_change","from":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q1"}},"to":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q2"}}}},
+{"sentence":3,"text":"€137.75","label":"Q2 median order value","recipe":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q2"}}},
+{"sentence":4,"text":"7.3%","label":"sales change Q1 to Q2","recipe":{"op":"pct_change","from":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q1"}},"to":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q2"}}}},
+{"sentence":5,"text":"4.5%","label":"Q2 discounts as share of order value","recipe":{"op":"share","part":{"op":"sum","table":"orders","column":"discount","where":{"quarter":"Q2"}},"whole":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q2"}}}},
+{"sentence":6,"text":"421","label":"Q2 new customers","recipe":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q2"}}},
+{"sentence":7,"text":"16.4%","label":"West share of Q2 sales","recipe":{"op":"share","part":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q2","region":"West"}},"whole":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q2"}}}},
+{"sentence":9,"text":"38","label":"Q2 Pro orders","recipe":{"op":"count","table":"orders","where":{"quarter":"Q2","product":"Pro"}}},
+{"sentence":10,"text":"136","label":"Q2 order count","recipe":{"op":"count","table":"orders","where":{"quarter":"Q2"}}},
+{"sentence":11,"text":"€137.75","label":"average Q2 order value","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q2"}}}
+]

@@ -1,0 +1,85 @@
+{
+  "case" : "case15",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "220.5%",
+    "number" : "220.5",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : 220.5493387589013,
+    "kind" : "signup_mom",
+    "sentence" : "Compared with February, sign-ups in March were down 220.5%."
+  }, {
+    "written" : "7.5",
+    "number" : "7.5",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 0.18401698120727783,
+    "kind" : "conv_pp",
+    "sentence" : "Overall conversion was up 7.5 percentage points in March compared with February."
+  }, {
+    "written" : "8,810",
+    "number" : "8,810",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8810.375,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "The average Email campaign got 8,810 clicks."
+  }, {
+    "written" : "4.5%",
+    "number" : "4.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.541520650369593,
+    "kind" : "conv_ch",
+    "sentence" : "Email turned 4.5% of clicks into sign-ups."
+  }, {
+    "written" : "$5,010",
+    "number" : "5,010",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5010.0,
+    "kind" : "median_spend",
+    "sentence" : "The median campaign spent $5,010."
+  }, {
+    "written" : "6,402",
+    "number" : "6,402",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 6402.0,
+    "kind" : "signups_ch",
+    "sentence" : "Email campaigns produced 6,402 sign-ups in total."
+  }, {
+    "written" : "43",
+    "number" : "43",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 52.0,
+    "kind" : "count",
+    "sentence" : "We ran 43 campaigns in total."
+  }, {
+    "written" : "32.3%",
+    "number" : "32.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 32.29915410454684,
+    "kind" : "share_ch",
+    "sentence" : "Email's share of ad spend was 32.3%."
+  }, {
+    "written" : "127,366",
+    "number" : "127,366",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 120003.0,
+    "kind" : "clicks_month",
+    "sentence" : "Campaigns in March drew 127,366 clicks."
+  }, {
+    "written" : "$8,891",
+    "number" : "8,891",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8891.0,
+    "kind" : "max_spend",
+    "sentence" : "Our biggest single campaign spent $8,891."
+  } ]
+}

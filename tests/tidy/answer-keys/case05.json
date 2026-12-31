@@ -1,0 +1,77 @@
+{
+  "case" : "case05",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "6.3",
+    "number" : "6.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -6.277067764890667,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin narrowed by 6.3 percentage points from April to May."
+  }, {
+    "written" : "9.0%",
+    "number" : "9.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8.965911564691066,
+    "kind" : "cagr",
+    "sentence" : "From 2023 to 2026, revenue grew at 9.0% a year, compounded."
+  }, {
+    "written" : "€1,120,465",
+    "number" : "1,120,465",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1120464.5,
+    "kind" : "median_rev",
+    "sentence" : "Median monthly revenue for the year was €1,120,465."
+  }, {
+    "written" : "€315.9k",
+    "number" : "315.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 315930.1666666667,
+    "kind" : "avg_opex",
+    "sentence" : "Average monthly operating costs were €315.9k."
+  }, {
+    "written" : "39.2%",
+    "number" : "39.2",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 38.970910234022796,
+    "kind" : "gm_month",
+    "sentence" : "The gross margin for May stood at 39.2%."
+  }, {
+    "written" : "€3,791,162",
+    "number" : "3,791,162",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 3791162.0,
+    "kind" : "opex_year",
+    "sentence" : "Full-year operating costs came to €3,791,162."
+  }, {
+    "written" : "€6.80M",
+    "number" : "6.80",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 6775796.0,
+    "kind" : "range_rev",
+    "sentence" : "Revenue from April to September added up to €6.80M."
+  }, {
+    "written" : "9%",
+    "number" : "9",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 6.336915491559612,
+    "kind" : "pm_year",
+    "sentence" : "In 2026, the profit margin came to 9%."
+  }, {
+    "written" : "€15.67 million",
+    "number" : "15.67",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1.3408211E7,
+    "kind" : "rev_year",
+    "sentence" : "Revenue for 2026 was €15.67 million."
+  } ]
+}

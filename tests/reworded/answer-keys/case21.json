@@ -1,0 +1,78 @@
+{
+ "case": "case21",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "0.3",
+   "number": "0.3",
+   "correct": true,
+   "error": null,
+   "true_value": -0.2904065728881493,
+   "kind": "conv_pp",
+   "sentence": "Blended conversion slipped 0.3 percentage points between February and March."
+  },
+  {
+   "written": "\u20ac9.05",
+   "number": "9.05",
+   "correct": true,
+   "error": null,
+   "true_value": 9.049360146252285,
+   "kind": "cps_ch",
+   "sentence": "Email registrations cost \u20ac9.05 each."
+  },
+  {
+   "written": "42",
+   "number": "42",
+   "correct": true,
+   "error": null,
+   "true_value": 42.0,
+   "kind": "count",
+   "sentence": "Between January and June, we ran 42 campaigns in total."
+  },
+  {
+   "written": "\u20ac5,033",
+   "number": "5,033",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 4736.5,
+   "kind": "median_spend",
+   "sentence": "The median spend per campaign came to \u20ac5,033."
+  },
+  {
+   "written": "5%",
+   "number": "5",
+   "correct": true,
+   "error": null,
+   "true_value": 5.078016210233156,
+   "kind": "conv_ch",
+   "sentence": "Email's conversion rate from click to sign-up was 5%."
+  },
+  {
+   "written": "13,826",
+   "number": "13,826",
+   "correct": false,
+   "error": "off",
+   "true_value": 12730.454545454546,
+   "kind": "avg_clicks_ch",
+   "sentence": "On average, an Email campaign attracted 13,826 clicks."
+  },
+  {
+   "written": "\u20ac0.50",
+   "number": "0.50",
+   "correct": true,
+   "error": null,
+   "true_value": 0.5046592637336663,
+   "kind": "cpc",
+   "sentence": "Blended cost per click was \u20ac0.50."
+  },
+  {
+   "written": "4,817",
+   "number": "4,817",
+   "correct": false,
+   "error": "wrong_segment",
+   "true_value": 7111.0,
+   "kind": "signups_ch",
+   "sentence": "Email generated 4,817 registrations."
+  }
+ ]
+}

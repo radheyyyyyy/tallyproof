@@ -1,0 +1,210 @@
+package com.tallyproof.recipe;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.tallyproof.io.SheetStore;
+
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.*;
+
+/**
+ * Runs a recipe against the loaded sheets. A recipe is a small JSON tree built only from the
+ * allowed operations below; table and column names are checked against the sheet map, and every
+ * value goes into the query as a parameter, so text inside a file can never become a command.
+ *
+ * Leaf ops  : sum, avg, median, min, max, count, count_distinct, value  {table, column, where}
+ * Combining : ratio{of,to,percent?}, share{part,whole}, pct_change{from,to}, pp_change{from,to},
+ *             diff{a,b}, add{items:[...]}, cagr{from,to,years}
+ */
+public class RecipeRunner {
+    public static final Set<String> LEAF = Set.of("sum", "avg", "median", "min", "max", "count", "count_distinct", "value");
+    public static final Set<String> COMBINE = Set.of("ratio", "share", "pct_change", "pp_change", "diff", "add", "cagr");
+    private static final MathContext MC = MathContext.DECIMAL128;
+    public static final ObjectMapper JSON = new ObjectMapper();
+
+    private final SheetStore store;
+    /** cells used by the last run, for the proof record */
+    public final List<String> trail = new ArrayList<>();
+
+    public RecipeRunner(SheetStore store) { this.store = store; }
+
+    /** a recipe may nest at most this deep and hold at most this many parts, so a typed-in recipe can't overload the server */
+    public static final int MAX_DEPTH = 12, MAX_NODES = 200, MAX_IN_VALUES = 500;
+
+    public BigDecimal run(JsonNode r) throws RecipeError {
+        int[] nodes = {0};
+        check(r, 0, nodes);
+        return eval(r);
+    }
+
+    private static void check(JsonNode n, int depth, int[] nodes) throws RecipeError {
+        if (n == null || !n.isContainerNode()) return;
+        if (depth > MAX_DEPTH) throw new RecipeError("recipe is nested too deeply");
+        if (++nodes[0] > MAX_NODES) throw new RecipeError("recipe is too big");
+        if (n.isArray() && n.size() > MAX_IN_VALUES) throw new RecipeError("list is too long");
+        for (JsonNode c : n) check(c, depth + 1, nodes);
+    }
+
+    private BigDecimal eval(JsonNode r) throws RecipeError {
+        if (r == null || !r.isObject()) throw new RecipeError("no recipe");
+        String op = text(r, "op");
+        if (LEAF.contains(op)) return leaf(op, r);
+        switch (op) {
+            case "ratio": {
+                BigDecimal a = eval(r.get("of")), b = eval(r.get("to"));
+                BigDecimal v = div(a, b);
+                return r.path("percent").asBoolean(false) ? v.multiply(BigDecimal.valueOf(100)) : v;
+            }
+            case "share": return div(eval(r.get("part")), eval(r.get("whole"))).multiply(BigDecimal.valueOf(100));
+            case "pct_change": {
+                BigDecimal a = eval(r.get("from")), b = eval(r.get("to"));
+                return div(b.subtract(a), a.abs()).multiply(BigDecimal.valueOf(100));
+            }
+            case "pp_change": case "diff": {
+                BigDecimal a = eval(r.get(op.equals("diff") ? "a" : "from")), b = eval(r.get(op.equals("diff") ? "b" : "to"));
+                return op.equals("diff") ? a.subtract(b) : b.subtract(a);
+            }
+            case "add": {
+                BigDecimal s = BigDecimal.ZERO;
+                JsonNode items = r.get("items");
+                if (items == null || !items.isArray() || items.isEmpty()) throw new RecipeError("add needs items");
+                for (JsonNode i : items) s = s.add(eval(i));
+                return s;
+            }
+            case "cagr": {
+                BigDecimal a = eval(r.get("from")), b = eval(r.get("to"));
+                double years = r.path("years").asDouble(0);
+                if (years <= 0) throw new RecipeError("cagr needs years > 0");
+                if (a.signum() <= 0 || b.signum() < 0) throw new RecipeError("cagr needs positive values");
+                double g = Math.pow(b.doubleValue() / a.doubleValue(), 1.0 / years) - 1.0;
+                return new BigDecimal(g * 100, MC);
+            }
+            default: throw new RecipeError("operation not allowed: " + op);
+        }
+    }
+
+    private BigDecimal div(BigDecimal a, BigDecimal b) throws RecipeError {
+        if (b.signum() == 0) throw new RecipeError("division by zero");
+        return a.divide(b, MC);
+    }
+
+    private BigDecimal leaf(String op, JsonNode r) throws RecipeError {
+        String tn = text(r, "table");
+        SheetStore.Table t = store.tables.get(tn == null ? "" : tn.toLowerCase(Locale.ROOT));
+        if (t == null) throw new RecipeError("no table named " + tn);
+        SheetStore.Column col = null;
+        if (!op.equals("count")) {
+            String cn = text(r, "column");
+            col = t.column(cn == null ? "" : cn);
+            if (col == null) throw new RecipeError("no column " + cn + " in " + t.name);
+            if (!col.numeric && !op.equals("count_distinct")) throw new RecipeError("column " + col.name + " is not a number");
+        }
+        List<Object> params = new ArrayList<>();
+        String where = whereSql(t, r.get("where"), params);
+        String c = col == null ? null : "\"" + col.name + "\"";
+        String sql = switch (op) {
+            case "sum" -> "SELECT sum(" + c + "), count(" + c + ") FROM \"" + t.name + "\"" + where;
+            case "avg" -> "SELECT sum(" + c + "), count(" + c + ") FROM \"" + t.name + "\"" + where;
+            case "min" -> "SELECT min(" + c + "), count(" + c + ") FROM \"" + t.name + "\"" + where;
+            case "max" -> "SELECT max(" + c + "), count(" + c + ") FROM \"" + t.name + "\"" + where;
+            case "count" -> "SELECT count(*), count(*) FROM \"" + t.name + "\"" + where;
+            case "count_distinct" -> "SELECT count(DISTINCT " + c + "), count(" + c + ") FROM \"" + t.name + "\"" + where;
+            case "median", "value" -> "SELECT " + c + " FROM \"" + t.name + "\"" + where + (where.isEmpty() ? " WHERE " : " AND ") + c + " IS NOT NULL ORDER BY " + c;
+            default -> throw new RecipeError("bad op");
+        };
+        try (PreparedStatement ps = store.db.prepareStatement(sql)) {
+            for (int i = 0; i < params.size(); i++) ps.setObject(i + 1, params.get(i));
+            ResultSet rs = ps.executeQuery();
+            if (op.equals("median") || op.equals("value")) {
+                List<BigDecimal> vals = new ArrayList<>();
+                while (rs.next()) vals.add(rs.getBigDecimal(1));
+                if (vals.isEmpty()) throw new RecipeError("no rows match " + describeWhere(r));
+                if (op.equals("value")) {
+                    if (vals.size() > 1) throw new RecipeError(vals.size() + " rows match, expected one: " + describeWhere(r));
+                    trail.add(t.name + "." + col.name + describeWhere(r));
+                    return vals.get(0);
+                }
+                trail.add("median of " + vals.size() + " cells " + t.name + "." + col.name + describeWhere(r));
+                int n = vals.size();
+                return n % 2 == 1 ? vals.get(n / 2) : vals.get(n / 2 - 1).add(vals.get(n / 2)).divide(BigDecimal.valueOf(2), MC);
+            }
+            rs.next();
+            BigDecimal v = rs.getBigDecimal(1);
+            long n = rs.getLong(2);
+            if (n == 0 && !op.equals("count")) throw new RecipeError("no rows match " + describeWhere(r));
+            if (op.equals("count") && n == 0) throw new RecipeError("no rows match " + describeWhere(r));
+            trail.add(op + " of " + n + " cells " + t.name + (col == null ? "" : "." + col.name) + describeWhere(r));
+            if (op.equals("avg")) return v.divide(BigDecimal.valueOf(n), MC);
+            return v;
+        } catch (java.sql.SQLException e) {
+            throw new RecipeError("query failed: " + e.getMessage());
+        }
+    }
+
+    private String whereSql(SheetStore.Table t, JsonNode w, List<Object> params) throws RecipeError {
+        if (w == null || w.isNull() || w.isEmpty()) return "";
+        if (!w.isObject()) throw new RecipeError("where must be an object");
+        List<String> parts = new ArrayList<>();
+        for (Iterator<Map.Entry<String, JsonNode>> it = w.fields(); it.hasNext(); ) {
+            Map.Entry<String, JsonNode> e = it.next();
+            SheetStore.Column col = t.column(e.getKey());
+            if (col == null) throw new RecipeError("no column " + e.getKey() + " in " + t.name);
+            String c = "\"" + col.name + "\"";
+            JsonNode v = e.getValue();
+            if (v.isArray()) {
+                List<String> qs = new ArrayList<>();
+                for (JsonNode x : v) { qs.add("?"); params.add(param(col, x)); }
+                parts.add((col.numeric ? c : "lower(trim(" + c + "))") + " IN (" + String.join(",", qs) + ")");
+            } else if (v.isObject()) {
+                for (Iterator<Map.Entry<String, JsonNode>> i2 = v.fields(); i2.hasNext(); ) {
+                    Map.Entry<String, JsonNode> cmp = i2.next();
+                    String sym = switch (cmp.getKey()) {
+                        case "gt" -> ">"; case "gte" -> ">="; case "lt" -> "<"; case "lte" -> "<="; case "ne" -> "<>";
+                        default -> throw new RecipeError("comparison not allowed: " + cmp.getKey());
+                    };
+                    if (!col.numeric) throw new RecipeError("comparison on text column " + col.name);
+                    parts.add(c + " " + sym + " ?");
+                    params.add(param(col, cmp.getValue()));
+                }
+            } else {
+                parts.add((col.numeric ? c : "lower(trim(" + c + "))") + " = ?");
+                params.add(param(col, v));
+            }
+        }
+        return " WHERE " + String.join(" AND ", parts);
+    }
+
+    private Object param(SheetStore.Column col, JsonNode v) throws RecipeError {
+        if (col.numeric) {
+            BigDecimal b = SheetStore.toNumber(v.asText());
+            if (b == null) throw new RecipeError("not a number for " + col.name + ": " + v.asText());
+            return b;
+        }
+        return v.asText().trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static String describeWhere(JsonNode r) {
+        JsonNode w = r.get("where");
+        return (w == null || w.isEmpty()) ? "" : " where " + w.toString();
+    }
+
+    private static String text(JsonNode r, String f) {
+        JsonNode n = r.get(f);
+        return n == null || n.isNull() ? null : n.asText();
+    }
+
+    public static ObjectNode leafNode(String op, String table, String column, Map<String, Object> where) {
+        ObjectNode n = JSON.createObjectNode();
+        n.put("op", op).put("table", table);
+        if (column != null) n.put("column", column);
+        if (where != null && !where.isEmpty()) n.set("where", JSON.valueToTree(where));
+        return n;
+    }
+
+    public static BigDecimal round(BigDecimal v, int scale) { return v.setScale(scale, RoundingMode.HALF_UP); }
+}

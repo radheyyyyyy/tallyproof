@@ -1,0 +1,101 @@
+{
+  "case" : "case10",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "$1,320",
+    "number" : "1,320",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1319.88,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q3 came to $1,320."
+  }, {
+    "written" : "4.2%",
+    "number" : "4.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.22060094692747,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q3 came to 4.2% of sales."
+  }, {
+    "written" : "33.9%",
+    "number" : "33.9",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 36.97004435736338,
+    "kind" : "qoq",
+    "sentence" : "Compared with Q2, Q3 sales were up 33.9%."
+  }, {
+    "written" : "38.1%",
+    "number" : "38.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 38.095238095238095,
+    "kind" : "channel_share",
+    "sentence" : "Store orders were 38.1% of all orders in Q3."
+  }, {
+    "written" : "$63.74",
+    "number" : "63.74",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 63.742586206896554,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q3 were $63.74."
+  }, {
+    "written" : "$246.47",
+    "number" : "246.47",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 246.47133333333335,
+    "kind" : "avg_order",
+    "sentence" : "Orders in Q3 averaged $246.47 each."
+  }, {
+    "written" : "406",
+    "number" : "406",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 406.0,
+    "kind" : "new_customers",
+    "sentence" : "We added 406 new customers in Q3."
+  }, {
+    "written" : "105",
+    "number" : "105",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 105.0,
+    "kind" : "order_count",
+    "sentence" : "We processed 105 orders in Q3."
+  }, {
+    "written" : "$1,135",
+    "number" : "1,135",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1135.2999999999993,
+    "kind" : "region_gap",
+    "sentence" : "North sales were $1,135 higher than West sales in Q3."
+  }, {
+    "written" : "92.3%",
+    "number" : "92.3",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 29.26453600308048,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 92.3% to $167.85 in Q3."
+  }, {
+    "written" : "$167.85",
+    "number" : "167.85",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 167.85,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 92.3% to $167.85 in Q3."
+  }, {
+    "written" : "$52.9k",
+    "number" : "52.9",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 25879.49,
+    "kind" : "total_sales",
+    "sentence" : "In Q3, the shop sold goods worth $52.9k."
+  } ]
+}

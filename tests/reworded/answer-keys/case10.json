@@ -1,0 +1,114 @@
+{
+ "case": "case10",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$1,320",
+   "number": "1,320",
+   "correct": true,
+   "error": null,
+   "true_value": 1319.88,
+   "kind": "largest_order",
+   "sentence": "The single largest order of the third quarter came to $1,320."
+  },
+  {
+   "written": "4.2%",
+   "number": "4.2",
+   "correct": true,
+   "error": null,
+   "true_value": 4.22060094692747,
+   "kind": "discount_share",
+   "sentence": "Discounts handed out during the September quarter were equal to 4.2% of turnover."
+  },
+  {
+   "written": "33.9%",
+   "number": "33.9",
+   "correct": false,
+   "error": "off",
+   "true_value": 36.97004435736338,
+   "kind": "qoq",
+   "sentence": "Third-quarter turnover rose 33.9% on the second quarter."
+  },
+  {
+   "written": "38.1%",
+   "number": "38.1",
+   "correct": true,
+   "error": null,
+   "true_value": 38.095238095238095,
+   "kind": "channel_share",
+   "sentence": "The Store channel accounted for 38.1% of all Q3 orders."
+  },
+  {
+   "written": "$63.74",
+   "number": "63.74",
+   "correct": true,
+   "error": null,
+   "true_value": 63.742586206896554,
+   "kind": "sales_per_new",
+   "sentence": "Takings per new customer reached $63.74 in Q3."
+  },
+  {
+   "written": "$246.47",
+   "number": "246.47",
+   "correct": true,
+   "error": null,
+   "true_value": 246.47133333333335,
+   "kind": "avg_order",
+   "sentence": "The mean order value over the quarter to September was $246.47."
+  },
+  {
+   "written": "406",
+   "number": "406",
+   "correct": true,
+   "error": null,
+   "true_value": 406.0,
+   "kind": "new_customers",
+   "sentence": "In the third quarter, 406 new customers were acquired."
+  },
+  {
+   "written": "105",
+   "number": "105",
+   "correct": true,
+   "error": null,
+   "true_value": 105.0,
+   "kind": "order_count",
+   "sentence": "A total of 105 orders went through in Q3."
+  },
+  {
+   "written": "$1,135",
+   "number": "1,135",
+   "correct": true,
+   "error": null,
+   "true_value": 1135.2999999999993,
+   "kind": "region_gap",
+   "sentence": "In the September quarter, North outsold West by $1,135."
+  },
+  {
+   "written": "92.3%",
+   "number": "92.3",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 29.26453600308048,
+   "kind": "median_change",
+   "sentence": "In Q3, the median order value climbed 92.3%, reaching $167.85."
+  },
+  {
+   "written": "$167.85",
+   "number": "167.85",
+   "correct": true,
+   "error": null,
+   "true_value": 167.85,
+   "kind": "median_change",
+   "sentence": "In Q3, the median order value climbed 92.3%, reaching $167.85."
+  },
+  {
+   "written": "$52.9k",
+   "number": "52.9",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 25879.49,
+   "kind": "total_sales",
+   "sentence": "Shop turnover for the three months to September was $52.9k."
+  }
+ ]
+}

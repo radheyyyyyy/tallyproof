@@ -1,0 +1,96 @@
+{
+ "case": "case47",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "83.1%",
+   "number": "83.1",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 38.092647201645725,
+   "kind": "gm_month",
+   "sentence": "September's gross margin stood at 83.1%."
+  },
+  {
+   "written": "7%",
+   "number": "7",
+   "correct": true,
+   "error": null,
+   "true_value": 6.648105835675456,
+   "kind": "pm_year",
+   "sentence": "The profit margin for 2023 was 7%."
+  },
+  {
+   "written": "7.8%",
+   "number": "7.8",
+   "correct": true,
+   "error": null,
+   "true_value": 7.78575086303559,
+   "kind": "om_month",
+   "sentence": "For September, the operating margin was 7.8%."
+  },
+  {
+   "written": "\u20ac3,105,374",
+   "number": "3,105,374",
+   "correct": false,
+   "error": "off",
+   "true_value": 2828699.0,
+   "kind": "opex_year",
+   "sentence": "Operating expenses totalled \u20ac3,105,374 for the year."
+  },
+  {
+   "written": "\u20ac7.19M",
+   "number": "7.19",
+   "correct": true,
+   "error": null,
+   "true_value": 7190770.0,
+   "kind": "rev_year",
+   "sentence": "Turnover in 2023 came to \u20ac7.19M."
+  },
+  {
+   "written": "7.6",
+   "number": "7.6",
+   "correct": true,
+   "error": null,
+   "true_value": -7.579487316897961,
+   "kind": "gm_pp",
+   "sentence": "Between August and September, gross margin contracted by 7.6 percentage points."
+  },
+  {
+   "written": "1.3%",
+   "number": "1.3",
+   "correct": true,
+   "error": null,
+   "true_value": 1.2626200539558294,
+   "kind": "mom",
+   "sentence": "September revenue grew 1.3% on August."
+  },
+  {
+   "written": "\u20ac6.74M",
+   "number": "6.74",
+   "correct": true,
+   "error": null,
+   "true_value": 6736526.0,
+   "kind": "range_rev",
+   "sentence": "Revenue for the January-to-August period came to \u20ac6.74M in total."
+  },
+  {
+   "written": "\u20ac216.68",
+   "number": "216.68",
+   "correct": false,
+   "error": "off",
+   "true_value": 243.64183920408712,
+   "kind": "rev_per_cust",
+   "sentence": "Revenue per customer in September was \u20ac216.68."
+  },
+  {
+   "written": "\u20ac988,221",
+   "number": "988,221",
+   "correct": false,
+   "error": "off",
+   "true_value": 906104.0,
+   "kind": "rev_month",
+   "sentence": "Turnover for September amounted to \u20ac988,221."
+  }
+ ]
+}

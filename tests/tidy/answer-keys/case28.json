@@ -1,0 +1,101 @@
+{
+  "case" : "case28",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "24.7%",
+    "number" : "24.7",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : -24.88888888888889,
+    "kind" : "cust_growth",
+    "sentence" : "Compared with Q2, new customers were down 24.7% in Q3."
+  }, {
+    "written" : "5.9%",
+    "number" : "5.9",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 4.863631216859411,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q3 came to 5.9% of sales."
+  }, {
+    "written" : "€2,562",
+    "number" : "2,562",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 2562.11,
+    "kind" : "largest_order",
+    "sentence" : "The largest single order in Q3 was €2,562."
+  }, {
+    "written" : "€364",
+    "number" : "364",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 324.4200000000001,
+    "kind" : "region_gap",
+    "sentence" : "In Q3, South sold €364 more than West."
+  }, {
+    "written" : "16",
+    "number" : "16",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 14.0,
+    "kind" : "product_count",
+    "sentence" : "Plus was ordered 16 times in Q3."
+  }, {
+    "written" : "€12,453",
+    "number" : "12,453",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 12452.63,
+    "kind" : "total_sales",
+    "sentence" : "Q3 sales came to €12,453 in total."
+  }, {
+    "written" : "8.2%",
+    "number" : "8.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -8.179649681646087,
+    "kind" : "qoq",
+    "sentence" : "Compared with Q2, Q3 sales were down 8.2%."
+  }, {
+    "written" : "504",
+    "number" : "504",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 507.0,
+    "kind" : "new_customers",
+    "sentence" : "New customers in Q3 totalled 504."
+  }, {
+    "written" : "49.9%",
+    "number" : "49.9",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 53.44827586206897,
+    "kind" : "channel_share",
+    "sentence" : "Online orders were 49.9% of all orders in Q3."
+  }, {
+    "written" : "€165.52",
+    "number" : "165.52",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 165.51857142857142,
+    "kind" : "region_avg",
+    "sentence" : "In Q3, the average South order was €165.52."
+  }, {
+    "written" : "30.6%",
+    "number" : "30.6",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -30.61244329228776,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q3 was €107.06, down 30.6% on Q2."
+  }, {
+    "written" : "€107.06",
+    "number" : "107.06",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 107.065,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q3 was €107.06, down 30.6% on Q2."
+  } ]
+}

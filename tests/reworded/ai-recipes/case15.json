@@ -1,0 +1,12 @@
+[
+ {"sentence": 2, "text": "220.5%", "label": "March sign-ups change vs February", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "February"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "March"}}}},
+ {"sentence": 3, "text": "7.5 percentage points", "label": "Conversion change February to March", "recipe": {"op": "pp_change", "from": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "February"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "February"}}, "percent": true}, "to": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "March"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "March"}}, "percent": true}}},
+ {"sentence": 4, "text": "8,810", "label": "Average clicks per Email campaign", "recipe": {"op": "avg", "table": "campaigns", "column": "clicks", "where": {"channel": "Email"}}},
+ {"sentence": 6, "text": "4.5%", "label": "Email click-to-sign-up conversion", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Email"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"channel": "Email"}}, "percent": true}},
+ {"sentence": 7, "text": "$5,010", "label": "Median campaign spend", "recipe": {"op": "median", "table": "campaigns", "column": "spend"}},
+ {"sentence": 8, "text": "6,402", "label": "Email sign-ups", "recipe": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Email"}}},
+ {"sentence": 9, "text": "43", "label": "Number of campaigns", "recipe": {"op": "count", "table": "campaigns"}},
+ {"sentence": 10, "text": "32.3%", "label": "Email share of spend", "recipe": {"op": "share", "part": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Email"}}, "whole": {"op": "sum", "table": "campaigns", "column": "spend"}}},
+ {"sentence": 11, "text": "127,366", "label": "March clicks", "recipe": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "March"}}},
+ {"sentence": 13, "text": "$8,891", "label": "Highest campaign spend", "recipe": {"op": "max", "table": "campaigns", "column": "spend"}}
+]

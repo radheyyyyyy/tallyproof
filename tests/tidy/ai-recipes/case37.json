@@ -1,0 +1,11 @@
+[
+{"sentence":2,"text":"17.6%","label":"West share of Q4 sales","recipe":{"op":"share","part":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"West"}},"whole":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":3,"text":"606","label":"Q4 new customers","recipe":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}},
+{"sentence":4,"text":"4%","label":"Q4 discounts as share of sales","recipe":{"op":"ratio","of":{"op":"sum","table":"orders","column":"discount","where":{"quarter":"Q4"}},"to":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}},"percent":true}},
+{"sentence":5,"text":"22.0%","label":"Sales change Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":6,"text":"39","label":"Q4 Plus orders","recipe":{"op":"count","table":"orders","where":{"quarter":"Q4","product":"Plus"}}},
+{"sentence":7,"text":"€3,015","label":"Q4 North sales minus West sales","recipe":{"op":"diff","a":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"North"}},"b":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"West"}}}},
+{"sentence":8,"text":"€1,090","label":"Largest Q4 order","recipe":{"op":"max","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":10,"text":"35.0%","label":"New customers change Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}}},
+{"sentence":11,"text":"€28.7k","label":"Q4 total sales","recipe":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}
+]

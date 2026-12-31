@@ -1,0 +1,11 @@
+[
+ {"sentence": 2, "text": "$1,282,076", "label": "Highest monthly revenue", "recipe": {"op": "max", "table": "monthly", "column": "revenue"}},
+ {"sentence": 3, "text": "$15.31 million", "label": "2024 annual revenue", "recipe": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2024}}},
+ {"sentence": 4, "text": "$4,190,100", "label": "Revenue February-April", "recipe": {"op": "sum", "table": "monthly", "column": "revenue", "where": {"month": ["February", "March", "April"]}}},
+ {"sentence": 6, "text": "31.7%", "label": "2024 profit margin", "recipe": {"op": "ratio", "of": {"op": "value", "table": "yearly", "column": "profit", "where": {"year": 2024}}, "to": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2024}}, "percent": true}},
+ {"sentence": 7, "text": "$338.3k", "label": "Average monthly opex", "recipe": {"op": "avg", "table": "monthly", "column": "opex"}},
+ {"sentence": 8, "text": "10.8%", "label": "Revenue CAGR 2023-2026", "recipe": {"op": "cagr", "from": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2023}}, "to": {"op": "value", "table": "yearly", "column": "revenue", "where": {"year": 2026}}, "years": 3}},
+ {"sentence": 9, "text": "$4.60M", "label": "Total annual opex", "recipe": {"op": "sum", "table": "monthly", "column": "opex"}},
+ {"sentence": 11, "text": "$1.40 million", "label": "Median monthly revenue", "recipe": {"op": "median", "table": "monthly", "column": "revenue"}},
+ {"sentence": 12, "text": "18%", "label": "July operating margin", "recipe": {"op": "ratio", "of": {"op": "diff", "a": {"op": "diff", "a": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "July"}}, "b": {"op": "value", "table": "monthly", "column": "cogs", "where": {"month": "July"}}}, "b": {"op": "value", "table": "monthly", "column": "opex", "where": {"month": "July"}}}, "to": {"op": "value", "table": "monthly", "column": "revenue", "where": {"month": "July"}}, "percent": true}}
+]

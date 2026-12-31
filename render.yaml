@@ -1,0 +1,28 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# It deploys by itself after each push to the main branch, once the GitHub checks pass.
+services:
+  - type: web
+    name: tallyproof
+    runtime: docker
+    plan: free
+    region: singapore            # closest to India; the Neon database is in AWS Singapore too
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: TALLYPROOF_BASE_URL          # e.g. https://tallyproof.onrender.com
+        sync: false
+      - key: DATABASE_URL                 # the Neon connection string, as Neon shows it
+        sync: false
+      - key: TALLYPROOF_FILES_KEY         # made by Render; never change it (the proof-signing key and kept files depend on it)
+        generateValue: true
+      - key: TALLYPROOF_AI_URL            # https://api.cloudflare.com/client/v4/accounts/<account id>/ai/v1
+        sync: false
+      - key: TALLYPROOF_AI_MODEL
+        value: "@cf/openai/gpt-oss-120b"
+      - key: TALLYPROOF_AI_KEY            # Cloudflare API token with Workers AI permission
+        sync: false
+      - key: TALLYPROOF_BREVO_KEY
+        sync: false
+      - key: TALLYPROOF_MAIL_FROM         # the sender address you verified in Brevo
+        sync: false

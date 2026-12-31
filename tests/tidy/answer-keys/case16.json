@@ -1,0 +1,101 @@
+{
+  "case" : "case16",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "65.3%",
+    "number" : "65.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 65.32663316582915,
+    "kind" : "cust_growth",
+    "sentence" : "New customers rose 65.3% from Q2 to Q3."
+  }, {
+    "written" : "€42.57",
+    "number" : "42.57",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 42.567689969604864,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q3 were €42.57."
+  }, {
+    "written" : "€28.0k",
+    "number" : "28.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 28009.54,
+    "kind" : "total_sales",
+    "sentence" : "In Q3, the shop sold goods worth €28.0k."
+  }, {
+    "written" : "€237.37",
+    "number" : "237.37",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 237.36898305084748,
+    "kind" : "avg_order",
+    "sentence" : "The mean order in Q3 was worth €237.37."
+  }, {
+    "written" : "19.7%",
+    "number" : "19.7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 19.683959881665345,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 19.7% to €165.87 in Q3."
+  }, {
+    "written" : "€165.87",
+    "number" : "165.87",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 165.87,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 19.7% to €165.87 in Q3."
+  }, {
+    "written" : "658",
+    "number" : "658",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 658.0,
+    "kind" : "new_customers",
+    "sentence" : "We added 658 new customers in Q3."
+  }, {
+    "written" : "37.9%",
+    "number" : "37.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 37.87187500461467,
+    "kind" : "qoq",
+    "sentence" : "Compared with Q2, Q3 sales were up 37.9%."
+  }, {
+    "written" : "€231.73",
+    "number" : "231.73",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 231.7251612903226,
+    "kind" : "region_avg",
+    "sentence" : "In Q3, the average South order was €231.73."
+  }, {
+    "written" : "€1,239",
+    "number" : "1,239",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 1292.67,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q3 came to €1,239."
+  }, {
+    "written" : "141",
+    "number" : "141",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 118.0,
+    "kind" : "order_count",
+    "sentence" : "We processed 141 orders in Q3."
+  }, {
+    "written" : "37",
+    "number" : "37",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 37.0,
+    "kind" : "product_count",
+    "sentence" : "In Q3, 37 orders were for Pro."
+  } ]
+}

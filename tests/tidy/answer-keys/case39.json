@@ -1,0 +1,93 @@
+{
+  "case" : "case39",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "53",
+    "number" : "53",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 35.0,
+    "kind" : "count",
+    "sentence" : "We ran 53 campaigns in total."
+  }, {
+    "written" : "€8,977",
+    "number" : "8,977",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8977.0,
+    "kind" : "max_spend",
+    "sentence" : "The most expensive campaign cost €8,977."
+  }, {
+    "written" : "€4,912",
+    "number" : "4,912",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 5105.0,
+    "kind" : "median_spend",
+    "sentence" : "The median campaign spent €4,912."
+  }, {
+    "written" : "9.2%",
+    "number" : "9.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -9.151193633952255,
+    "kind" : "signup_mom",
+    "sentence" : "Sign-ups fell 9.2% from May to June."
+  }, {
+    "written" : "€2,461",
+    "number" : "2,461",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 2461.0,
+    "kind" : "diff_spend",
+    "sentence" : "We spent €2,461 more on Email than on Video."
+  }, {
+    "written" : "€171,936",
+    "number" : "171,936",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 171936.0,
+    "kind" : "spend_total",
+    "sentence" : "Ad spend across all campaigns totalled €171,936."
+  }, {
+    "written" : "16.8%",
+    "number" : "16.8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 16.793458030895216,
+    "kind" : "share_ch",
+    "sentence" : "Social took 16.8% of total spend."
+  }, {
+    "written" : "1.9%",
+    "number" : "1.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1.866358235634299,
+    "kind" : "conv_ch",
+    "sentence" : "The conversion rate for Social was 1.9%."
+  }, {
+    "written" : "1,065",
+    "number" : "1,065",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1065.0,
+    "kind" : "signups_ch",
+    "sentence" : "Social campaigns produced 1,065 sign-ups in total."
+  }, {
+    "written" : "8,152",
+    "number" : "8,152",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8151.857142857143,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "Social campaigns averaged 8,152 clicks."
+  }, {
+    "written" : "0.2",
+    "number" : "0.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -0.16400560837822065,
+    "kind" : "conv_pp",
+    "sentence" : "The overall conversion rate fell by 0.2 points from May to June."
+  } ]
+}

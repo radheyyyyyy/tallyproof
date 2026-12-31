@@ -1,0 +1,11 @@
+[
+{"sentence": 2, "text": "€138.60", "label": "Q4 sales per new customer", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q4"}}, "percent": false}},
+{"sentence": 3, "text": "46.4%", "label": "new customers change Q3 to Q4 (fall)", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q4"}}}},
+{"sentence": 4, "text": "26.2%", "label": "median order value change Q3 to Q4", "recipe": {"op": "pct_change", "from": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "to": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}}},
+{"sentence": 4, "text": "€203.60", "label": "Q4 median order value", "recipe": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}},
+{"sentence": 6, "text": "23.8%", "label": "South share of Q4 sales", "recipe": {"op": "share", "part": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4", "region": "South"}}, "whole": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}}},
+{"sentence": 7, "text": "€1,422", "label": "largest Q4 order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}},
+{"sentence": 8, "text": "114", "label": "number of Q4 orders", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q4"}}},
+{"sentence": 9, "text": "€272.45", "label": "average Q4 order value", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}},
+{"sentence": 11, "text": "55.8%", "label": "total sales change Q3 to Q4 (fall)", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}}}
+]

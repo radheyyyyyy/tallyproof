@@ -1,0 +1,93 @@
+{
+  "case" : "case34",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "33",
+    "number" : "33",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 33.0,
+    "kind" : "product_count",
+    "sentence" : "Pro was ordered 33 times in Q2."
+  }, {
+    "written" : "24.4%",
+    "number" : "24.4",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 19.90724579427615,
+    "kind" : "region_share",
+    "sentence" : "South made up 24.4% of Q2 sales."
+  }, {
+    "written" : "11.8%",
+    "number" : "11.8",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 12.114537444933921,
+    "kind" : "cust_growth",
+    "sentence" : "Compared with Q1, new customers were up 11.8% in Q2."
+  }, {
+    "written" : "5.8%",
+    "number" : "5.8",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 5.21319704916672,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q2 came to 5.8% of sales."
+  }, {
+    "written" : "93",
+    "number" : "93",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 107.0,
+    "kind" : "order_count",
+    "sentence" : "Q2 saw 93 orders."
+  }, {
+    "written" : "17.3%",
+    "number" : "17.3",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 14.274219504345034,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q2 was $142.02, up 17.3% on Q1."
+  }, {
+    "written" : "$142.02",
+    "number" : "142.02",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 142.02,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q2 was $142.02, up 17.3% on Q1."
+  }, {
+    "written" : "$1,330",
+    "number" : "1,330",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1329.68,
+    "kind" : "largest_order",
+    "sentence" : "The largest single order in Q2 was $1,330."
+  }, {
+    "written" : "41.1%",
+    "number" : "41.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 41.12149532710281,
+    "kind" : "channel_share",
+    "sentence" : "In Q2, 41.1% of orders came through the Store channel."
+  }, {
+    "written" : "$1,886",
+    "number" : "1,886",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1885.8000000000002,
+    "kind" : "region_gap",
+    "sentence" : "North sales were $1,886 higher than South sales in Q2."
+  }, {
+    "written" : "11.9%",
+    "number" : "11.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 11.93759044499796,
+    "kind" : "qoq",
+    "sentence" : "Compared with Q1, Q2 sales were up 11.9%."
+  } ]
+}

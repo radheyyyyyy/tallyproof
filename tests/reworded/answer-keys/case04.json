@@ -1,0 +1,105 @@
+{
+ "case": "case04",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac840.84",
+   "number": "840.84",
+   "correct": false,
+   "error": "off",
+   "true_value": 893.59,
+   "kind": "largest_order",
+   "sentence": "The single largest order placed in the December quarter was worth \u20ac840.84."
+  },
+  {
+   "written": "\u20ac18,073",
+   "number": "18,073",
+   "correct": true,
+   "error": null,
+   "true_value": 18073.24,
+   "kind": "total_sales",
+   "sentence": "Fourth-quarter turnover totalled \u20ac18,073."
+  },
+  {
+   "written": "\u20ac238.30",
+   "number": "238.30",
+   "correct": false,
+   "error": "off",
+   "true_value": 192.2685106382979,
+   "kind": "avg_order",
+   "sentence": "On average, each order in Q4 came to \u20ac238.30."
+  },
+  {
+   "written": "17%",
+   "number": "17",
+   "correct": true,
+   "error": null,
+   "true_value": 16.869918699186993,
+   "kind": "cust_growth",
+   "sentence": "New customer numbers grew 17% in the fourth quarter relative to the third."
+  },
+  {
+   "written": "55.3%",
+   "number": "55.3",
+   "correct": true,
+   "error": null,
+   "true_value": 55.319148936170215,
+   "kind": "channel_share",
+   "sentence": "In the three months to December, the online channel accounted for 55.3% of all orders."
+  },
+  {
+   "written": "492",
+   "number": "492",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 575.0,
+   "kind": "new_customers",
+   "sentence": "Q4 brought 492 new customers on board."
+  },
+  {
+   "written": "18.4%",
+   "number": "18.4",
+   "correct": true,
+   "error": null,
+   "true_value": 18.376782469551667,
+   "kind": "region_share",
+   "sentence": "South contributed 18.4% of fourth-quarter takings."
+  },
+  {
+   "written": "18.0%",
+   "number": "18.0",
+   "correct": true,
+   "error": null,
+   "true_value": -17.992199084871693,
+   "kind": "qoq",
+   "sentence": "Sales in Q4 fell 18.0% versus the preceding quarter, Q3."
+  },
+  {
+   "written": "32",
+   "number": "32",
+   "correct": true,
+   "error": null,
+   "true_value": 32.0,
+   "kind": "product_count",
+   "sentence": "There were 32 orders for Basic during the fourth quarter."
+  },
+  {
+   "written": "94",
+   "number": "94",
+   "correct": true,
+   "error": null,
+   "true_value": 94.0,
+   "kind": "order_count",
+   "sentence": "The shop took 94 orders in total over the December quarter."
+  },
+  {
+   "written": "\u20ac2,754",
+   "number": "2,754",
+   "correct": false,
+   "error": "off",
+   "true_value": 2374.34,
+   "kind": "region_gap",
+   "sentence": "North's fourth-quarter sales exceeded those of South by \u20ac2,754."
+  }
+ ]
+}

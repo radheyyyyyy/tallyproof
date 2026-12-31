@@ -1,0 +1,11 @@
+[
+{"sentence":2,"text":"€4.36 million","label":"full-year operating expenses","recipe":{"op":"sum","table":"monthly","column":"opex"}},
+{"sentence":3,"text":"8%","label":"revenue CAGR 2023-2026","recipe":{"op":"cagr","from":{"op":"value","table":"yearly","column":"revenue","where":{"year":2023}},"to":{"op":"value","table":"yearly","column":"revenue","where":{"year":2026}},"years":3}},
+{"sentence":4,"text":"€1.13 million","label":"median monthly revenue","recipe":{"op":"median","table":"monthly","column":"revenue"}},
+{"sentence":5,"text":"€4.08M","label":"April-June revenue","recipe":{"op":"sum","table":"monthly","column":"revenue","where":{"month":["April","May","June"]}}},
+{"sentence":6,"text":"41%","label":"June gross margin","recipe":{"op":"ratio","of":{"op":"diff","a":{"op":"value","table":"monthly","column":"revenue","where":{"month":"June"}},"b":{"op":"value","table":"monthly","column":"cogs","where":{"month":"June"}}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"June"}},"percent":true}},
+{"sentence":7,"text":"9.8%","label":"June revenue change vs May","recipe":{"op":"pct_change","from":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"June"}}}},
+{"sentence":8,"text":"€1.13M","label":"highest monthly revenue","recipe":{"op":"max","table":"monthly","column":"revenue"}},
+{"sentence":9,"text":"€1,467,411","label":"June revenue","recipe":{"op":"value","table":"monthly","column":"revenue","where":{"month":"June"}}},
+{"sentence":10,"text":"0.9 points","label":"June vs May gross margin change","recipe":{"op":"pp_change","from":{"op":"ratio","of":{"op":"diff","a":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"b":{"op":"value","table":"monthly","column":"cogs","where":{"month":"May"}}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"percent":true},"to":{"op":"ratio","of":{"op":"diff","a":{"op":"value","table":"monthly","column":"revenue","where":{"month":"June"}},"b":{"op":"value","table":"monthly","column":"cogs","where":{"month":"June"}}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"June"}},"percent":true}}}
+]

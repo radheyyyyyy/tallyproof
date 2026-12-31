@@ -1,0 +1,85 @@
+{
+  "case" : "case26",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "€453.13",
+    "number" : "453.13",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 453.1330028913672,
+    "kind" : "rev_per_cust",
+    "sentence" : "Revenue per customer in June was €453.13."
+  }, {
+    "written" : "10.6%",
+    "number" : "10.6",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 10.644523970641188,
+    "kind" : "yoy",
+    "sentence" : "Revenue for 2026 was up 10.6% on 2025."
+  }, {
+    "written" : "€291.9k",
+    "number" : "291.9",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 291891.1666666667,
+    "kind" : "avg_opex",
+    "sentence" : "Average monthly operating costs were €291.9k."
+  }, {
+    "written" : "10%",
+    "number" : "10",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9.755899390819845,
+    "kind" : "cagr",
+    "sentence" : "From 2023 to 2026, revenue grew at 10% a year, compounded."
+  }, {
+    "written" : "€3.44M",
+    "number" : "3.44",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 3469600.0,
+    "kind" : "range_rev",
+    "sentence" : "Between February and April, revenue totalled €3.44M."
+  }, {
+    "written" : "40.3%",
+    "number" : "40.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 40.28513219724074,
+    "kind" : "gm_month",
+    "sentence" : "The gross margin for June stood at 40.3%."
+  }, {
+    "written" : "3.0%",
+    "number" : "3.0",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : -3.827659755395166,
+    "kind" : "mom",
+    "sentence" : "Compared with May, June revenue was down 3.0%."
+  }, {
+    "written" : "€1,262,775",
+    "number" : "1,262,775",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1262775.0,
+    "kind" : "best_month",
+    "sentence" : "Revenue peaked at €1,262,775 in a single month."
+  }, {
+    "written" : "€3.50M",
+    "number" : "3.50",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 3502694.0,
+    "kind" : "opex_year",
+    "sentence" : "Full-year operating costs came to €3.50M."
+  }, {
+    "written" : "€12.36 million",
+    "number" : "12.36",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1.2355677E7,
+    "kind" : "rev_year",
+    "sentence" : "Revenue for 2025 was €12.36 million."
+  } ]
+}

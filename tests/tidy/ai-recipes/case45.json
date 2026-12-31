@@ -1,0 +1,11 @@
+[
+{"sentence": 2, "text": "€4,455", "label": "median spend per campaign", "recipe": {"op": "median", "table": "campaigns", "column": "spend"}},
+{"sentence": 3, "text": "13.5%", "label": "February sign-ups change vs January (down)", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "January"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "February"}}}},
+{"sentence": 4, "text": "85,956", "label": "February clicks", "recipe": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "February"}}},
+{"sentence": 5, "text": "€8,918", "label": "most expensive campaign spend", "recipe": {"op": "max", "table": "campaigns", "column": "spend"}},
+{"sentence": 6, "text": "€16,758", "label": "Search spend minus Video spend", "recipe": {"op": "diff", "a": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Search"}}, "b": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Video"}}}},
+{"sentence": 8, "text": "21.8%", "label": "Social share of total spend", "recipe": {"op": "share", "part": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Social"}}, "whole": {"op": "sum", "table": "campaigns", "column": "spend"}}},
+{"sentence": 9, "text": "52", "label": "number of campaigns", "recipe": {"op": "count", "table": "campaigns"}},
+{"sentence": 10, "text": "2,425", "label": "Social sign-ups", "recipe": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Social"}}},
+{"sentence": 11, "text": "€231,669", "label": "total ad spend", "recipe": {"op": "sum", "table": "campaigns", "column": "spend"}}
+]

@@ -1,0 +1,96 @@
+{
+ "case": "case08",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac817,843",
+   "number": "817,843",
+   "correct": true,
+   "error": null,
+   "true_value": 817843.0,
+   "kind": "rev_month",
+   "sentence": "February turnover came in at \u20ac817,843."
+  },
+  {
+   "written": "45%",
+   "number": "45",
+   "correct": true,
+   "error": null,
+   "true_value": 44.91889030046109,
+   "kind": "gm_month",
+   "sentence": "We recorded a gross margin of 45% for February."
+  },
+  {
+   "written": "\u20ac895,144",
+   "number": "895,144",
+   "correct": true,
+   "error": null,
+   "true_value": 895144.0,
+   "kind": "best_month",
+   "sentence": "Revenue in the year's strongest month reached \u20ac895,144."
+  },
+  {
+   "written": "\u20ac9,674,669",
+   "number": "9,674,669",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 9647669.0,
+   "kind": "range_rev",
+   "sentence": "Revenue for the period from January to December came to \u20ac9,674,669 in total."
+  },
+  {
+   "written": "\u20ac169.42",
+   "number": "169.42",
+   "correct": false,
+   "error": "off",
+   "true_value": 210.24241645244217,
+   "kind": "rev_per_cust",
+   "sentence": "Average revenue per customer in February was \u20ac169.42."
+  },
+  {
+   "written": "21%",
+   "number": "21",
+   "correct": true,
+   "error": null,
+   "true_value": 20.905968504957553,
+   "kind": "om_month",
+   "sentence": "February's operating margin was 21%."
+  },
+  {
+   "written": "3.1",
+   "number": "3.1",
+   "correct": true,
+   "error": null,
+   "true_value": -3.0794598851430237,
+   "kind": "gm_pp",
+   "sentence": "From January to February, gross margin slipped 3.1pp."
+  },
+  {
+   "written": "21.1%",
+   "number": "21.1",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 12.114988345935904,
+   "kind": "pm_year",
+   "sentence": "The company's profit margin for 2025 stood at 21.1%."
+  },
+  {
+   "written": "11.1%",
+   "number": "11.1",
+   "correct": true,
+   "error": null,
+   "true_value": 11.089875954381823,
+   "kind": "cagr",
+   "sentence": "Between 2021 and 2026, turnover compounded at 11.1% per year."
+  },
+  {
+   "written": "\u20ac801.5k",
+   "number": "801.5",
+   "correct": true,
+   "error": null,
+   "true_value": 801483.0,
+   "kind": "median_rev",
+   "sentence": "The median month in the year generated \u20ac801.5k in revenue."
+  }
+ ]
+}

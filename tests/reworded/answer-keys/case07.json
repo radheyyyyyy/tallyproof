@@ -1,0 +1,87 @@
+{
+ "case": "case07",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$215.70",
+   "number": "215.70",
+   "correct": true,
+   "error": null,
+   "true_value": 215.69888888888892,
+   "kind": "avg_order",
+   "sentence": "The average order value for the quarter to September was $215.70."
+  },
+  {
+   "written": "674",
+   "number": "674",
+   "correct": true,
+   "error": null,
+   "true_value": 674.0,
+   "kind": "new_customers",
+   "sentence": "In all, 674 new customers joined during Q3."
+  },
+  {
+   "written": "90",
+   "number": "90",
+   "correct": true,
+   "error": null,
+   "true_value": 90.0,
+   "kind": "order_count",
+   "sentence": "The shop handled 90 orders over the three months to September."
+  },
+  {
+   "written": "$19,143",
+   "number": "19,143",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 19412.9,
+   "kind": "total_sales",
+   "sentence": "Third-quarter takings amounted to $19,143."
+  },
+  {
+   "written": "30",
+   "number": "30",
+   "correct": true,
+   "error": null,
+   "true_value": 30.0,
+   "kind": "product_count",
+   "sentence": "Pro accounted for 30 of the orders placed in Q3."
+  },
+  {
+   "written": "$28.80",
+   "number": "28.80",
+   "correct": true,
+   "error": null,
+   "true_value": 28.80252225519288,
+   "kind": "sales_per_new",
+   "sentence": "Over the third quarter, turnover per new customer worked out at $28.80."
+  },
+  {
+   "written": "27%",
+   "number": "27",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 29.865125240847785,
+   "kind": "cust_growth",
+   "sentence": "We saw a 27% increase in new customers from the June quarter to the September quarter."
+  },
+  {
+   "written": "$1,221",
+   "number": "1,221",
+   "correct": true,
+   "error": null,
+   "true_value": 1220.68,
+   "kind": "largest_order",
+   "sentence": "The largest single order in the third quarter was worth $1,221."
+  },
+  {
+   "written": "58%",
+   "number": "58",
+   "correct": true,
+   "error": null,
+   "true_value": 57.77777777777778,
+   "kind": "channel_share",
+   "sentence": "Online accounted for 58% of all orders placed in Q3."
+  }
+ ]
+}

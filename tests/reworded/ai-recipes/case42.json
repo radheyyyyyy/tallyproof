@@ -1,0 +1,10 @@
+[
+{"sentence":2,"text":"€7.94","label":"Video cost per signup","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Video"}},"to":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Video"}},"percent":false}},
+{"sentence":3,"text":"9,531","label":"Video signups","recipe":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Video"}}},
+{"sentence":4,"text":"€0.49","label":"overall cost per click","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend"},"to":{"op":"sum","table":"campaigns","column":"clicks"},"percent":false}},
+{"sentence":6,"text":"49.8%","label":"May vs April signups change","recipe":{"op":"pct_change","from":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"April"}},"to":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"May"}}}},
+{"sentence":7,"text":"€28.8k","label":"Social spend minus Search spend","recipe":{"op":"diff","a":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Social"}},"b":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Search"}}}},
+{"sentence":8,"text":"13,455","label":"average clicks per Video campaign","recipe":{"op":"avg","table":"campaigns","column":"clicks","where":{"channel":"Video"}}},
+{"sentence":9,"text":"5.4%","label":"Video click-to-signup conversion","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Video"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"channel":"Video"}},"percent":true}},
+{"sentence":11,"text":"37","label":"number of campaigns","recipe":{"op":"count","table":"campaigns"}}
+]

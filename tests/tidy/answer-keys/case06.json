@@ -1,0 +1,69 @@
+{
+  "case" : "case06",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "$235,469",
+    "number" : "235,469",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 235469.0,
+    "kind" : "spend_total",
+    "sentence" : "Total ad spend from January to June came to $235,469."
+  }, {
+    "written" : "$841",
+    "number" : "841",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 8849.0,
+    "kind" : "max_spend",
+    "sentence" : "Our biggest single campaign spent $841."
+  }, {
+    "written" : "$9,059",
+    "number" : "9,059",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9059.0,
+    "kind" : "diff_spend",
+    "sentence" : "We spent $9,059 more on Search than on Social."
+  }, {
+    "written" : "204.3%",
+    "number" : "204.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 204.34782608695653,
+    "kind" : "signup_mom",
+    "sentence" : "Sign-ups rose 204.3% from February to March."
+  }, {
+    "written" : "$8.27",
+    "number" : "8.27",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8.266435235408983,
+    "kind" : "cps_ch",
+    "sentence" : "Each Email sign-up cost $8.27."
+  }, {
+    "written" : "$4,709",
+    "number" : "4,709",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 4832.5,
+    "kind" : "median_spend",
+    "sentence" : "Median spend per campaign was $4,709."
+  }, {
+    "written" : "7,814",
+    "number" : "7,814",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 7813.6,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "Email campaigns averaged 7,814 clicks."
+  }, {
+    "written" : "16.2%",
+    "number" : "16.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 16.180473862801474,
+    "kind" : "share_ch",
+    "sentence" : "Email took 16.2% of total spend."
+  } ]
+}

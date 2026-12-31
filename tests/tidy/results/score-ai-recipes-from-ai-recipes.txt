@@ -1,0 +1,65 @@
+Tallyproof Phase 0 test, recipe writer: AI recipes from ai-recipes
+50 reports, 496 figures (169 planted wrong, 327 correct)
+
+Wrong figures caught : 169 of 169 = 100.0%   (pass: 90% or more)   PASS
+False alarms         : 0 of 327 correct = 0.0%   (pass: under 5%)   PASS
+Couldn't check       : 0 of 496 = 0.0%   (pass: under 20%)   PASS
+Gate: PASSED
+(planted wrong but marked Matched: 0; extra numbers not in the key: 0)
+
+Caught by kind of planted mistake:
+  near_miss       25 of  25
+  off             66 of  66
+  sign_flip       10 of  10
+  transposed      28 of  28
+  wrong_measure   20 of  20
+  wrong_period    13 of  13
+  wrong_segment    7 of   7
+
+Right verdict by kind of figure:
+  avg_clicks_ch     10 of  10
+  avg_opex          12 of  12
+  avg_order         10 of  10
+  best_month        14 of  14
+  cagr              11 of  11
+  channel_share     10 of  10
+  clicks_month      11 of  11
+  conv_ch            8 of   8
+  conv_pp           12 of  12
+  count             12 of  12
+  cpc                7 of   7
+  cps_ch             9 of   9
+  cust_growth       13 of  13
+  diff_spend        12 of  12
+  discount_share    10 of  10
+  gm_month          12 of  12
+  gm_pp             11 of  11
+  largest_order     15 of  15
+  max_spend         13 of  13
+  median_change     20 of  20
+  median_rev        10 of  10
+  median_spend      10 of  10
+  mom               12 of  12
+  new_customers     12 of  12
+  om_month          12 of  12
+  opex_year         13 of  13
+  order_count       11 of  11
+  pm_year           13 of  13
+  product_count     12 of  12
+  qoq                9 of   9
+  range_rev         11 of  11
+  region_avg        10 of  10
+  region_gap        11 of  11
+  region_share      10 of  10
+  rev_month         12 of  12
+  rev_per_cust      11 of  11
+  rev_year           9 of   9
+  sales_per_new     11 of  11
+  share_ch          10 of  10
+  signup_mom        11 of  11
+  signups_ch        14 of  14
+  spend_total       10 of  10
+  total_sales       11 of  11
+  yoy                9 of   9
+
+Every figure that did not get the right verdict:

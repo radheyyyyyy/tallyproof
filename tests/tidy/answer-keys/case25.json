@@ -1,0 +1,77 @@
+{
+  "case" : "case25",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "$23.1k",
+    "number" : "23.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 23110.94,
+    "kind" : "total_sales",
+    "sentence" : "In Q2, the shop sold goods worth $23.1k."
+  }, {
+    "written" : "251",
+    "number" : "251",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 251.0,
+    "kind" : "new_customers",
+    "sentence" : "New customers in Q2 totalled 251."
+  }, {
+    "written" : "$226.44",
+    "number" : "226.44",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 226.4370588235294,
+    "kind" : "region_avg",
+    "sentence" : "Orders from East averaged $226.44 in Q2."
+  }, {
+    "written" : "110",
+    "number" : "110",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 110.0,
+    "kind" : "order_count",
+    "sentence" : "Q2 saw 110 orders."
+  }, {
+    "written" : "$1,245",
+    "number" : "1,245",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 1243.41,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q2 came to $1,245."
+  }, {
+    "written" : "$162.50",
+    "number" : "162.50",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 210.09945454545453,
+    "kind" : "avg_order",
+    "sentence" : "The mean order in Q2 was worth $162.50."
+  }, {
+    "written" : "11.0%",
+    "number" : "11.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 11.004655556305224,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q2 was $164.52, up 11.0% on Q1."
+  }, {
+    "written" : "$164.52",
+    "number" : "164.52",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 164.51999999999998,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q2 was $164.52, up 11.0% on Q1."
+  }, {
+    "written" : "50%",
+    "number" : "50",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -50.4930966469428,
+    "kind" : "cust_growth",
+    "sentence" : "Compared with Q1, new customers were down 50% in Q2."
+  } ]
+}

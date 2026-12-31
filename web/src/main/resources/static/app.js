@@ -1,0 +1,105 @@
+let current = null, poll = null;
+
+async function loadMe() {
+  try {
+    const me = await api('/api/me');
+    $('who').textContent = me.email;
+    $('usage').textContent = 'Free plan: ' + me.used + ' of ' + me.limit + ' checks used this month.' + (me.ai ? '' : ' Recipes are written by the built-in rules (no AI set up).');
+  } catch (e) { if (e.status === 401) location.href = '/'; }
+}
+
+async function loadList() {
+  const ul = $('checks'); ul.replaceChildren();
+  const list = await api('/api/checks');
+  if (!list.length) { ul.append(el('li', { class: 'hint', text: 'No checks yet.' })); return; }
+  for (const c of list) {
+    let state;
+    if (c.status === 'DONE') state = el('span', { class: 'counts' },
+      el('span', { class: 'chip ok', text: c.matched + ' match' }), el('span', { class: 'chip bad', text: c.wrong + ' wrong' }), el('span', { class: 'chip na', text: c.notChecked + ' not checked' }));
+    else if (c.status === 'FAILED') state = el('span', { class: 'badline', text: 'Failed: ' + (c.error || '') });
+    else state = el('span', { class: 'hint', text: 'Checking…' });
+    ul.append(el('li', {}, el('span', {}, el('a', { href: '#' + c.id, text: c.report }), el('div', { class: 'hint', text: when(c.createdAt) })), state));
+  }
+}
+
+function figureBlock(f) {
+  const d = el('div', { class: 'fig ' + f.verdict });
+  d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }),
+    f.fixed ? el('span', { class: 'hint', text: '(recipe fixed by you)' }) : null));
+  d.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end));
+  if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail', text: 'The source gives ' + f.sourceValue + '.' }));
+  if (f.note) d.append(el('div', { class: 'detail', text: f.verdict === 'NOT_CHECKED' ? 'Why not: ' + f.note : 'Hint: ' + f.note + '.' }));
+  const how = el('details', {}, el('summary', { text: 'How it was checked, and fix it' }));
+  if (f.recipeWords) how.append(el('div', { class: 'detail', text: 'Recipe: ' + f.recipeWords }));
+  if (f.verdict === 'MATCHED' && f.sourceValue) how.append(el('div', { class: 'detail', text: 'Source value: ' + f.sourceValue }));
+  for (const c of (f.cells || [])) how.append(el('div', { class: 'detail mono', text: c }));
+  const ta = el('textarea', { 'aria-label': 'Recipe' });
+  ta.value = JSON.stringify(f.recipe || { op: 'sum', table: '', column: '', where: {} }, null, 2);
+  const m = el('div', { class: 'msg' });
+  const btn = el('button', { class: 'quiet', text: 'Re-check with this recipe', onclick: async () => {
+    m.className = 'msg'; m.textContent = '';
+    let recipe; try { recipe = JSON.parse(ta.value); } catch (e) { m.className = 'msg error'; m.textContent = 'That isn\'t valid JSON.'; return; }
+    try { await api('/api/checks/' + current + '/figures/' + f.n + '/fix', { method: 'POST', json: { recipe } }); openCheck(current); }
+    catch (e) { m.className = 'msg error'; m.textContent = e.message; }
+  }});
+  how.append(el('label', { text: 'Recipe (JSON). Change it if the checker picked the wrong cells.' }), ta, btn, m);
+  d.append(how);
+  return d;
+}
+
+async function openCheck(id) {
+  current = id;
+  $('home').classList.add('hidden'); $('one').classList.remove('hidden');
+  const c = await api('/api/checks/' + id);
+  $('title').textContent = c.report;
+  $('meta').textContent = 'Checked ' + when(c.createdAt) + (c.writer ? ' · recipes by ' + c.writer : '');
+  const counts = $('counts'); counts.replaceChildren();
+  if (c.status === 'DONE') {
+    counts.append(el('span', { class: 'chip ok', text: c.matched + ' match the source' }), el('span', { class: 'chip bad', text: c.wrong + ' wrong' }), el('span', { class: 'chip na', text: c.notChecked + " couldn't check" }));
+  } else if (c.status === 'FAILED') counts.append(el('span', { class: 'badline', text: c.error || 'This check failed.' }));
+  else { counts.append(el('span', { class: 'hint', text: 'Checking… this page updates by itself.' })); clearTimeout(poll); poll = setTimeout(() => openCheck(id), 1500); }
+  $('proofs').classList.toggle('hidden', c.status !== 'DONE');
+  const figs = $('figs'); figs.replaceChildren();
+  const order = { WRONG: 0, NOT_CHECKED: 1, MATCHED: 2 };
+  for (const f of [...(c.figures || [])].sort((a, b) => order[a.verdict] - order[b.verdict] || a.n - b.n)) figs.append(figureBlock(f));
+  if (!(c.figures || []).length && c.status === 'DONE') figs.append(el('p', { class: 'hint', text: 'No figures were found in this report.' }));
+  const links = $('links'); links.replaceChildren();
+  for (const l of c.proofLinks) {
+    links.append(el('li', {},
+      el('span', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.url }), el('div', { class: 'hint', text: (l.showNumbers ? 'Numbers shown' : 'Numbers hidden') + ' · ' + (l.active ? 'expires ' + when(l.expires) : 'turned off or expired') })),
+      l.active ? el('span', { class: 'row' },
+        el('button', { class: 'quiet', text: 'Copy', onclick: () => navigator.clipboard.writeText(l.url) }),
+        el('button', { class: 'danger', text: 'Turn off', onclick: async () => { await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
+  }
+  $('files').textContent = c.filesKept ? 'Kept encrypted until ' + when(c.filesDeletedBy) + ', so you can fix a recipe. Then deleted.' : 'Deleted. Results keep only the figures and the cells used.';
+  $('delfiles').classList.toggle('hidden', !c.filesKept);
+}
+
+$('mkproof').addEventListener('click', async () => {
+  const m = $('pmsg'); m.className = 'msg'; m.textContent = '';
+  try { await api('/api/checks/' + current + '/proofs', { method: 'POST', json: { showNumbers: $('shownums').checked } }); openCheck(current); }
+  catch (e) { m.className = 'msg error'; m.textContent = e.message; }
+});
+$('delfiles').addEventListener('click', async () => { await api('/api/checks/' + current + '/delete-files', { method: 'POST' }); openCheck(current); });
+$('logout').addEventListener('click', async () => { await api('/api/auth/logout', { method: 'POST' }); location.href = '/'; });
+
+$('upload').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('umsg'); m.className = 'msg'; m.textContent = '';
+  const fd = new FormData();
+  fd.append('report', $('report').files[0]);
+  for (const f of $('sheets').files) fd.append('sheets', f);
+  $('send').disabled = true;
+  try { const r = await api('/api/checks', { method: 'POST', body: fd }); location.hash = r.id; }
+  catch (err) { m.className = 'msg error'; m.textContent = err.message; }
+  finally { $('send').disabled = false; }
+});
+
+function route() {
+  clearTimeout(poll);
+  const id = location.hash.slice(1);
+  if (id) openCheck(id).catch(e => { if (e.status === 401) location.href = '/'; });
+  else { $('one').classList.add('hidden'); $('home').classList.remove('hidden'); current = null; loadMe(); loadList(); }
+}
+window.addEventListener('hashchange', route);
+route();

@@ -1,0 +1,14 @@
+[
+{"sentence":2,"text":"$26","label":"largest Q4 order","recipe":{"op":"max","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":3,"text":"$3,174","label":"Q4 South sales minus West sales","recipe":{"op":"diff","a":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"South"}},"b":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"West"}}}},
+{"sentence":4,"text":"43","label":"Q4 Plus orders","recipe":{"op":"count","table":"orders","where":{"quarter":"Q4","product":"Plus"}}},
+{"sentence":6,"text":"672","label":"Q4 new customers","recipe":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}},
+{"sentence":7,"text":"38.2%","label":"share of Q4 orders via Store","recipe":{"op":"share","part":{"op":"count","table":"orders","where":{"quarter":"Q4","channel":"Store"}},"whole":{"op":"count","table":"orders","where":{"quarter":"Q4"}}}},
+{"sentence":8,"text":"7.5%","label":"change in new customers Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}}},
+{"sentence":9,"text":"$242.90","label":"average Q4 South order","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"South"}}},
+{"sentence":10,"text":"21%","label":"change in median order value Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q3"}},"to":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":10,"text":"$176.92","label":"Q4 median order value","recipe":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":11,"text":"26.3%","label":"South share of Q4 sales","recipe":{"op":"share","part":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"South"}},"whole":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":12,"text":"$48.45","label":"Q4 sales per new customer","recipe":{"op":"ratio","of":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}},"percent":false}},
+{"sentence":13,"text":"110","label":"Q4 order count","recipe":{"op":"count","table":"orders","where":{"quarter":"Q4"}}}
+]

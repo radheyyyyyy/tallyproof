@@ -1,0 +1,13 @@
+[
+{"sentence": 2, "text": "33", "label": "Q2 Pro order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q2", "product": "Pro"}}},
+{"sentence": 3, "text": "24.4%", "label": "South share of Q2 sales", "recipe": {"op": "share", "part": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "South"}}, "whole": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}},
+{"sentence": 4, "text": "11.8%", "label": "New customers growth Q1 to Q2", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q1"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q2"}}}},
+{"sentence": 5, "text": "5.8%", "label": "Q2 discounts as share of sales", "recipe": {"op": "share", "part": {"op": "sum", "table": "orders", "column": "discount", "where": {"quarter": "Q2"}}, "whole": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}},
+{"sentence": 6, "text": "93", "label": "Q2 order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q2"}}},
+{"sentence": 7, "text": "17.3%", "label": "Q2 median order change vs Q1", "recipe": {"op": "pct_change", "from": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q1"}}, "to": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}},
+{"sentence": 7, "text": "$142.02", "label": "Q2 median order value", "recipe": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}},
+{"sentence": 9, "text": "$1,330", "label": "Q2 largest order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}},
+{"sentence": 10, "text": "41.1%", "label": "Store share of Q2 orders", "recipe": {"op": "share", "part": {"op": "count", "table": "orders", "where": {"quarter": "Q2", "channel": "Store"}}, "whole": {"op": "count", "table": "orders", "where": {"quarter": "Q2"}}}},
+{"sentence": 11, "text": "$1,886", "label": "Q2 North sales minus South sales", "recipe": {"op": "diff", "a": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "North"}}, "b": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "South"}}}},
+{"sentence": 12, "text": "11.9%", "label": "Sales growth Q1 to Q2", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q1"}}, "to": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}}
+]

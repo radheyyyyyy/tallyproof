@@ -1,0 +1,11 @@
+[
+{"sentence":2,"text":"$23.1k","label":"Q2 sales","recipe":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q2"}}},
+{"sentence":3,"text":"251","label":"Q2 new customers","recipe":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q2"}}},
+{"sentence":4,"text":"$226.44","label":"average Q2 East order","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q2","region":"East"}}},
+{"sentence":5,"text":"110","label":"Q2 order count","recipe":{"op":"count","table":"orders","where":{"quarter":"Q2"}}},
+{"sentence":6,"text":"$1,245","label":"largest Q2 order","recipe":{"op":"max","table":"orders","column":"order_value","where":{"quarter":"Q2"}}},
+{"sentence":8,"text":"$162.50","label":"mean Q2 order","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q2"}}},
+{"sentence":9,"text":"$164.52","label":"Q2 median order","recipe":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q2"}}},
+{"sentence":9,"text":"11.0%","label":"change in median order Q1 to Q2","recipe":{"op":"pct_change","from":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q1"}},"to":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q2"}}}},
+{"sentence":10,"text":"50%","label":"change in new customers Q1 to Q2","recipe":{"op":"pct_change","from":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q1"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q2"}}}}
+]

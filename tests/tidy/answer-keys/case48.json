@@ -1,0 +1,93 @@
+{
+  "case" : "case48",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "0.5",
+    "number" : "0.5",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 0.6916644253528892,
+    "kind" : "conv_pp",
+    "sentence" : "Overall conversion was up 0.5 percentage points in May compared with April."
+  }, {
+    "written" : "$5,289",
+    "number" : "5,289",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 5499.0,
+    "kind" : "median_spend",
+    "sentence" : "The median campaign spent $5,289."
+  }, {
+    "written" : "$9,538",
+    "number" : "9,538",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9538.0,
+    "kind" : "diff_spend",
+    "sentence" : "We spent $9,538 more on Search than on Video."
+  }, {
+    "written" : "10,277",
+    "number" : "10,277",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 10278.625,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "The average Social campaign got 10,277 clicks."
+  }, {
+    "written" : "81.6%",
+    "number" : "81.6",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 18.635042498274125,
+    "kind" : "share_ch",
+    "sentence" : "Social's share of ad spend was 81.6%."
+  }, {
+    "written" : "$11.97",
+    "number" : "11.97",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 11.971751412429379,
+    "kind" : "cps_ch",
+    "sentence" : "Cost per sign-up on Social was $11.97."
+  }, {
+    "written" : "$8,809",
+    "number" : "8,809",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8809.0,
+    "kind" : "max_spend",
+    "sentence" : "Our biggest single campaign spent $8,809."
+  }, {
+    "written" : "16,239",
+    "number" : "16,239",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 16239.0,
+    "kind" : "clicks_month",
+    "sentence" : "Campaigns in May drew 16,239 clicks."
+  }, {
+    "written" : "$0.52",
+    "number" : "0.52",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.5211583588464993,
+    "kind" : "cpc",
+    "sentence" : "Across all campaigns, the cost per click was $0.52."
+  }, {
+    "written" : "43",
+    "number" : "43",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 43.0,
+    "kind" : "count",
+    "sentence" : "In all, 43 campaigns ran from January to June."
+  }, {
+    "written" : "3,504",
+    "number" : "3,504",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 3540.0,
+    "kind" : "signups_ch",
+    "sentence" : "Social brought in 3,504 sign-ups."
+  } ]
+}

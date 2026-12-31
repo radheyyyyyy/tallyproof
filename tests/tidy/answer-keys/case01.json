@@ -1,0 +1,85 @@
+{
+  "case" : "case01",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "$15,081",
+    "number" : "15,081",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 15080.9,
+    "kind" : "total_sales",
+    "sentence" : "In Q3, the shop sold goods worth $15,081."
+  }, {
+    "written" : "$28.17",
+    "number" : "28.17",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 22.9193009118541,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q3 were $28.17."
+  }, {
+    "written" : "61%",
+    "number" : "61",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 16.147113235947458,
+    "kind" : "region_share",
+    "sentence" : "East accounted for 61% of sales in Q3."
+  }, {
+    "written" : "$165.72",
+    "number" : "165.72",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 165.72417582417583,
+    "kind" : "avg_order",
+    "sentence" : "Orders in Q3 averaged $165.72 each."
+  }, {
+    "written" : "$845",
+    "number" : "845",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 845.1099999999997,
+    "kind" : "region_gap",
+    "sentence" : "In Q3, West sold $845 more than East."
+  }, {
+    "written" : "19%",
+    "number" : "19",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 23.220973782771537,
+    "kind" : "cust_growth",
+    "sentence" : "New customers rose 19% from Q2 to Q3."
+  }, {
+    "written" : "5.3%",
+    "number" : "5.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5.335092733192316,
+    "kind" : "discount_share",
+    "sentence" : "In Q3, discounts were 5.3% of order value."
+  }, {
+    "written" : "$164.01",
+    "number" : "164.01",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 164.012,
+    "kind" : "region_avg",
+    "sentence" : "In Q3, the average West order was $164.01."
+  }, {
+    "written" : "22",
+    "number" : "22",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 28.0,
+    "kind" : "product_count",
+    "sentence" : "In Q3, 22 orders were for Basic."
+  }, {
+    "written" : "658",
+    "number" : "658",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 658.0,
+    "kind" : "new_customers",
+    "sentence" : "We added 658 new customers in Q3."
+  } ]
+}

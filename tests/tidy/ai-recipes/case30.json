@@ -1,0 +1,10 @@
+[
+{"sentence":2,"text":"9,996","label":"average clicks per Social campaign","recipe":{"op":"avg","table":"campaigns","column":"clicks","where":{"channel":"Social"}}},
+{"sentence":3,"text":"4,307","label":"Social sign-ups","recipe":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Social"}}},
+{"sentence":4,"text":"112,828","label":"May clicks","recipe":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"May"}}},
+{"sentence":5,"text":"€8,898","label":"most expensive campaign spend","recipe":{"op":"max","table":"campaigns","column":"spend"}},
+{"sentence":6,"text":"0.5 percentage points","label":"change in overall conversion rate, April to May","recipe":{"op":"pp_change","from":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"April"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"April"}},"percent":true},"to":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"May"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"May"}},"percent":true}}},
+{"sentence":7,"text":"520%","label":"change in sign-ups April to May","recipe":{"op":"pct_change","from":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"April"}},"to":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"May"}}}},
+{"sentence":8,"text":"€201.7k","label":"total ad spend","recipe":{"op":"sum","table":"campaigns","column":"spend"}},
+{"sentence":9,"text":"€9,323","label":"Video spend minus Search spend","recipe":{"op":"diff","a":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Video"}},"b":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Search"}}}}
+]

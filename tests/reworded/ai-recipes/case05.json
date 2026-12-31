@@ -1,0 +1,11 @@
+[
+{"sentence":2,"text":"6.3 percentage points","label":"Gross margin change April to May","recipe":{"op":"pp_change","from":{"op":"ratio","of":{"op":"diff","a":{"op":"value","table":"monthly","column":"revenue","where":{"month":"April"}},"b":{"op":"value","table":"monthly","column":"cogs","where":{"month":"April"}}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"April"}},"percent":true},"to":{"op":"ratio","of":{"op":"diff","a":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"b":{"op":"value","table":"monthly","column":"cogs","where":{"month":"May"}}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"percent":true}}},
+{"sentence":3,"text":"9.0%","label":"Revenue CAGR 2023-2026","recipe":{"op":"cagr","from":{"op":"value","table":"yearly","column":"revenue","where":{"year":2023}},"to":{"op":"value","table":"yearly","column":"revenue","where":{"year":2026}},"years":3}},
+{"sentence":4,"text":"€1,120,465","label":"Median monthly revenue","recipe":{"op":"median","table":"monthly","column":"revenue"}},
+{"sentence":5,"text":"€315.9k","label":"Average monthly opex","recipe":{"op":"avg","table":"monthly","column":"opex"}},
+{"sentence":6,"text":"39.2%","label":"May gross margin","recipe":{"op":"ratio","of":{"op":"diff","a":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"b":{"op":"value","table":"monthly","column":"cogs","where":{"month":"May"}}},"to":{"op":"value","table":"monthly","column":"revenue","where":{"month":"May"}},"percent":true}},
+{"sentence":7,"text":"€3,791,162","label":"Full-year opex","recipe":{"op":"sum","table":"monthly","column":"opex"}},
+{"sentence":8,"text":"€6.80M","label":"Revenue April to September","recipe":{"op":"sum","table":"monthly","column":"revenue","where":{"month":["April","May","June","July","August","September"]}}},
+{"sentence":9,"text":"9%","label":"2026 profit margin","recipe":{"op":"ratio","of":{"op":"value","table":"yearly","column":"profit","where":{"year":2026}},"to":{"op":"value","table":"yearly","column":"revenue","where":{"year":2026}},"percent":true}},
+{"sentence":10,"text":"€15.67 million","label":"2026 revenue","recipe":{"op":"value","table":"yearly","column":"revenue","where":{"year":2026}}}
+]

@@ -1,0 +1,10 @@
+[
+{"sentence":2,"text":"€155,876","label":"total ad spend","recipe":{"op":"sum","table":"campaigns","column":"spend"}},
+{"sentence":3,"text":"4,203","label":"Email sign-ups","recipe":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}}},
+{"sentence":4,"text":"€7.59","label":"Email cost per sign-up","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Email"}},"to":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}},"percent":false}},
+{"sentence":6,"text":"64,067","label":"June clicks","recipe":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"June"}}},
+{"sentence":7,"text":"€0.49","label":"overall cost per click","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend"},"to":{"op":"sum","table":"campaigns","column":"clicks"},"percent":false}},
+{"sentence":8,"text":"30","label":"number of campaigns","recipe":{"op":"count","table":"campaigns"}},
+{"sentence":10,"text":"€3,196","label":"Video spend minus Search spend","recipe":{"op":"diff","a":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Video"}},"b":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Search"}}}},
+{"sentence":11,"text":"0.5 points","label":"change in overall conversion rate, May to June","recipe":{"op":"pp_change","from":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"May"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"May"}},"percent":true},"to":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"June"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"June"}},"percent":true}}}
+]

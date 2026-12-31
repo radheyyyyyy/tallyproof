@@ -1,0 +1,11 @@
+[
+{"sentence": 2, "text": "$1,571", "label": "Social spend minus Video spend", "recipe": {"op": "diff", "a": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Social"}}, "b": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Video"}}}},
+{"sentence": 3, "text": "0.6 percentage points", "label": "April vs March conversion change in points", "recipe": {"op": "pp_change", "from": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "March"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "March"}}, "percent": true}, "to": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "April"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "April"}}, "percent": true}}},
+{"sentence": 4, "text": "63", "label": "Number of campaigns", "recipe": {"op": "count", "table": "campaigns"}},
+{"sentence": 5, "text": "35,010", "label": "April clicks", "recipe": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "April"}}},
+{"sentence": 6, "text": "37%", "label": "Signups growth March to April", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "March"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "April"}}}},
+{"sentence": 7, "text": "$8,924", "label": "Largest campaign spend", "recipe": {"op": "max", "table": "campaigns", "column": "spend"}},
+{"sentence": 8, "text": "$0.46", "label": "Overall cost per click", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "spend"}, "to": {"op": "sum", "table": "campaigns", "column": "clicks"}, "percent": false}},
+{"sentence": 9, "text": "40.8%", "label": "Email share of spend", "recipe": {"op": "share", "part": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Email"}}, "whole": {"op": "sum", "table": "campaigns", "column": "spend"}}},
+{"sentence": 10, "text": "$5,393", "label": "Median campaign spend", "recipe": {"op": "median", "table": "campaigns", "column": "spend"}}
+]

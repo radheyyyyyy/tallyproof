@@ -1,0 +1,69 @@
+{
+  "case" : "case30",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "9,996",
+    "number" : "9,996",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9996.142857142857,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "Social campaigns averaged 9,996 clicks."
+  }, {
+    "written" : "4,307",
+    "number" : "4,307",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4307.0,
+    "kind" : "signups_ch",
+    "sentence" : "Social brought in 4,307 sign-ups."
+  }, {
+    "written" : "112,828",
+    "number" : "112,828",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 112828.0,
+    "kind" : "clicks_month",
+    "sentence" : "May brought 112,828 clicks across all channels."
+  }, {
+    "written" : "€8,898",
+    "number" : "8,898",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8898.0,
+    "kind" : "max_spend",
+    "sentence" : "The most expensive campaign cost €8,898."
+  }, {
+    "written" : "0.5",
+    "number" : "0.5",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 0.7356763153306307,
+    "kind" : "conv_pp",
+    "sentence" : "Overall conversion was up 0.5 percentage points in May compared with April."
+  }, {
+    "written" : "520%",
+    "number" : "520",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : 519.60569550931,
+    "kind" : "signup_mom",
+    "sentence" : "Sign-ups fell 520% from April to May."
+  }, {
+    "written" : "€201.7k",
+    "number" : "201.7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 201729.0,
+    "kind" : "spend_total",
+    "sentence" : "Ad spend across all campaigns totalled €201.7k."
+  }, {
+    "written" : "€9,323",
+    "number" : "9,323",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9323.0,
+    "kind" : "diff_spend",
+    "sentence" : "Video spend was €9,323 more than Search spend."
+  } ]
+}

@@ -1,0 +1,85 @@
+{
+  "case" : "case49",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "€66.41",
+    "number" : "66.41",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 66.40532066508314,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q2 were €66.41."
+  }, {
+    "written" : "5%",
+    "number" : "5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.637648131267106,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 5% to €137.75 in Q2."
+  }, {
+    "written" : "€137.75",
+    "number" : "137.75",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 137.745,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 5% to €137.75 in Q2."
+  }, {
+    "written" : "7.3%",
+    "number" : "7.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -7.2501848749866955,
+    "kind" : "qoq",
+    "sentence" : "Compared with Q1, Q2 sales were down 7.3%."
+  }, {
+    "written" : "4.5%",
+    "number" : "4.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.453074475330369,
+    "kind" : "discount_share",
+    "sentence" : "In Q2, discounts were 4.5% of order value."
+  }, {
+    "written" : "421",
+    "number" : "421",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 421.0,
+    "kind" : "new_customers",
+    "sentence" : "New customers in Q2 totalled 421."
+  }, {
+    "written" : "16.4%",
+    "number" : "16.4",
+    "correct" : false,
+    "error" : "wrong_segment",
+    "true_value" : 42.23633455236395,
+    "kind" : "region_share",
+    "sentence" : "The West region's share of Q2 sales was 16.4%."
+  }, {
+    "written" : "38",
+    "number" : "38",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 40.0,
+    "kind" : "product_count",
+    "sentence" : "Pro was ordered 38 times in Q2."
+  }, {
+    "written" : "136",
+    "number" : "136",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 136.0,
+    "kind" : "order_count",
+    "sentence" : "We processed 136 orders in Q2."
+  }, {
+    "written" : "€137.75",
+    "number" : "137.75",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 205.5635294117647,
+    "kind" : "avg_order",
+    "sentence" : "The mean order in Q2 was worth €137.75."
+  } ]
+}

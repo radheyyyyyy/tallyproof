@@ -1,0 +1,10 @@
+[
+{"sentence":2,"text":"0.3 percentage points","label":"change in overall conversion rate, February to March","recipe":{"op":"pp_change","from":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"February"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"February"}},"percent":true},"to":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"month":"March"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"month":"March"}},"percent":true}}},
+{"sentence":3,"text":"€9.05","label":"Email cost per sign-up","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Email"}},"to":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}},"percent":false}},
+{"sentence":4,"text":"42","label":"number of campaigns","recipe":{"op":"count","table":"campaigns"}},
+{"sentence":6,"text":"€5,033","label":"median campaign spend","recipe":{"op":"median","table":"campaigns","column":"spend"}},
+{"sentence":7,"text":"5%","label":"Email conversion rate (sign-ups / clicks)","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"channel":"Email"}},"percent":true}},
+{"sentence":8,"text":"13,826","label":"average clicks per Email campaign","recipe":{"op":"avg","table":"campaigns","column":"clicks","where":{"channel":"Email"}}},
+{"sentence":10,"text":"€0.50","label":"overall cost per click","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend"},"to":{"op":"sum","table":"campaigns","column":"clicks"},"percent":false}},
+{"sentence":11,"text":"4,817","label":"Email sign-ups","recipe":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}}}
+]

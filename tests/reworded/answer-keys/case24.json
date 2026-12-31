@@ -1,0 +1,78 @@
+{
+ "case": "case24",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$9,956",
+   "number": "9,956",
+   "correct": false,
+   "error": "off",
+   "true_value": 8917.0,
+   "kind": "max_spend",
+   "sentence": "Our largest individual campaign had spend of $9,956."
+  },
+  {
+   "written": "49,258",
+   "number": "49,258",
+   "correct": true,
+   "error": null,
+   "true_value": 49258.0,
+   "kind": "clicks_month",
+   "sentence": "May's campaigns generated 49,258 clicks."
+  },
+  {
+   "written": "5%",
+   "number": "5",
+   "correct": false,
+   "error": "wrong_segment",
+   "true_value": 2.4851375311708876,
+   "kind": "conv_ch",
+   "sentence": "Social converted at a rate of 5%."
+  },
+  {
+   "written": "$0.35",
+   "number": "0.35",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 0.5305268495375876,
+   "kind": "cpc",
+   "sentence": "Cost per click, measured across every campaign, came to $0.35."
+  },
+  {
+   "written": "3,107",
+   "number": "3,107",
+   "correct": false,
+   "error": "off",
+   "true_value": 2621.0,
+   "kind": "signups_ch",
+   "sentence": "Altogether, Social campaigns delivered 3,107 registrations."
+  },
+  {
+   "written": "49",
+   "number": "49",
+   "correct": true,
+   "error": null,
+   "true_value": 49.0,
+   "kind": "count",
+   "sentence": "We ran 49 campaigns in total between January and June."
+  },
+  {
+   "written": "$17,784",
+   "number": "17,784",
+   "correct": true,
+   "error": null,
+   "true_value": 17784.0,
+   "kind": "diff_spend",
+   "sentence": "We spent $17,784 more on Email than we did on Search."
+  },
+  {
+   "written": "0.2",
+   "number": "0.2",
+   "correct": true,
+   "error": null,
+   "true_value": -0.21968989562352892,
+   "kind": "conv_pp",
+   "sentence": "From April to May, the overall conversion rate dipped by 0.2 percentage points."
+  }
+ ]
+}

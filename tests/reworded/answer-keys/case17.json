@@ -1,0 +1,105 @@
+{
+ "case": "case17",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$16.24 million",
+   "number": "16.24",
+   "correct": false,
+   "error": "off",
+   "true_value": 19255916.0,
+   "kind": "range_rev",
+   "sentence": "Full-year revenue, January through December, came to $16.24 million."
+  },
+  {
+   "written": "$1.59 million",
+   "number": "1.59",
+   "correct": true,
+   "error": null,
+   "true_value": 1587755.5,
+   "kind": "median_rev",
+   "sentence": "For the year, the median month's revenue stood at $1.59 million."
+  },
+  {
+   "written": "7.5%",
+   "number": "7.5",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 38.673002330149664,
+   "kind": "gm_month",
+   "sentence": "March's gross margin was 7.5%."
+  },
+  {
+   "written": "$14.16M",
+   "number": "14.16",
+   "correct": true,
+   "error": null,
+   "true_value": 14163928.0,
+   "kind": "rev_year",
+   "sentence": "Turnover in 2023 amounted to $14.16M."
+  },
+  {
+   "written": "15.0%",
+   "number": "15.0",
+   "correct": false,
+   "error": "off",
+   "true_value": 12.869226672149138,
+   "kind": "pm_year",
+   "sentence": "In 2023 we earned a profit margin of 15.0%."
+  },
+  {
+   "written": "17%",
+   "number": "17",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 7.511466664133034,
+   "kind": "om_month",
+   "sentence": "The March operating margin came out at 17%."
+  },
+  {
+   "written": "9.0%",
+   "number": "9.0",
+   "correct": false,
+   "error": "off",
+   "true_value": 10.554250905850095,
+   "kind": "yoy",
+   "sentence": "Annual revenue was up 9.0% in 2026 compared with 2025."
+  },
+  {
+   "written": "$5.11 million",
+   "number": "5.11",
+   "correct": true,
+   "error": null,
+   "true_value": 5106665.0,
+   "kind": "opex_year",
+   "sentence": "Operating expenses for the whole year totalled $5.11 million."
+  },
+  {
+   "written": "2.8%",
+   "number": "2.8",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": -2.84196758614204,
+   "kind": "mom",
+   "sentence": "March revenue was 2.8% higher than February's."
+  },
+  {
+   "written": "$1.57 million",
+   "number": "1.57",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 1745345.0,
+   "kind": "best_month",
+   "sentence": "Revenue in our best month of the year reached $1.57 million."
+  },
+  {
+   "written": "$1.68 million",
+   "number": "1.68",
+   "correct": true,
+   "error": null,
+   "true_value": 1684012.0,
+   "kind": "rev_month",
+   "sentence": "March turnover came in at $1.68 million."
+  }
+ ]
+}

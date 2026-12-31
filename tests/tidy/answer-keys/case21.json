@@ -1,0 +1,69 @@
+{
+  "case" : "case21",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "0.3",
+    "number" : "0.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -0.2904065728881493,
+    "kind" : "conv_pp",
+    "sentence" : "Overall conversion was down 0.3 percentage points in March compared with February."
+  }, {
+    "written" : "€9.05",
+    "number" : "9.05",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 9.049360146252285,
+    "kind" : "cps_ch",
+    "sentence" : "Cost per sign-up on Email was €9.05."
+  }, {
+    "written" : "42",
+    "number" : "42",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 42.0,
+    "kind" : "count",
+    "sentence" : "In all, 42 campaigns ran from January to June."
+  }, {
+    "written" : "€5,033",
+    "number" : "5,033",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 4736.5,
+    "kind" : "median_spend",
+    "sentence" : "The median campaign spent €5,033."
+  }, {
+    "written" : "5%",
+    "number" : "5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5.078016210233156,
+    "kind" : "conv_ch",
+    "sentence" : "Email turned 5% of clicks into sign-ups."
+  }, {
+    "written" : "13,826",
+    "number" : "13,826",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 12730.454545454546,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "The average Email campaign got 13,826 clicks."
+  }, {
+    "written" : "€0.50",
+    "number" : "0.50",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.5046592637336663,
+    "kind" : "cpc",
+    "sentence" : "Overall cost per click came to €0.50."
+  }, {
+    "written" : "4,817",
+    "number" : "4,817",
+    "correct" : false,
+    "error" : "wrong_segment",
+    "true_value" : 7111.0,
+    "kind" : "signups_ch",
+    "sentence" : "Email brought in 4,817 sign-ups."
+  } ]
+}

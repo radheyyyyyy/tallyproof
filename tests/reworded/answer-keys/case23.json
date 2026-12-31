@@ -1,0 +1,78 @@
+{
+ "case": "case23",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$445,714",
+   "number": "445,714",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 445173.9166666667,
+   "kind": "avg_opex",
+   "sentence": "Operating expenses ran at an average of $445,714 per month."
+  },
+  {
+   "written": "$483.24",
+   "number": "483.24",
+   "correct": true,
+   "error": null,
+   "true_value": 483.2435754189944,
+   "kind": "rev_per_cust",
+   "sentence": "Each customer brought in $483.24 of revenue in August."
+  },
+  {
+   "written": "0.1%",
+   "number": "0.1",
+   "correct": true,
+   "error": null,
+   "true_value": 0.11371218491163725,
+   "kind": "mom",
+   "sentence": "Revenue edged up 0.1% between July and August."
+  },
+  {
+   "written": "10.5%",
+   "number": "10.5",
+   "correct": true,
+   "error": null,
+   "true_value": 10.503915579776326,
+   "kind": "om_month",
+   "sentence": "The August operating margin was 10.5%."
+  },
+  {
+   "written": "$1,730,012",
+   "number": "1,730,012",
+   "correct": true,
+   "error": null,
+   "true_value": 1730012.0,
+   "kind": "rev_month",
+   "sentence": "Revenue for the month of August amounted to $1,730,012."
+  },
+  {
+   "written": "$1,407,169",
+   "number": "1,407,169",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 1758777.0,
+   "kind": "best_month",
+   "sentence": "The year's best month generated revenue of $1,407,169."
+  },
+  {
+   "written": "$14.61M",
+   "number": "14.61",
+   "correct": true,
+   "error": null,
+   "true_value": 14611563.0,
+   "kind": "rev_year",
+   "sentence": "In 2023, revenue reached $14.61M."
+  },
+  {
+   "written": "5.3",
+   "number": "5.3",
+   "correct": true,
+   "error": null,
+   "true_value": -5.3028729393589416,
+   "kind": "gm_pp",
+   "sentence": "August's gross margin fell 5.3 points from July's level."
+  }
+ ]
+}

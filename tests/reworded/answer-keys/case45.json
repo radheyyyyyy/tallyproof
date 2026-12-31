@@ -1,0 +1,87 @@
+{
+ "case": "case45",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac4,455",
+   "number": "4,455",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 4099.0,
+   "kind": "median_spend",
+   "sentence": "Spend for the median campaign was \u20ac4,455."
+  },
+  {
+   "written": "13.5%",
+   "number": "13.5",
+   "correct": true,
+   "error": null,
+   "true_value": -13.47305389221557,
+   "kind": "signup_mom",
+   "sentence": "February registrations fell 13.5% compared with January."
+  },
+  {
+   "written": "85,956",
+   "number": "85,956",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 65141.0,
+   "kind": "clicks_month",
+   "sentence": "February campaigns generated 85,956 clicks."
+  },
+  {
+   "written": "\u20ac8,918",
+   "number": "8,918",
+   "correct": true,
+   "error": null,
+   "true_value": 8918.0,
+   "kind": "max_spend",
+   "sentence": "The most expensive single campaign cost \u20ac8,918."
+  },
+  {
+   "written": "\u20ac16,758",
+   "number": "16,758",
+   "correct": false,
+   "error": "off",
+   "true_value": 14202.0,
+   "kind": "diff_spend",
+   "sentence": "Search outspent Video by \u20ac16,758."
+  },
+  {
+   "written": "21.8%",
+   "number": "21.8",
+   "correct": false,
+   "error": "off",
+   "true_value": 22.80451851564085,
+   "kind": "share_ch",
+   "sentence": "Social made up 21.8% of total spend."
+  },
+  {
+   "written": "52",
+   "number": "52",
+   "correct": true,
+   "error": null,
+   "true_value": 52.0,
+   "kind": "count",
+   "sentence": "In all, we ran 52 campaigns."
+  },
+  {
+   "written": "2,425",
+   "number": "2,425",
+   "correct": true,
+   "error": null,
+   "true_value": 2425.0,
+   "kind": "signups_ch",
+   "sentence": "Social campaigns delivered a combined 2,425 registrations."
+  },
+  {
+   "written": "\u20ac231,669",
+   "number": "231,669",
+   "correct": true,
+   "error": null,
+   "true_value": 231669.0,
+   "kind": "spend_total",
+   "sentence": "Ad spend summed across all campaigns came to \u20ac231,669."
+  }
+ ]
+}

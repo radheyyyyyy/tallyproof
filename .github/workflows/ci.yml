@@ -1,0 +1,50 @@
+# Runs on every push. Render deploys only when this passes (autoDeployTrigger: checksPass).
+name: checks
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      # A throwaway test database. Its password is made fresh for each run and never stored anywhere.
+      - name: Start a test PostgreSQL with a one-run password
+        run: |
+          PGPASS="$(openssl rand -hex 24)"
+          echo "::add-mask::$PGPASS"
+          echo "PGPASSWORD=$PGPASS" >> "$GITHUB_ENV"
+          docker run -d --name pg -p 127.0.0.1:5432:5432 \
+            -e POSTGRES_USER=tallyproof -e POSTGRES_PASSWORD="$PGPASS" -e POSTGRES_DB=tallyproof postgres:16
+          for i in $(seq 1 60); do docker exec pg pg_isready -U tallyproof -q && break; sleep 1; done
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Build
+        run: mvn -B -q -DskipTests install
+      - name: Phase 0 accuracy gate (tidy and reworded reports, AI recipes)
+        run: |
+          CLI=engine/target/tallyproof-engine-0.1.0-cli.jar
+          for set in tidy reworded; do
+            java -jar $CLI test tests/$set --writer files:tests/$set/ai-recipes | tee /tmp/score-$set.txt
+            grep -q "Gate: PASSED" /tmp/score-$set.txt
+          done
+      - name: Start the web app on PostgreSQL
+        run: |
+          export TALLYPROOF_FILES_KEY="$(head -c 32 /dev/urandom | base64)"
+          export SPRING_PROFILES_ACTIVE=postgres TALLYPROOF_SECURE_COOKIES=false TALLYPROOF_WORKERS=1
+          export DATABASE_URL="postgresql://tallyproof:${PGPASSWORD}@localhost:5432/tallyproof?sslmode=disable"
+          nohup java -jar web/target/tallyproof-web.jar --tallyproof.data-dir=/tmp/tp-data > /tmp/app.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf localhost:8080/api/health && break; sleep 1; done
+      - name: Full flow test
+        run: |
+          out=$(CLI=engine/target/tallyproof-engine-0.1.0-cli.jar DATA=/tmp/tp-data PSQL="psql -h localhost -U tallyproof tallyproof" \
+            bash web/test/e2e.sh /tmp/app.log tests/tidy)
+          echo "$out"
+          echo "$out" | grep -q "failed 0"
+      - name: App log if something failed
+        if: failure()
+        run: tail -200 /tmp/app.log

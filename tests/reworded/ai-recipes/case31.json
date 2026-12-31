@@ -1,0 +1,11 @@
+[
+{"sentence": 2, "text": "€48.14", "label": "Q4 sales per new customer", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q4"}}, "percent": false}},
+{"sentence": 3, "text": "3.7%", "label": "Q4 discounts as share of sales", "recipe": {"op": "share", "part": {"op": "sum", "table": "orders", "column": "discount", "where": {"quarter": "Q4"}}, "whole": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}}},
+{"sentence": 5, "text": "28", "label": "Q4 Pro order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q4", "product": "Pro"}}},
+{"sentence": 6, "text": "€1,628", "label": "Q4 largest order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}},
+{"sentence": 7, "text": "€259.79", "label": "Q4 East average order value", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q4", "region": "East"}}},
+{"sentence": 8, "text": "€1,074", "label": "Q4 East sales minus West sales", "recipe": {"op": "diff", "a": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4", "region": "East"}}, "b": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q4", "region": "West"}}}},
+{"sentence": 9, "text": "2.0%", "label": "New customers growth Q3 to Q4", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q4"}}}},
+{"sentence": 10, "text": "€207.14", "label": "Q4 median order value", "recipe": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}},
+{"sentence": 10, "text": "65.3%", "label": "Q4 median order change vs Q3", "recipe": {"op": "pct_change", "from": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "to": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q4"}}}}
+]

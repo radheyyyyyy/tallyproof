@@ -1,0 +1,87 @@
+{
+ "case": "case05",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "6.3",
+   "number": "6.3",
+   "correct": true,
+   "error": null,
+   "true_value": -6.277067764890667,
+   "kind": "gm_pp",
+   "sentence": "Between April and May, the gross margin contracted by 6.3 percentage points."
+  },
+  {
+   "written": "9.0%",
+   "number": "9.0",
+   "correct": true,
+   "error": null,
+   "true_value": 8.965911564691066,
+   "kind": "cagr",
+   "sentence": "Revenue has compounded at 9.0% annually from 2023 through 2026."
+  },
+  {
+   "written": "\u20ac1,120,465",
+   "number": "1,120,465",
+   "correct": true,
+   "error": null,
+   "true_value": 1120464.5,
+   "kind": "median_rev",
+   "sentence": "Across the year, median monthly turnover came to \u20ac1,120,465."
+  },
+  {
+   "written": "\u20ac315.9k",
+   "number": "315.9",
+   "correct": true,
+   "error": null,
+   "true_value": 315930.1666666667,
+   "kind": "avg_opex",
+   "sentence": "Operating expenses averaged \u20ac315.9k a month."
+  },
+  {
+   "written": "39.2%",
+   "number": "39.2",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 38.970910234022796,
+   "kind": "gm_month",
+   "sentence": "In May, we achieved a gross margin of 39.2%."
+  },
+  {
+   "written": "\u20ac3,791,162",
+   "number": "3,791,162",
+   "correct": true,
+   "error": null,
+   "true_value": 3791162.0,
+   "kind": "opex_year",
+   "sentence": "Operating expenses for the full year totalled \u20ac3,791,162."
+  },
+  {
+   "written": "\u20ac6.80M",
+   "number": "6.80",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 6775796.0,
+   "kind": "range_rev",
+   "sentence": "Combined revenue for the months of April through September amounted to \u20ac6.80M."
+  },
+  {
+   "written": "9%",
+   "number": "9",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 6.336915491559612,
+   "kind": "pm_year",
+   "sentence": "The 2026 profit margin was 9%."
+  },
+  {
+   "written": "\u20ac15.67 million",
+   "number": "15.67",
+   "correct": false,
+   "error": "off",
+   "true_value": 13408211.0,
+   "kind": "rev_year",
+   "sentence": "Turnover for the 2026 year reached \u20ac15.67 million."
+  }
+ ]
+}

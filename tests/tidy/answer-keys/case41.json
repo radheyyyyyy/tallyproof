@@ -1,0 +1,77 @@
+{
+  "case" : "case41",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "€4.36 million",
+    "number" : "4.36",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4360307.0,
+    "kind" : "opex_year",
+    "sentence" : "Operating costs for the year totalled €4.36 million."
+  }, {
+    "written" : "8%",
+    "number" : "8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8.415202981701707,
+    "kind" : "cagr",
+    "sentence" : "Revenue grew at a compound annual rate of 8% from 2023 to 2026."
+  }, {
+    "written" : "€1.13 million",
+    "number" : "1.13",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 1306367.5,
+    "kind" : "median_rev",
+    "sentence" : "Median monthly revenue for the year was €1.13 million."
+  }, {
+    "written" : "€4.08M",
+    "number" : "4.08",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 3917792.0,
+    "kind" : "range_rev",
+    "sentence" : "Revenue from April to June added up to €4.08M."
+  }, {
+    "written" : "41%",
+    "number" : "41",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 41.179316267209934,
+    "kind" : "gm_month",
+    "sentence" : "The gross margin for June stood at 41%."
+  }, {
+    "written" : "9.8%",
+    "number" : "9.8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -9.814306652673764,
+    "kind" : "mom",
+    "sentence" : "Compared with May, June revenue was down 9.8%."
+  }, {
+    "written" : "€1.13M",
+    "number" : "1.13",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1448405.0,
+    "kind" : "best_month",
+    "sentence" : "The best month of the year brought in €1.13M of revenue."
+  }, {
+    "written" : "€1,467,411",
+    "number" : "1,467,411",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1213398.0,
+    "kind" : "rev_month",
+    "sentence" : "June revenue came in at €1,467,411."
+  }, {
+    "written" : "0.9",
+    "number" : "0.9",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : 0.8928383461667693,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin was down 0.9 points in June compared with May."
+  } ]
+}

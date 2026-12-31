@@ -1,0 +1,93 @@
+{
+  "case" : "case19",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "€1,806",
+    "number" : "1,806",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1481.4300000000003,
+    "kind" : "region_gap",
+    "sentence" : "In Q2, South sold €1,806 more than West."
+  }, {
+    "written" : "11.8%",
+    "number" : "11.8",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : 11.781162957522675,
+    "kind" : "qoq",
+    "sentence" : "Total sales fell 11.8% from Q1 to Q2."
+  }, {
+    "written" : "27.1%",
+    "number" : "27.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 27.1447841306488,
+    "kind" : "region_share",
+    "sentence" : "South accounted for 27.1% of sales in Q2."
+  }, {
+    "written" : "42.2%",
+    "number" : "42.2",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 24.171539961013647,
+    "kind" : "cust_growth",
+    "sentence" : "Compared with Q1, new customers were up 42.2% in Q2."
+  }, {
+    "written" : "48.5%",
+    "number" : "48.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 48.51485148514851,
+    "kind" : "channel_share",
+    "sentence" : "Store orders were 48.5% of all orders in Q2."
+  }, {
+    "written" : "4.5%",
+    "number" : "4.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.459751134623275,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q2 came to 4.5% of sales."
+  }, {
+    "written" : "€245.82",
+    "number" : "245.82",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 245.8196153846154,
+    "kind" : "region_avg",
+    "sentence" : "Orders from South averaged €245.82 in Q2."
+  }, {
+    "written" : "€233.12",
+    "number" : "233.12",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 233.12138613861384,
+    "kind" : "avg_order",
+    "sentence" : "The mean order in Q2 was worth €233.12."
+  }, {
+    "written" : "23",
+    "number" : "23",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 23.0,
+    "kind" : "product_count",
+    "sentence" : "In Q2, 23 orders were for Basic."
+  }, {
+    "written" : "€36.96",
+    "number" : "36.96",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 36.96273155416012,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q2 were €36.96."
+  }, {
+    "written" : "€1,040",
+    "number" : "1,040",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1317.26,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q2 came to €1,040."
+  } ]
+}

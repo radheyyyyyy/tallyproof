@@ -1,0 +1,200 @@
+Tallyproof Phase 0 test, recipe writer: rules (no AI)
+50 reports, 496 figures (169 planted wrong, 327 correct)
+
+Wrong figures caught : 148 of 169 = 87.6%   (pass: 90% or more)   FAIL
+False alarms         : 76 of 327 correct = 23.2%   (pass: under 5%)   FAIL
+Couldn't check       : 59 of 496 = 11.9%   (pass: under 20%)   PASS
+Gate: NOT PASSED
+(planted wrong but marked Matched: 0; extra numbers not in the key: 0)
+
+Caught by kind of planted mistake:
+  near_miss       23 of  25
+  off             60 of  66
+  sign_flip        6 of  10
+  transposed      23 of  28
+  wrong_measure   20 of  20
+  wrong_period    12 of  13
+  wrong_segment    4 of   7
+
+Right verdict by kind of figure:
+  avg_clicks_ch     10 of  10
+  avg_opex          12 of  12
+  avg_order          6 of  10
+  best_month        11 of  14
+  cagr              11 of  11
+  channel_share      4 of  10
+  clicks_month      11 of  11
+  conv_ch            0 of   8
+  conv_pp           12 of  12
+  count             12 of  12
+  cpc                7 of   7
+  cps_ch             2 of   9
+  cust_growth        8 of  13
+  diff_spend         6 of  12
+  discount_share     6 of  10
+  gm_month          12 of  12
+  gm_pp             11 of  11
+  largest_order     13 of  15
+  max_spend          8 of  13
+  median_change     14 of  20
+  median_rev        10 of  10
+  median_spend      10 of  10
+  mom               12 of  12
+  new_customers      7 of  12
+  om_month          12 of  12
+  opex_year         13 of  13
+  order_count        7 of  11
+  pm_year           13 of  13
+  product_count      5 of  12
+  qoq                6 of   9
+  range_rev          7 of  11
+  region_avg         5 of  10
+  region_gap         4 of  11
+  region_share       7 of  10
+  rev_month         12 of  12
+  rev_per_cust      11 of  11
+  rev_year           9 of   9
+  sales_per_new      5 of  11
+  share_ch          10 of  10
+  signup_mom         2 of  11
+  signups_ch         4 of  14
+  spend_total        6 of  10
+  total_sales        0 of  11
+  yoy                8 of   9
+
+Every figure that did not get the right verdict:
+  case01 | correct | NOT_CHECKED | $15,081 | total_sales | no recipe | Turnover for the three months to September came to $15,081.
+  case01 | planted:transposed | NOT_CHECKED | 61% | region_share | no recipe | The East region generated 61% of total turnover during the September quarter.
+  case01 | correct | NOT_CHECKED | $845 | region_gap | no recipe | West outsold East by $845 in the third quarter.
+  case01 | correct | WRONG | 5.3% | discount_share |  | source=100 | Discounting in Q3 equated to 5.3% of the value of orders placed.
+  case01 | correct | WRONG | $164.01 | region_avg |  | source=170.9108888888888888888888888888889 | Customers in the West spent an average of $164.01 per order over the three months to September.
+  case01 | correct | WRONG | 658 | new_customers |  | source=2397 | During the September quarter, we welcomed 658 new customers.
+  case03 | correct | WRONG | $9.72 | cps_ch |  | source=44141 | Each registration acquired through Search cost us $9.72.
+  case03 | correct | WRONG | 5% | conv_ch |  | source=30.87545064961567240323787497449153 | Search converted clicks into sign-ups at a rate of 5%.
+  case03 | correct | NOT_CHECKED | 61.0% | signup_mom | no recipe | Registrations jumped 61.0% from January to February.
+  case03 | correct | NOT_CHECKED | $254 | diff_spend | no recipe | We put $254 more into Social than into Email.
+  case03 | correct | WRONG | $213,953 | spend_total | the written number matches if the filter on month is dropped | source=49624 | Across the six months to June, total advertising spend reached $213,953.
+  case04 | correct | NOT_CHECKED | €18,073 | total_sales | no recipe | Fourth-quarter turnover totalled €18,073.
+  case04 | correct | NOT_CHECKED | 17% | cust_growth | no recipe | New customer numbers grew 17% in the fourth quarter relative to the third.
+  case04 | correct | WRONG | 55.3% | channel_share |  | source=58.73925501432664756446991404011461 | In the three months to December, the online channel accounted for 55.3% of all orders.
+  case04 | correct | NOT_CHECKED | 18.4% | region_share | no recipe | South contributed 18.4% of fourth-quarter takings.
+  case04 | correct | WRONG | 32 | product_count |  | source=110 | There were 32 orders for Basic during the fourth quarter.
+  case04 | correct | WRONG | 94 | order_count |  | source=349 | The shop took 94 orders in total over the December quarter.
+  case06 | correct | WRONG | $235,469 | spend_total | the written number matches if the filter on month is dropped | source=39305 | Advertising spend for the January-to-June period totalled $235,469.
+  case06 | correct | WRONG | $9,059 | diff_spend |  | source=95893 | Search spend exceeded Social spend by $9,059.
+  case06 | correct | NOT_CHECKED | 204.3% | signup_mom | no recipe | Registrations surged 204.3% between February and March.
+  case06 | correct | WRONG | $8.27 | cps_ch |  | source=38100 | The cost per registration on Email was $8.27.
+  case07 | correct | WRONG | $215.70 | avg_order |  | source=206.9879768786127167630057803468208 | The average order value for the quarter to September was $215.70.
+  case07 | correct | WRONG | 90 | order_count |  | source=346 | The shop handled 90 orders over the three months to September.
+  case07 | planted:transposed | NOT_CHECKED | $19,143 | total_sales | no recipe | Third-quarter takings amounted to $19,143.
+  case07 | correct | WRONG | $28.80 | sales_per_new |  | source=2643 | Over the third quarter, turnover per new customer worked out at $28.80.
+  case07 | planted:near_miss | NOT_CHECKED | 27% | cust_growth | no recipe | We saw a 27% increase in new customers from the June quarter to the September quarter.
+  case08 | correct | WRONG | €895,144 | best_month | the written number matches if sum is replaced by max | source=9647669 | Revenue in the year's strongest month reached €895,144.
+  case09 | correct | NOT_CHECKED | €33.24 | cps_ch | no recipe | On Email, we paid €33.24 for every registration.
+  case09 | correct | NOT_CHECKED | 68.0% | signup_mom | no recipe | Registrations in March were 68.0% higher than in February.
+  case09 | correct | WRONG | 637 | signups_ch |  | source=4 | Email campaigns delivered a total of 637 registrations.
+  case09 | correct | WRONG | €30,937 | diff_spend |  | source=103009 | Search spend came in €30,937 above Video spend.
+  case10 | correct | WRONG | $1,320 | largest_order |  | source=1520.16 | The single largest order of the third quarter came to $1,320.
+  case10 | correct | WRONG | 4.2% | discount_share |  | source=100 | Discounts handed out during the September quarter were equal to 4.2% of turnover.
+  case10 | planted:off | NOT_CHECKED | 33.9% | qoq | no recipe | Third-quarter turnover rose 33.9% on the second quarter.
+  case10 | correct | WRONG | 38.1% | channel_share |  | source=39.84668940539400119554133408347692 | The Store channel accounted for 38.1% of all Q3 orders.
+  case10 | correct | WRONG | $63.74 | sales_per_new |  | source=406 | Takings per new customer reached $63.74 in Q3.
+  case10 | correct | WRONG | $246.47 | avg_order |  | source=204.0910304449648711943793911007026 | The mean order value over the quarter to September was $246.47.
+  case10 | correct | WRONG | 406 | new_customers |  | source=2069 | In the third quarter, 406 new customers were acquired.
+  case10 | correct | NOT_CHECKED | $1,135 | region_gap | no recipe | In the September quarter, North outsold West by $1,135.
+  case10 | planted:transposed | NOT_CHECKED | $52.9k | total_sales | no recipe | Shop turnover for the three months to September was $52.9k.
+  case12 | correct | NOT_CHECKED | 1,622 | signups_ch | no recipe | The Social channel generated 1,622 registrations.
+  case12 | correct | WRONG | $154,819 | spend_total | the written number matches if the filter on month is dropped | source=11702 | We spent $154,819 on advertising in total over January to June.
+  case12 | correct | NOT_CHECKED | 2.2% | conv_ch | no recipe | Social's click-to-sign-up conversion rate was 2.2%.
+  case12 | planted:transposed | NOT_CHECKED | $8,699 | max_spend | no recipe | The top-spending campaign put out $8,699.
+  case13 | correct | WRONG | $292.83 | region_avg |  | source=238.6212676056338028169014084507042 | North orders averaged $292.83 during the second quarter.
+  case13 | planted:off | NOT_CHECKED | $31,545 | total_sales | no recipe | Second-quarter turnover reached $31,545 in total.
+  case13 | correct | WRONG | 5% | discount_share |  | source=100 | Discounts during the June quarter amounted to 5% of takings.
+  case13 | correct | WRONG | $4,205 | region_gap |  | source=6306.44 | In the second quarter, North sold $4,205 more than South did.
+  case13 | correct | WRONG | $57.70 | sales_per_new |  | source=525 | Turnover per new customer for Q2 was $57.70.
+  case13 | correct | WRONG | 525 | new_customers |  | source=2408 | We gained 525 new customers over the three months to June.
+  case13 | correct | WRONG | $1,104 | largest_order |  | source=1374.36 | The biggest individual order of the June quarter came to $1,104.
+  case14 | correct | WRONG | $4,190,100 | range_rev |  | source=1532025 | Combined turnover across February, March and April was $4,190,100.
+  case15 | planted:sign_flip | NOT_CHECKED | 220.5% | signup_mom | no recipe | Registrations in March fell 220.5% against February.
+  case15 | correct | WRONG | 4.5% | conv_ch |  | source=32.16499832290951241161048603679559 | Email converted 4.5% of its clicks into registrations.
+  case15 | correct | WRONG | $8,891 | max_spend | the written number matches if sum is replaced by max | source=253341 | The most we spent on any one campaign was $8,891.
+  case16 | correct | NOT_CHECKED | 65.3% | cust_growth | no recipe | New customer numbers increased 65.3% between the June and September quarters.
+  case16 | correct | WRONG | €42.57 | sales_per_new |  | source=40.28564992961051149694978883153449 | Third-quarter sales per new customer stood at €42.57.
+  case16 | correct | NOT_CHECKED | €28.0k | total_sales | no recipe | The shop's turnover in Q3 came to €28.0k.
+  case16 | correct | WRONG | €237.37 | avg_order |  | source=201.0508665105386416861826697892272 | The average order over the three months to September was worth €237.37.
+  case16 | correct | NOT_CHECKED | 19.7% | median_change | no recipe | The median order value climbed 19.7% in the third quarter, to €165.87.
+  case16 | correct | WRONG | €165.87 | median_change |  | source=139.35 | The median order value climbed 19.7% in the third quarter, to €165.87.
+  case16 | correct | NOT_CHECKED | 37.9% | qoq | no recipe | Sales grew 37.9% in the third quarter versus the second.
+  case16 | correct | WRONG | 37 | product_count |  | source=143 | Pro was ordered 37 times during the third quarter.
+  case18 | correct | NOT_CHECKED | 153.9% | signup_mom | no recipe | June registrations were 153.9% higher than May's.
+  case18 | correct | WRONG | 772 | signups_ch |  | source=10 | Social campaigns generated 772 registrations altogether.
+  case19 | planted:sign_flip | NOT_CHECKED | 11.8% | qoq | no recipe | Overall turnover declined 11.8% from the first quarter to the second.
+  case19 | correct | WRONG | 48.5% | channel_share |  | source=44.24778761061946902654867256637168 | During the three months to June, the Store channel took 48.5% of all orders.
+  case19 | correct | WRONG | 4.5% | discount_share |  | source=5.022144664158494710348007517001015 | Discounts in the second quarter were equivalent to 4.5% of sales.
+  case19 | correct | WRONG | €233.12 | avg_order |  | source=206.0815265486725663716814159292035 | The mean value of a second-quarter order was €233.12.
+  case19 | correct | WRONG | 23 | product_count |  | source=124 | Basic was ordered 23 times in the June quarter.
+  case19 | correct | WRONG | €36.96 | sales_per_new |  | source=637 | Q2 takings per new customer came to €36.96.
+  case20 | correct | WRONG | €1.57 million | best_month | the written number matches if sum is replaced by max | source=17260978 | The year's top month produced revenue of €1.57 million.
+  case20 | correct | WRONG | €4.26 million | range_rev |  | source=1413098 | Revenue across June, July and August totalled €4.26 million.
+  case21 | correct | WRONG | €9.05 | cps_ch |  | source=64350 | Email registrations cost €9.05 each.
+  case21 | correct | NOT_CHECKED | 5% | conv_ch | no recipe | Email's conversion rate from click to sign-up was 5%.
+  case21 | planted:wrong_segment | NOT_CHECKED | 4,817 | signups_ch | no recipe | Email generated 4,817 registrations.
+  case22 | correct | NOT_CHECKED | $3,174 | region_gap | no recipe | South outsold West by $3,174 over the three months to December.
+  case22 | correct | WRONG | 43 | product_count |  | source=171 | There were 43 orders for Plus in the fourth quarter.
+  case22 | correct | WRONG | 38.2% | channel_share |  | source=36.72304152238227970081910002566724 | The Store channel accounted for 38.2% of fourth-quarter orders.
+  case22 | correct | WRONG | $242.90 | region_avg |  | source=202.41848 | Orders from the South averaged $242.90 in the December quarter.
+  case22 | correct | NOT_CHECKED | 21% | median_change | no recipe | In the fourth quarter, median order value increased 21% to $176.92.
+  case22 | correct | WRONG | $176.92 | median_change |  | source=151.855 | In the fourth quarter, median order value increased 21% to $176.92.
+  case22 | planted:off | NOT_CHECKED | 26.3% | region_share | no recipe | South made up 26.3% of Q4 turnover.
+  case22 | correct | WRONG | $48.45 | sales_per_new |  | source=44.50360721442885771543086172344689 | Fourth-quarter sales per new customer came to $48.45.
+  case24 | planted:wrong_segment | NOT_CHECKED | 5% | conv_ch | no recipe | Social converted at a rate of 5%.
+  case25 | correct | NOT_CHECKED | $23.1k | total_sales | no recipe | Turnover for the second quarter was $23.1k.
+  case25 | correct | WRONG | 251 | new_customers |  | source=1836 | The June quarter brought in 251 new customers in total.
+  case25 | correct | WRONG | 110 | order_count |  | source=496 | The shop took 110 orders during the second quarter.
+  case25 | correct | NOT_CHECKED | 50% | cust_growth | no recipe | New customers fell 50% from the first quarter to the second.
+  case26 | correct | NOT_CHECKED | 10.6% | yoy | no recipe | Full-year takings for 2026 rose 10.6% compared with the prior year, 2025.
+  case26 | correct | WRONG | €1,262,775 | best_month | the written number matches if sum is replaced by max | source=13670880 | Our strongest single month delivered revenue of €1,262,775.
+  case27 | correct | WRONG | €155,876 | spend_total | the written number matches if the filter on month is dropped | source=29106 | Across January to June, total advertising spend reached €155,876.
+  case27 | correct | NOT_CHECKED | 4,203 | signups_ch | no recipe | The Email channel generated 4,203 registrations.
+  case27 | correct | WRONG | €7.59 | cps_ch |  | source=31917 | On Email, each registration cost us €7.59.
+  case28 | planted:near_miss | NOT_CHECKED | 24.7% | cust_growth | no recipe | New-customer numbers in the September quarter fell 24.7% from the June quarter.
+  case28 | planted:off | NOT_CHECKED | €364 | region_gap | no recipe | South outsold West by €364 during Q3.
+  case28 | correct | NOT_CHECKED | €12,453 | total_sales | no recipe | Total takings for Q3 amounted to €12,453.
+  case30 | correct | NOT_CHECKED | 4,307 | signups_ch | no recipe | The Social channel delivered 4,307 registrations.
+  case30 | correct | NOT_CHECKED | €8,898 | max_spend | no recipe | Our costliest campaign came in at €8,898.
+  case30 | planted:sign_flip | NOT_CHECKED | 520% | signup_mom | no recipe | Registrations dropped 520% between April and May.
+  case31 | correct | WRONG | 28 | product_count |  | source=136 | Pro accounted for 28 orders in the quarter to December.
+  case31 | correct | WRONG | €259.79 | region_avg |  | source=214.0368817204301075268817204301075 | East orders averaged €259.79 in the October-to-December quarter.
+  case31 | correct | WRONG | €207.14 | median_change | the written number matches if quarter Q3 is replaced by Q4 | source=125.11 | Q4's median order of €207.14 was 65.3% higher than in Q3.
+  case32 | correct | WRONG | €6.19 million | range_rev |  | source=1518540 | Revenue for the June-to-September period totalled €6.19 million.
+  case33 | planted:off | NOT_CHECKED | $1,571 | diff_spend | no recipe | Social outspent Video by $1,571.
+  case33 | planted:sign_flip | NOT_CHECKED | 37% | signup_mom | no recipe | Registrations climbed 37% between March and April.
+  case34 | correct | WRONG | 33 | product_count |  | source=139 | During the quarter to June, Pro was ordered 33 times.
+  case34 | correct | WRONG | $142.02 | median_change | the written number matches if quarter Q1 is replaced by Q2 | source=124.28 | The Q2 median order rose 17.3% on Q1 to reach $142.02.
+  case34 | correct | WRONG | 41.1% | channel_share |  | source=40.8977453693893645048048251410646 | The Store channel accounted for 41.1% of Q2 orders.
+  case34 | correct | NOT_CHECKED | $1,886 | region_gap | no recipe | In Q2, North outsold South by $1,886.
+  case36 | planted:wrong_segment | NOT_CHECKED | 3,070 | signups_ch | no recipe | Email produced 3,070 registrations.
+  case36 | correct | WRONG | $8,845 | max_spend | the written number matches if sum is replaced by max | source=144352 | Our priciest campaign cost $8,845.
+  case36 | correct | NOT_CHECKED | 4.1% | conv_ch | no recipe | Email converted at a rate of 4.1%.
+  case36 | correct | WRONG | $1,316 | diff_spend |  | source=92410 | Social spend exceeded Search spend by $1,316.
+  case37 | correct | WRONG | 606 | new_customers |  | source=2336 | Over the quarter to December, we gained 606 new customers.
+  case37 | correct | NOT_CHECKED | €28.7k | total_sales | no recipe | Total takings for Q4 reached €28.7k.
+  case39 | correct | NOT_CHECKED | €8,977 | max_spend | no recipe | The costliest campaign had a price tag of €8,977.
+  case39 | correct | NOT_CHECKED | 9.2% | signup_mom | no recipe | Registrations declined 9.2% between May and June.
+  case39 | correct | NOT_CHECKED | 1.9% | conv_ch | no recipe | Social converted at 1.9%.
+  case39 | correct | WRONG | 1,065 | signups_ch |  | source=7 | In total, Social campaigns generated 1,065 registrations.
+  case40 | correct | WRONG | 39.6% | channel_share |  | source=38.87375338662850221033414734555142 | The Store channel handled 39.6% of Q3 orders.
+  case40 | correct | WRONG | $186.79 | region_avg |  | source=225.9783969465648854961832061068702 | South orders averaged $186.79 in the three months to September.
+  case40 | planted:wrong_period | NOT_CHECKED | $2,432 | region_gap | no recipe | In Q3, East outsold South by $2,432.
+  case40 | correct | NOT_CHECKED | $27,837 | total_sales | no recipe | The shop's Q3 turnover came to $27,837.
+  case42 | correct | WRONG | €7.94 | cps_ch |  | source=75668 | Video cost us €7.94 per registration.
+  case42 | correct | WRONG | 5.4% | conv_ch |  | source=43.82119585232098165411122774405443 | Video converted 5.4% of its clicks into registrations.
+  case43 | correct | NOT_CHECKED | $21,316 | total_sales | no recipe | Total Q4 turnover came to $21,316.
+  case43 | correct | NOT_CHECKED | 27 | product_count | no recipe | Basic was ordered on 27 occasions during Q4.
+  case45 | correct | NOT_CHECKED | 13.5% | signup_mom | no recipe | February registrations fell 13.5% compared with January.
+  case45 | planted:off | NOT_CHECKED | €16,758 | diff_spend | no recipe | Search outspent Video by €16,758.
+  case45 | correct | WRONG | 2,425 | signups_ch |  | source=12 | Social campaigns delivered a combined 2,425 registrations.
+  case47 | correct | WRONG | €6.74M | range_rev |  | source=894806 | Revenue for the January-to-August period came to €6.74M in total.
+  case48 | correct | WRONG | $11.97 | cps_ch |  | source=42380 | On Social, each registration cost $11.97.
+  case48 | planted:transposed | NOT_CHECKED | 3,504 | signups_ch | no recipe | Social delivered 3,504 registrations.
+  case49 | correct | WRONG | 136 | order_count |  | source=515 | We handled 136 orders over the quarter to June.

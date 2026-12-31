@@ -1,0 +1,77 @@
+{
+  "case" : "case50",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "$1,107,456",
+    "number" : "1,107,456",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 1344004.0,
+    "kind" : "best_month",
+    "sentence" : "Revenue peaked at $1,107,456 in a single month."
+  }, {
+    "written" : "7.4%",
+    "number" : "7.4",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 10.3847546036017,
+    "kind" : "pm_year",
+    "sentence" : "In 2025, the profit margin came to 7.4%."
+  }, {
+    "written" : "5.4%",
+    "number" : "5.4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5.4344026112820965,
+    "kind" : "cagr",
+    "sentence" : "From 2022 to 2026, revenue grew at 5.4% a year, compounded."
+  }, {
+    "written" : "$1.23 million",
+    "number" : "1.23",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1233494.0,
+    "kind" : "rev_month",
+    "sentence" : "Revenue in February was $1.23 million."
+  }, {
+    "written" : "46.1%",
+    "number" : "46.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 46.07456542147753,
+    "kind" : "gm_month",
+    "sentence" : "The gross margin for February stood at 46.1%."
+  }, {
+    "written" : "14.5%",
+    "number" : "14.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 14.503840310532519,
+    "kind" : "om_month",
+    "sentence" : "Operating margin in February was 14.5%."
+  }, {
+    "written" : "$478.98",
+    "number" : "478.98",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 444.34221902017293,
+    "kind" : "rev_per_cust",
+    "sentence" : "Revenue per customer in February was $478.98."
+  }, {
+    "written" : "4%",
+    "number" : "4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.298792038174673,
+    "kind" : "yoy",
+    "sentence" : "Full-year revenue grew 4% from 2025 to 2026."
+  }, {
+    "written" : "13.3",
+    "number" : "13.3",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 5.395044865593029,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin improved by 13.3 percentage points from January to February."
+  } ]
+}

@@ -1,0 +1,93 @@
+{
+  "case" : "case36",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "25.4%",
+    "number" : "25.4",
+    "correct" : false,
+    "error" : "wrong_segment",
+    "true_value" : 10.615717135890046,
+    "kind" : "share_ch",
+    "sentence" : "Email took 25.4% of total spend."
+  }, {
+    "written" : "$0.56",
+    "number" : "0.56",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.5643644097615901,
+    "kind" : "cpc",
+    "sentence" : "Across all campaigns, the cost per click was $0.56."
+  }, {
+    "written" : "3,070",
+    "number" : "3,070",
+    "correct" : false,
+    "error" : "wrong_segment",
+    "true_value" : 1356.0,
+    "kind" : "signups_ch",
+    "sentence" : "Email brought in 3,070 sign-ups."
+  }, {
+    "written" : "$4,509",
+    "number" : "4,509",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4509.0,
+    "kind" : "median_spend",
+    "sentence" : "Median spend per campaign was $4,509."
+  }, {
+    "written" : "23",
+    "number" : "23",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 30.0,
+    "kind" : "count",
+    "sentence" : "We ran 23 campaigns in total."
+  }, {
+    "written" : "$8,845",
+    "number" : "8,845",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 8845.0,
+    "kind" : "max_spend",
+    "sentence" : "The most expensive campaign cost $8,845."
+  }, {
+    "written" : "11,124",
+    "number" : "11,124",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 11126.333333333334,
+    "kind" : "avg_clicks_ch",
+    "sentence" : "The average Email campaign got 11,124 clicks."
+  }, {
+    "written" : "$11.30",
+    "number" : "11.30",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 11.300884955752212,
+    "kind" : "cps_ch",
+    "sentence" : "Cost per sign-up on Email was $11.30."
+  }, {
+    "written" : "$414,352",
+    "number" : "414,352",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 144352.0,
+    "kind" : "spend_total",
+    "sentence" : "Ad spend across all campaigns totalled $414,352."
+  }, {
+    "written" : "4.1%",
+    "number" : "4.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.062434464783247,
+    "kind" : "conv_ch",
+    "sentence" : "The conversion rate for Email was 4.1%."
+  }, {
+    "written" : "$1,316",
+    "number" : "1,316",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1316.0,
+    "kind" : "diff_spend",
+    "sentence" : "Social spend was $1,316 more than Search spend."
+  } ]
+}

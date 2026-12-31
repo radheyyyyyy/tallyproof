@@ -1,0 +1,96 @@
+{
+ "case": "case18",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "36",
+   "number": "36",
+   "correct": true,
+   "error": null,
+   "true_value": 36.0,
+   "kind": "count",
+   "sentence": "A total of 36 campaigns were run."
+  },
+  {
+   "written": "1.2",
+   "number": "1.2",
+   "correct": true,
+   "error": null,
+   "true_value": 1.2048169141405567,
+   "kind": "conv_pp",
+   "sentence": "Overall conversion rose by 1.2pp from May to June."
+  },
+  {
+   "written": "23.6%",
+   "number": "23.6",
+   "correct": true,
+   "error": null,
+   "true_value": 23.600449251973657,
+   "kind": "share_ch",
+   "sentence": "Social's share of overall spend was 23.6%."
+  },
+  {
+   "written": "$183.3k",
+   "number": "183.3",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 183416.0,
+   "kind": "spend_total",
+   "sentence": "From January to June, we spent $183.3k on advertising in total."
+  },
+  {
+   "written": "$8,960",
+   "number": "8,960",
+   "correct": true,
+   "error": null,
+   "true_value": 8960.0,
+   "kind": "max_spend",
+   "sentence": "Our highest-spending campaign spent $8,960."
+  },
+  {
+   "written": "153.9%",
+   "number": "153.9",
+   "correct": true,
+   "error": null,
+   "true_value": 153.9344262295082,
+   "kind": "signup_mom",
+   "sentence": "June registrations were 153.9% higher than May's."
+  },
+  {
+   "written": "772",
+   "number": "772",
+   "correct": true,
+   "error": null,
+   "true_value": 772.0,
+   "kind": "signups_ch",
+   "sentence": "Social campaigns generated 772 registrations altogether."
+  },
+  {
+   "written": "$56.06",
+   "number": "56.06",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 56.07124352331606,
+   "kind": "cps_ch",
+   "sentence": "Every Social sign-up cost us $56.06."
+  },
+  {
+   "written": "53,660",
+   "number": "53,660",
+   "correct": true,
+   "error": null,
+   "true_value": 53660.0,
+   "kind": "clicks_month",
+   "sentence": "June's campaigns attracted a total of 53,660 clicks."
+  },
+  {
+   "written": "7,585",
+   "number": "7,585",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 7587.5,
+   "kind": "avg_clicks_ch",
+   "sentence": "Social campaigns averaged 7,585 clicks apiece."
+  }
+ ]
+}

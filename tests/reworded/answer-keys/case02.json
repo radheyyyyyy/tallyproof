@@ -1,0 +1,96 @@
+{
+ "case": "case02",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "48.0%",
+   "number": "48.0",
+   "correct": true,
+   "error": null,
+   "true_value": 47.99800637541416,
+   "kind": "gm_month",
+   "sentence": "August's gross margin came in at 48.0%."
+  },
+  {
+   "written": "\u20ac449.23",
+   "number": "449.23",
+   "correct": true,
+   "error": null,
+   "true_value": 449.2332997650218,
+   "kind": "rev_per_cust",
+   "sentence": "Revenue per customer for the month of August was \u20ac449.23."
+  },
+  {
+   "written": "2.8%",
+   "number": "2.8",
+   "correct": true,
+   "error": null,
+   "true_value": 2.7646489226830524,
+   "kind": "mom",
+   "sentence": "Turnover in August rose 2.8% on the previous month, July."
+  },
+  {
+   "written": "43.5%",
+   "number": "43.5",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 9.448188866605523,
+   "kind": "cagr",
+   "sentence": "Over the period from 2022 to 2026, revenue expanded at a compound annual growth rate of 43.5%."
+  },
+  {
+   "written": "\u20ac1.30 million",
+   "number": "1.30",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 1627333.0,
+   "kind": "best_month",
+   "sentence": "Our strongest month of the year delivered turnover of \u20ac1.30 million."
+  },
+  {
+   "written": "8.5%",
+   "number": "8.5",
+   "correct": true,
+   "error": null,
+   "true_value": 8.478708919167575,
+   "kind": "pm_year",
+   "sentence": "For 2025, we posted a profit margin of 8.5%."
+  },
+  {
+   "written": "\u20ac1,242,464",
+   "number": "1,242,464",
+   "correct": false,
+   "error": "off",
+   "true_value": 1338266.0,
+   "kind": "rev_month",
+   "sentence": "August brought in revenue of \u20ac1,242,464."
+  },
+  {
+   "written": "5.4",
+   "number": "5.4",
+   "correct": true,
+   "error": null,
+   "true_value": 5.358539539606028,
+   "kind": "gm_pp",
+   "sentence": "Gross margin widened by 5.4 percentage points between July and August."
+  },
+  {
+   "written": "\u20ac387,070",
+   "number": "387,070",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 378069.5833333333,
+   "kind": "avg_opex",
+   "sentence": "On average, operating expenses ran at \u20ac387,070 per month."
+  },
+  {
+   "written": "\u20ac4.54M",
+   "number": "4.54",
+   "correct": true,
+   "error": null,
+   "true_value": 4536835.0,
+   "kind": "opex_year",
+   "sentence": "Full-year operating expenses amounted to \u20ac4.54M."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "case": "case33",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$1,571",
+   "number": "1,571",
+   "correct": false,
+   "error": "off",
+   "true_value": 1904.0,
+   "kind": "diff_spend",
+   "sentence": "Social outspent Video by $1,571."
+  },
+  {
+   "written": "0.6",
+   "number": "0.6",
+   "correct": true,
+   "error": null,
+   "true_value": 0.6137398354624555,
+   "kind": "conv_pp",
+   "sentence": "In April, overall conversion was 0.6 percentage points higher than in March."
+  },
+  {
+   "written": "63",
+   "number": "63",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 36.0,
+   "kind": "count",
+   "sentence": "A total of 63 campaigns ran between January and June."
+  },
+  {
+   "written": "35,010",
+   "number": "35,010",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 35001.0,
+   "kind": "clicks_month",
+   "sentence": "Across all channels, April generated 35,010 clicks."
+  },
+  {
+   "written": "37%",
+   "number": "37",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": -37.38317757009346,
+   "kind": "signup_mom",
+   "sentence": "Registrations climbed 37% between March and April."
+  },
+  {
+   "written": "$8,924",
+   "number": "8,924",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 8926.0,
+   "kind": "max_spend",
+   "sentence": "Our largest individual campaign had a spend of $8,924."
+  },
+  {
+   "written": "$0.46",
+   "number": "0.46",
+   "correct": false,
+   "error": "off",
+   "true_value": 0.5415035342497183,
+   "kind": "cpc",
+   "sentence": "The overall cost per click worked out at $0.46."
+  },
+  {
+   "written": "40.8%",
+   "number": "40.8",
+   "correct": true,
+   "error": null,
+   "true_value": 40.80308980982025,
+   "kind": "share_ch",
+   "sentence": "Email accounted for 40.8% of advertising spend."
+  },
+  {
+   "written": "$5,393",
+   "number": "5,393",
+   "correct": true,
+   "error": null,
+   "true_value": 5392.5,
+   "kind": "median_spend",
+   "sentence": "Spend for the median campaign was $5,393."
+  }
+ ]
+}

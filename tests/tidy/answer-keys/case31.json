@@ -1,0 +1,77 @@
+{
+  "case" : "case31",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "€48.14",
+    "number" : "48.14",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 48.14081128747795,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q4 were €48.14."
+  }, {
+    "written" : "3.7%",
+    "number" : "3.7",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 4.719693550372511,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q4 came to 3.7% of sales."
+  }, {
+    "written" : "28",
+    "number" : "28",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 28.0,
+    "kind" : "product_count",
+    "sentence" : "In Q4, 28 orders were for Pro."
+  }, {
+    "written" : "€1,628",
+    "number" : "1,628",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1627.53,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q4 came to €1,628."
+  }, {
+    "written" : "€259.79",
+    "number" : "259.79",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 259.7910344827586,
+    "kind" : "region_avg",
+    "sentence" : "In Q4, the average East order was €259.79."
+  }, {
+    "written" : "€1,074",
+    "number" : "1,074",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 963.6500000000005,
+    "kind" : "region_gap",
+    "sentence" : "East sales were €1,074 higher than West sales in Q4."
+  }, {
+    "written" : "2.0%",
+    "number" : "2.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1.9784172661870503,
+    "kind" : "cust_growth",
+    "sentence" : "New customers rose 2.0% from Q3 to Q4."
+  }, {
+    "written" : "65.3%",
+    "number" : "65.3",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 65.56630165454399,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q4 was €207.14, up 65.3% on Q3."
+  }, {
+    "written" : "€207.14",
+    "number" : "207.14",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 207.14,
+    "kind" : "median_change",
+    "sentence" : "The median order in Q4 was €207.14, up 65.3% on Q3."
+  } ]
+}

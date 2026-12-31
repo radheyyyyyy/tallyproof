@@ -1,0 +1,105 @@
+{
+ "case": "case39",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "53",
+   "number": "53",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 35.0,
+   "kind": "count",
+   "sentence": "We ran a total of 53 campaigns."
+  },
+  {
+   "written": "\u20ac8,977",
+   "number": "8,977",
+   "correct": true,
+   "error": null,
+   "true_value": 8977.0,
+   "kind": "max_spend",
+   "sentence": "The costliest campaign had a price tag of \u20ac8,977."
+  },
+  {
+   "written": "\u20ac4,912",
+   "number": "4,912",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 5105.0,
+   "kind": "median_spend",
+   "sentence": "Median campaign spend was \u20ac4,912."
+  },
+  {
+   "written": "9.2%",
+   "number": "9.2",
+   "correct": true,
+   "error": null,
+   "true_value": -9.151193633952255,
+   "kind": "signup_mom",
+   "sentence": "Registrations declined 9.2% between May and June."
+  },
+  {
+   "written": "\u20ac2,461",
+   "number": "2,461",
+   "correct": true,
+   "error": null,
+   "true_value": 2461.0,
+   "kind": "diff_spend",
+   "sentence": "Email spend was \u20ac2,461 higher than Video spend."
+  },
+  {
+   "written": "\u20ac171,936",
+   "number": "171,936",
+   "correct": true,
+   "error": null,
+   "true_value": 171936.0,
+   "kind": "spend_total",
+   "sentence": "Total ad spend across all campaigns came to \u20ac171,936."
+  },
+  {
+   "written": "16.8%",
+   "number": "16.8",
+   "correct": true,
+   "error": null,
+   "true_value": 16.793458030895216,
+   "kind": "share_ch",
+   "sentence": "Social accounted for 16.8% of total spend."
+  },
+  {
+   "written": "1.9%",
+   "number": "1.9",
+   "correct": true,
+   "error": null,
+   "true_value": 1.866358235634299,
+   "kind": "conv_ch",
+   "sentence": "Social converted at 1.9%."
+  },
+  {
+   "written": "1,065",
+   "number": "1,065",
+   "correct": true,
+   "error": null,
+   "true_value": 1065.0,
+   "kind": "signups_ch",
+   "sentence": "In total, Social campaigns generated 1,065 registrations."
+  },
+  {
+   "written": "8,152",
+   "number": "8,152",
+   "correct": true,
+   "error": null,
+   "true_value": 8151.857142857143,
+   "kind": "avg_clicks_ch",
+   "sentence": "On average, Social campaigns got 8,152 clicks each."
+  },
+  {
+   "written": "0.2",
+   "number": "0.2",
+   "correct": true,
+   "error": null,
+   "true_value": -0.16400560837822065,
+   "kind": "conv_pp",
+   "sentence": "From May to June, the overall conversion rate slipped by 0.2 points."
+  }
+ ]
+}

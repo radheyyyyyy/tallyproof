@@ -1,0 +1,85 @@
+{
+  "case" : "case43",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "$21,316",
+    "number" : "21,316",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 21315.55,
+    "kind" : "total_sales",
+    "sentence" : "Q4 sales came to $21,316 in total."
+  }, {
+    "written" : "40.2%",
+    "number" : "40.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 40.229885057471265,
+    "kind" : "channel_share",
+    "sentence" : "Store orders were 40.2% of all orders in Q4."
+  }, {
+    "written" : "27",
+    "number" : "27",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 27.0,
+    "kind" : "product_count",
+    "sentence" : "In Q4, 27 orders were for Basic."
+  }, {
+    "written" : "$116.54",
+    "number" : "116.54",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 187.70545454545453,
+    "kind" : "region_avg",
+    "sentence" : "Orders from East averaged $116.54 in Q4."
+  }, {
+    "written" : "$1,059",
+    "number" : "1,059",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1058.57,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q4 came to $1,059."
+  }, {
+    "written" : "33.3%",
+    "number" : "33.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 33.26487084287857,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 33.3% to $168.70 in Q4."
+  }, {
+    "written" : "$168.70",
+    "number" : "168.70",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 168.7,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 33.3% to $168.70 in Q4."
+  }, {
+    "written" : "375",
+    "number" : "375",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 507.0,
+    "kind" : "new_customers",
+    "sentence" : "New customers in Q4 totalled 375."
+  }, {
+    "written" : "19.4%",
+    "number" : "19.4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 19.373274440490626,
+    "kind" : "region_share",
+    "sentence" : "The East region's share of Q4 sales was 19.4%."
+  }, {
+    "written" : "3.7%",
+    "number" : "3.7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 3.6809815950920246,
+    "kind" : "cust_growth",
+    "sentence" : "Compared with Q3, new customers were up 3.7% in Q4."
+  } ]
+}

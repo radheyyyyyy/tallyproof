@@ -1,0 +1,12 @@
+[
+{"sentence": 2, "text": "36", "label": "number of campaigns", "recipe": {"op": "count", "table": "campaigns"}},
+{"sentence": 3, "text": "1.2 percentage points", "label": "conversion change June vs May", "recipe": {"op": "pp_change", "from": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "May"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "May"}}, "percent": true}, "to": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "June"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "June"}}, "percent": true}}},
+{"sentence": 5, "text": "23.6%", "label": "Social share of total spend", "recipe": {"op": "share", "part": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Social"}}, "whole": {"op": "sum", "table": "campaigns", "column": "spend"}}},
+{"sentence": 6, "text": "$183.3k", "label": "total ad spend January to June", "recipe": {"op": "sum", "table": "campaigns", "column": "spend"}},
+{"sentence": 7, "text": "$8,960", "label": "largest single campaign spend", "recipe": {"op": "max", "table": "campaigns", "column": "spend"}},
+{"sentence": 9, "text": "153.9%", "label": "sign-up change June vs May", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "May"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "June"}}}},
+{"sentence": 10, "text": "772", "label": "Social sign-ups total", "recipe": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Social"}}},
+{"sentence": 11, "text": "$56.06", "label": "Social cost per sign-up", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Social"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Social"}}, "percent": false}},
+{"sentence": 12, "text": "53,660", "label": "June clicks", "recipe": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "June"}}},
+{"sentence": 13, "text": "7,585", "label": "average Social campaign clicks", "recipe": {"op": "avg", "table": "campaigns", "column": "clicks", "where": {"channel": "Social"}}}
+]

@@ -1,0 +1,12 @@
+[
+{"sentence":2,"text":"$21,316","label":"Q4 total order value","recipe":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":3,"text":"40.2%","label":"Store share of Q4 orders","recipe":{"op":"share","part":{"op":"count","table":"orders","where":{"quarter":"Q4","channel":"Store"}},"whole":{"op":"count","table":"orders","where":{"quarter":"Q4"}}}},
+{"sentence":4,"text":"27","label":"Q4 Basic orders","recipe":{"op":"count","table":"orders","where":{"quarter":"Q4","product":"Basic"}}},
+{"sentence":5,"text":"$116.54","label":"average East order Q4","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"East"}}},
+{"sentence":6,"text":"$1,059","label":"largest Q4 order","recipe":{"op":"max","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":7,"text":"33.3%","label":"median order value change Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q3"}},"to":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":7,"text":"$168.70","label":"Q4 median order value","recipe":{"op":"median","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":9,"text":"375","label":"Q4 new customers","recipe":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}},
+{"sentence":10,"text":"19.4%","label":"East share of Q4 sales","recipe":{"op":"share","part":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"East"}},"whole":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":11,"text":"3.7%","label":"new customers change Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}}}
+]

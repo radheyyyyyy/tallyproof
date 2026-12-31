@@ -1,0 +1,87 @@
+{
+ "case": "case41",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac4.36 million",
+   "number": "4.36",
+   "correct": true,
+   "error": null,
+   "true_value": 4360307.0,
+   "kind": "opex_year",
+   "sentence": "Full-year operating expenses came to \u20ac4.36 million."
+  },
+  {
+   "written": "8%",
+   "number": "8",
+   "correct": true,
+   "error": null,
+   "true_value": 8.415202981701707,
+   "kind": "cagr",
+   "sentence": "Revenue compounded at an annual rate of 8% between 2023 and 2026."
+  },
+  {
+   "written": "\u20ac1.13 million",
+   "number": "1.13",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 1306367.5,
+   "kind": "median_rev",
+   "sentence": "For the year, the median month produced revenue of \u20ac1.13 million."
+  },
+  {
+   "written": "\u20ac4.08M",
+   "number": "4.08",
+   "correct": false,
+   "error": "off",
+   "true_value": 3917792.0,
+   "kind": "range_rev",
+   "sentence": "Revenue for the April-to-June period amounted to \u20ac4.08M."
+  },
+  {
+   "written": "41%",
+   "number": "41",
+   "correct": true,
+   "error": null,
+   "true_value": 41.179316267209934,
+   "kind": "gm_month",
+   "sentence": "June's gross margin was 41%."
+  },
+  {
+   "written": "9.8%",
+   "number": "9.8",
+   "correct": true,
+   "error": null,
+   "true_value": -9.814306652673764,
+   "kind": "mom",
+   "sentence": "June revenue dropped 9.8% from May."
+  },
+  {
+   "written": "\u20ac1.13M",
+   "number": "1.13",
+   "correct": false,
+   "error": "off",
+   "true_value": 1448405.0,
+   "kind": "best_month",
+   "sentence": "Our strongest month of the year generated \u20ac1.13M in revenue."
+  },
+  {
+   "written": "\u20ac1,467,411",
+   "number": "1,467,411",
+   "correct": false,
+   "error": "off",
+   "true_value": 1213398.0,
+   "kind": "rev_month",
+   "sentence": "Revenue for June was \u20ac1,467,411."
+  },
+  {
+   "written": "0.9",
+   "number": "0.9",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": 0.8928383461667693,
+   "kind": "gm_pp",
+   "sentence": "In June, gross margin was 0.9 points lower than in May."
+  }
+ ]
+}

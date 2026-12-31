@@ -1,0 +1,85 @@
+{
+  "case" : "case47",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "83.1%",
+    "number" : "83.1",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 38.092647201645725,
+    "kind" : "gm_month",
+    "sentence" : "Gross margin in September was 83.1%."
+  }, {
+    "written" : "7%",
+    "number" : "7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 6.648105835675456,
+    "kind" : "pm_year",
+    "sentence" : "Profit margin in 2023 was 7%."
+  }, {
+    "written" : "7.8%",
+    "number" : "7.8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 7.78575086303559,
+    "kind" : "om_month",
+    "sentence" : "The operating margin for September came to 7.8%."
+  }, {
+    "written" : "€3,105,374",
+    "number" : "3,105,374",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 2828699.0,
+    "kind" : "opex_year",
+    "sentence" : "Operating costs for the year totalled €3,105,374."
+  }, {
+    "written" : "€7.19M",
+    "number" : "7.19",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 7190770.0,
+    "kind" : "rev_year",
+    "sentence" : "Revenue for 2023 was €7.19M."
+  }, {
+    "written" : "7.6",
+    "number" : "7.6",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -7.579487316897961,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin narrowed by 7.6 percentage points from August to September."
+  }, {
+    "written" : "1.3%",
+    "number" : "1.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1.2626200539558294,
+    "kind" : "mom",
+    "sentence" : "Compared with August, September revenue was up 1.3%."
+  }, {
+    "written" : "€6.74M",
+    "number" : "6.74",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 6736526.0,
+    "kind" : "range_rev",
+    "sentence" : "Between January and August, revenue totalled €6.74M."
+  }, {
+    "written" : "€216.68",
+    "number" : "216.68",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 243.64183920408712,
+    "kind" : "rev_per_cust",
+    "sentence" : "In September, each customer brought in €216.68 of revenue."
+  }, {
+    "written" : "€988,221",
+    "number" : "988,221",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 906104.0,
+    "kind" : "rev_month",
+    "sentence" : "September revenue came in at €988,221."
+  } ]
+}

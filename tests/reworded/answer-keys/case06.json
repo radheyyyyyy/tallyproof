@@ -1,0 +1,78 @@
+{
+ "case": "case06",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$235,469",
+   "number": "235,469",
+   "correct": true,
+   "error": null,
+   "true_value": 235469.0,
+   "kind": "spend_total",
+   "sentence": "Advertising spend for the January-to-June period totalled $235,469."
+  },
+  {
+   "written": "$841",
+   "number": "841",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 8849.0,
+   "kind": "max_spend",
+   "sentence": "The most any one campaign spent was $841."
+  },
+  {
+   "written": "$9,059",
+   "number": "9,059",
+   "correct": true,
+   "error": null,
+   "true_value": 9059.0,
+   "kind": "diff_spend",
+   "sentence": "Search spend exceeded Social spend by $9,059."
+  },
+  {
+   "written": "204.3%",
+   "number": "204.3",
+   "correct": true,
+   "error": null,
+   "true_value": 204.34782608695653,
+   "kind": "signup_mom",
+   "sentence": "Registrations surged 204.3% between February and March."
+  },
+  {
+   "written": "$8.27",
+   "number": "8.27",
+   "correct": true,
+   "error": null,
+   "true_value": 8.266435235408983,
+   "kind": "cps_ch",
+   "sentence": "The cost per registration on Email was $8.27."
+  },
+  {
+   "written": "$4,709",
+   "number": "4,709",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 4832.5,
+   "kind": "median_spend",
+   "sentence": "At the median, a campaign spent $4,709."
+  },
+  {
+   "written": "7,814",
+   "number": "7,814",
+   "correct": true,
+   "error": null,
+   "true_value": 7813.6,
+   "kind": "avg_clicks_ch",
+   "sentence": "The average Email campaign drew 7,814 clicks."
+  },
+  {
+   "written": "16.2%",
+   "number": "16.2",
+   "correct": true,
+   "error": null,
+   "true_value": 16.180473862801474,
+   "kind": "share_ch",
+   "sentence": "Email made up 16.2% of overall spend."
+  }
+ ]
+}

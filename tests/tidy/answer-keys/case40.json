@@ -1,0 +1,77 @@
+{
+  "case" : "case40",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "111",
+    "number" : "111",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 111.0,
+    "kind" : "order_count",
+    "sentence" : "The number of orders in Q3 was 111."
+  }, {
+    "written" : "39.6%",
+    "number" : "39.6",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 39.63963963963964,
+    "kind" : "channel_share",
+    "sentence" : "In Q3, 39.6% of orders came through the Store channel."
+  }, {
+    "written" : "$52.03",
+    "number" : "52.03",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 52.032560747663545,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q3 were $52.03."
+  }, {
+    "written" : "$186.79",
+    "number" : "186.79",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 186.79068965517243,
+    "kind" : "region_avg",
+    "sentence" : "In Q3, the average South order was $186.79."
+  }, {
+    "written" : "$266.23",
+    "number" : "266.23",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 250.78756756756755,
+    "kind" : "avg_order",
+    "sentence" : "The mean order in Q3 was worth $266.23."
+  }, {
+    "written" : "5%",
+    "number" : "5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 5.248905969015807,
+    "kind" : "discount_share",
+    "sentence" : "In Q3, discounts were 5% of order value."
+  }, {
+    "written" : "$2,432",
+    "number" : "2,432",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 987.7399999999998,
+    "kind" : "region_gap",
+    "sentence" : "East sales were $2,432 higher than South sales in Q3."
+  }, {
+    "written" : "$27,837",
+    "number" : "27,837",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 27837.42,
+    "kind" : "total_sales",
+    "sentence" : "In Q3, the shop sold goods worth $27,837."
+  }, {
+    "written" : "$1,506",
+    "number" : "1,506",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1505.97,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q3 came to $1,506."
+  } ]
+}

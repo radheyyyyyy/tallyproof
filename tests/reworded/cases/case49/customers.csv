@@ -1,0 +1,17 @@
+region,quarter,new_customers,active_customers
+North,Q1,87,585
+North,Q2,67,1666
+North,Q3,241,1145
+North,Q4,97,585
+South,Q1,246,1367
+South,Q2,30,2142
+South,Q3,186,1000
+South,Q4,72,1981
+East,Q1,68,1549
+East,Q2,197,2113
+East,Q3,87,412
+East,Q4,248,1863
+West,Q1,225,1254
+West,Q2,127,1261
+West,Q3,51,1525
+West,Q4,134,1046

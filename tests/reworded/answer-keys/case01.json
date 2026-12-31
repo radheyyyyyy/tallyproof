@@ -1,0 +1,96 @@
+{
+ "case": "case01",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$15,081",
+   "number": "15,081",
+   "correct": true,
+   "error": null,
+   "true_value": 15080.9,
+   "kind": "total_sales",
+   "sentence": "Turnover for the three months to September came to $15,081."
+  },
+  {
+   "written": "$28.17",
+   "number": "28.17",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 22.9193009118541,
+   "kind": "sales_per_new",
+   "sentence": "Third-quarter takings worked out at $28.17 per new customer."
+  },
+  {
+   "written": "61%",
+   "number": "61",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 16.147113235947458,
+   "kind": "region_share",
+   "sentence": "The East region generated 61% of total turnover during the September quarter."
+  },
+  {
+   "written": "$165.72",
+   "number": "165.72",
+   "correct": true,
+   "error": null,
+   "true_value": 165.72417582417583,
+   "kind": "avg_order",
+   "sentence": "The average order value over Q3 stood at $165.72."
+  },
+  {
+   "written": "$845",
+   "number": "845",
+   "correct": true,
+   "error": null,
+   "true_value": 845.1099999999997,
+   "kind": "region_gap",
+   "sentence": "West outsold East by $845 in the third quarter."
+  },
+  {
+   "written": "19%",
+   "number": "19",
+   "correct": false,
+   "error": "off",
+   "true_value": 23.220973782771537,
+   "kind": "cust_growth",
+   "sentence": "The number of new customers climbed 19% between the second and third quarters."
+  },
+  {
+   "written": "5.3%",
+   "number": "5.3",
+   "correct": true,
+   "error": null,
+   "true_value": 5.335092733192316,
+   "kind": "discount_share",
+   "sentence": "Discounting in Q3 equated to 5.3% of the value of orders placed."
+  },
+  {
+   "written": "$164.01",
+   "number": "164.01",
+   "correct": true,
+   "error": null,
+   "true_value": 164.012,
+   "kind": "region_avg",
+   "sentence": "Customers in the West spent an average of $164.01 per order over the three months to September."
+  },
+  {
+   "written": "22",
+   "number": "22",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 28.0,
+   "kind": "product_count",
+   "sentence": "The Basic product accounted for 22 orders in the third quarter."
+  },
+  {
+   "written": "658",
+   "number": "658",
+   "correct": true,
+   "error": null,
+   "true_value": 658.0,
+   "kind": "new_customers",
+   "sentence": "During the September quarter, we welcomed 658 new customers."
+  }
+ ]
+}

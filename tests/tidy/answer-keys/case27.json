@@ -1,0 +1,69 @@
+{
+  "case" : "case27",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "€155,876",
+    "number" : "155,876",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 155876.0,
+    "kind" : "spend_total",
+    "sentence" : "Total ad spend from January to June came to €155,876."
+  }, {
+    "written" : "4,203",
+    "number" : "4,203",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4203.0,
+    "kind" : "signups_ch",
+    "sentence" : "Email brought in 4,203 sign-ups."
+  }, {
+    "written" : "€7.59",
+    "number" : "7.59",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 7.593861527480371,
+    "kind" : "cps_ch",
+    "sentence" : "Cost per sign-up on Email was €7.59."
+  }, {
+    "written" : "64,067",
+    "number" : "64,067",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 64067.0,
+    "kind" : "clicks_month",
+    "sentence" : "June brought 64,067 clicks across all channels."
+  }, {
+    "written" : "€0.49",
+    "number" : "0.49",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.48833333333333334,
+    "kind" : "cpc",
+    "sentence" : "Overall cost per click came to €0.49."
+  }, {
+    "written" : "30",
+    "number" : "30",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 35.0,
+    "kind" : "count",
+    "sentence" : "We ran 30 campaigns in total."
+  }, {
+    "written" : "€3,196",
+    "number" : "3,196",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 3194.0,
+    "kind" : "diff_spend",
+    "sentence" : "We spent €3,196 more on Video than on Search."
+  }, {
+    "written" : "0.5",
+    "number" : "0.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.5444426609502999,
+    "kind" : "conv_pp",
+    "sentence" : "The overall conversion rate rose by 0.5 points from May to June."
+  } ]
+}

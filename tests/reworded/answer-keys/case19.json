@@ -1,0 +1,105 @@
+{
+ "case": "case19",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac1,806",
+   "number": "1,806",
+   "correct": false,
+   "error": "off",
+   "true_value": 1481.4300000000003,
+   "kind": "region_gap",
+   "sentence": "South's sales in the second quarter came in \u20ac1,806 ahead of West's."
+  },
+  {
+   "written": "11.8%",
+   "number": "11.8",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": 11.781162957522675,
+   "kind": "qoq",
+   "sentence": "Overall turnover declined 11.8% from the first quarter to the second."
+  },
+  {
+   "written": "27.1%",
+   "number": "27.1",
+   "correct": true,
+   "error": null,
+   "true_value": 27.1447841306488,
+   "kind": "region_share",
+   "sentence": "The South region generated 27.1% of Q2 sales."
+  },
+  {
+   "written": "42.2%",
+   "number": "42.2",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 24.171539961013647,
+   "kind": "cust_growth",
+   "sentence": "New customers in Q2 were up 42.2% on Q1."
+  },
+  {
+   "written": "48.5%",
+   "number": "48.5",
+   "correct": true,
+   "error": null,
+   "true_value": 48.51485148514851,
+   "kind": "channel_share",
+   "sentence": "During the three months to June, the Store channel took 48.5% of all orders."
+  },
+  {
+   "written": "4.5%",
+   "number": "4.5",
+   "correct": true,
+   "error": null,
+   "true_value": 4.459751134623275,
+   "kind": "discount_share",
+   "sentence": "Discounts in the second quarter were equivalent to 4.5% of sales."
+  },
+  {
+   "written": "\u20ac245.82",
+   "number": "245.82",
+   "correct": true,
+   "error": null,
+   "true_value": 245.8196153846154,
+   "kind": "region_avg",
+   "sentence": "The average South order in Q2 was worth \u20ac245.82."
+  },
+  {
+   "written": "\u20ac233.12",
+   "number": "233.12",
+   "correct": true,
+   "error": null,
+   "true_value": 233.12138613861384,
+   "kind": "avg_order",
+   "sentence": "The mean value of a second-quarter order was \u20ac233.12."
+  },
+  {
+   "written": "23",
+   "number": "23",
+   "correct": true,
+   "error": null,
+   "true_value": 23.0,
+   "kind": "product_count",
+   "sentence": "Basic was ordered 23 times in the June quarter."
+  },
+  {
+   "written": "\u20ac36.96",
+   "number": "36.96",
+   "correct": true,
+   "error": null,
+   "true_value": 36.96273155416012,
+   "kind": "sales_per_new",
+   "sentence": "Q2 takings per new customer came to \u20ac36.96."
+  },
+  {
+   "written": "\u20ac1,040",
+   "number": "1,040",
+   "correct": false,
+   "error": "off",
+   "true_value": 1317.26,
+   "kind": "largest_order",
+   "sentence": "The largest single order of the quarter to June totalled \u20ac1,040."
+  }
+ ]
+}

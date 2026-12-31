@@ -1,0 +1,12 @@
+[
+ {"sentence": 2, "text": "93%", "label": "Store share of Q2 orders", "recipe": {"op": "share", "part": {"op": "count", "table": "orders", "where": {"quarter": "Q2", "channel": "Store"}}, "whole": {"op": "count", "table": "orders", "where": {"quarter": "Q2"}}}},
+ {"sentence": 3, "text": "139", "label": "Q2 order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q2"}}},
+ {"sentence": 4, "text": "$292.83", "label": "Average North order value Q2", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "North"}}},
+ {"sentence": 5, "text": "$31,545", "label": "Q2 total order value", "recipe": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}},
+ {"sentence": 6, "text": "5%", "label": "Q2 discounts as share of takings", "recipe": {"op": "share", "part": {"op": "sum", "table": "orders", "column": "discount", "where": {"quarter": "Q2"}}, "whole": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}},
+ {"sentence": 7, "text": "34.8%", "label": "North share of Q2 sales", "recipe": {"op": "share", "part": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "North"}}, "whole": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}},
+ {"sentence": 8, "text": "$4,205", "label": "North minus South sales Q2", "recipe": {"op": "diff", "a": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "North"}}, "b": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2", "region": "South"}}}},
+ {"sentence": 9, "text": "$57.70", "label": "Q2 revenue per new customer", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q2"}}, "percent": false}},
+ {"sentence": 10, "text": "525", "label": "Q2 new customers", "recipe": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q2"}}},
+ {"sentence": 11, "text": "$1,104", "label": "Largest Q2 order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}}
+]

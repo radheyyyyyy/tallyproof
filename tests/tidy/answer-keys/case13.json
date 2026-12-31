@@ -1,0 +1,85 @@
+{
+  "case" : "case13",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "93%",
+    "number" : "93",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 38.84892086330935,
+    "kind" : "channel_share",
+    "sentence" : "Store orders were 93% of all orders in Q2."
+  }, {
+    "written" : "139",
+    "number" : "139",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 139.0,
+    "kind" : "order_count",
+    "sentence" : "The number of orders in Q2 was 139."
+  }, {
+    "written" : "$292.83",
+    "number" : "292.83",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 292.8336111111111,
+    "kind" : "region_avg",
+    "sentence" : "In Q2, the average North order was $292.83."
+  }, {
+    "written" : "$31,545",
+    "number" : "31,545",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 30291.03,
+    "kind" : "total_sales",
+    "sentence" : "Total sales in Q2 reached $31,545."
+  }, {
+    "written" : "5%",
+    "number" : "5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.926111789529772,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q2 came to 5% of sales."
+  }, {
+    "written" : "34.8%",
+    "number" : "34.8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 34.8024151044055,
+    "kind" : "region_share",
+    "sentence" : "North made up 34.8% of Q2 sales."
+  }, {
+    "written" : "$4,205",
+    "number" : "4,205",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4204.650000000001,
+    "kind" : "region_gap",
+    "sentence" : "North sales were $4,205 higher than South sales in Q2."
+  }, {
+    "written" : "$57.70",
+    "number" : "57.70",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 57.697199999999995,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q2 were $57.70."
+  }, {
+    "written" : "525",
+    "number" : "525",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 525.0,
+    "kind" : "new_customers",
+    "sentence" : "New customers in Q2 totalled 525."
+  }, {
+    "written" : "$1,104",
+    "number" : "1,104",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1103.87,
+    "kind" : "largest_order",
+    "sentence" : "The largest single order in Q2 was $1,104."
+  } ]
+}

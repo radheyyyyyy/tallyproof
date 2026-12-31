@@ -1,0 +1,14 @@
+[
+ {"sentence": 2, "text": "65.3%", "label": "New customers change Q2 to Q3", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q2"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}}},
+ {"sentence": 3, "text": "€42.57", "label": "Q3 sales per new customer", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}, "percent": false}},
+ {"sentence": 5, "text": "€28.0k", "label": "Q3 total order value", "recipe": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+ {"sentence": 6, "text": "€237.37", "label": "Average Q3 order value", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+ {"sentence": 7, "text": "19.7%", "label": "Median order value change Q2 to Q3", "recipe": {"op": "pct_change", "from": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}, "to": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}}},
+ {"sentence": 7, "text": "€165.87", "label": "Median Q3 order value", "recipe": {"op": "median", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+ {"sentence": 8, "text": "658", "label": "Q3 new customers", "recipe": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}},
+ {"sentence": 9, "text": "37.9%", "label": "Sales growth Q2 to Q3", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q2"}}, "to": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}}},
+ {"sentence": 10, "text": "€231.73", "label": "Average South order value Q3", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q3", "region": "South"}}},
+ {"sentence": 12, "text": "€1,239", "label": "Largest Q3 order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+ {"sentence": 13, "text": "141", "label": "Q3 order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q3"}}},
+ {"sentence": 14, "text": "37", "label": "Q3 Pro orders", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q3", "product": "Pro"}}}
+]

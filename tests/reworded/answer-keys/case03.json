@@ -1,0 +1,96 @@
+{
+ "case": "case03",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$9.72",
+   "number": "9.72",
+   "correct": true,
+   "error": null,
+   "true_value": 9.724829257545714,
+   "kind": "cps_ch",
+   "sentence": "Each registration acquired through Search cost us $9.72."
+  },
+  {
+   "written": "66,329",
+   "number": "66,329",
+   "correct": true,
+   "error": null,
+   "true_value": 66329.0,
+   "kind": "clicks_month",
+   "sentence": "In February, our campaigns generated a combined 66,329 clicks."
+  },
+  {
+   "written": "5%",
+   "number": "5",
+   "correct": true,
+   "error": null,
+   "true_value": 5.069299411429657,
+   "kind": "conv_ch",
+   "sentence": "Search converted clicks into sign-ups at a rate of 5%."
+  },
+  {
+   "written": "0.4",
+   "number": "0.4",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": -0.2925263884418996,
+   "kind": "conv_pp",
+   "sentence": "Between January and February, the blended conversion rate slipped by 0.4 percentage points."
+  },
+  {
+   "written": "$8,884",
+   "number": "8,884",
+   "correct": true,
+   "error": null,
+   "true_value": 8884.0,
+   "kind": "max_spend",
+   "sentence": "The largest individual campaign accounted for $8,884 of spend."
+  },
+  {
+   "written": "61.0%",
+   "number": "61.0",
+   "correct": true,
+   "error": null,
+   "true_value": 60.99616858237548,
+   "kind": "signup_mom",
+   "sentence": "Registrations jumped 61.0% from January to February."
+  },
+  {
+   "written": "$254",
+   "number": "254",
+   "correct": true,
+   "error": null,
+   "true_value": 254.0,
+   "kind": "diff_spend",
+   "sentence": "We put $254 more into Social than into Email."
+  },
+  {
+   "written": "19%",
+   "number": "19",
+   "correct": false,
+   "error": "off",
+   "true_value": 20.631166658097808,
+   "kind": "share_ch",
+   "sentence": "Search accounted for 19% of advertising spend."
+  },
+  {
+   "written": "$213,953",
+   "number": "213,953",
+   "correct": true,
+   "error": null,
+   "true_value": 213953.0,
+   "kind": "spend_total",
+   "sentence": "Across the six months to June, total advertising spend reached $213,953."
+  },
+  {
+   "written": "4,536",
+   "number": "4,536",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 4539.0,
+   "kind": "signups_ch",
+   "sentence": "A total of 4,536 sign-ups came through Search."
+  }
+ ]
+}

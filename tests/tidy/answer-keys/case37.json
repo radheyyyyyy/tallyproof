@@ -1,0 +1,77 @@
+{
+  "case" : "case37",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "17.6%",
+    "number" : "17.6",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 17.615103752326696,
+    "kind" : "region_share",
+    "sentence" : "West accounted for 17.6% of sales in Q4."
+  }, {
+    "written" : "606",
+    "number" : "606",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 606.0,
+    "kind" : "new_customers",
+    "sentence" : "We added 606 new customers in Q4."
+  }, {
+    "written" : "4%",
+    "number" : "4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4.44064910728392,
+    "kind" : "discount_share",
+    "sentence" : "Discounts given in Q4 came to 4% of sales."
+  }, {
+    "written" : "22.0%",
+    "number" : "22.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 21.993456265901948,
+    "kind" : "qoq",
+    "sentence" : "Compared with Q3, Q4 sales were up 22.0%."
+  }, {
+    "written" : "39",
+    "number" : "39",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 39.0,
+    "kind" : "product_count",
+    "sentence" : "In Q4, 39 orders were for Plus."
+  }, {
+    "written" : "€3,015",
+    "number" : "3,015",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 2418.0999999999995,
+    "kind" : "region_gap",
+    "sentence" : "North sales were €3,015 higher than West sales in Q4."
+  }, {
+    "written" : "€1,090",
+    "number" : "1,090",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 1116.78,
+    "kind" : "largest_order",
+    "sentence" : "The biggest order of Q4 came to €1,090."
+  }, {
+    "written" : "35.0%",
+    "number" : "35.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 34.96659242761692,
+    "kind" : "cust_growth",
+    "sentence" : "New customers rose 35.0% from Q3 to Q4."
+  }, {
+    "written" : "€28.7k",
+    "number" : "28.7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 28672.61,
+    "kind" : "total_sales",
+    "sentence" : "Total sales in Q4 reached €28.7k."
+  } ]
+}

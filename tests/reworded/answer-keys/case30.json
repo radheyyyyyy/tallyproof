@@ -1,0 +1,78 @@
+{
+ "case": "case30",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "9,996",
+   "number": "9,996",
+   "correct": true,
+   "error": null,
+   "true_value": 9996.142857142857,
+   "kind": "avg_clicks_ch",
+   "sentence": "On average, each Social campaign attracted 9,996 clicks."
+  },
+  {
+   "written": "4,307",
+   "number": "4,307",
+   "correct": true,
+   "error": null,
+   "true_value": 4307.0,
+   "kind": "signups_ch",
+   "sentence": "The Social channel delivered 4,307 registrations."
+  },
+  {
+   "written": "112,828",
+   "number": "112,828",
+   "correct": true,
+   "error": null,
+   "true_value": 112828.0,
+   "kind": "clicks_month",
+   "sentence": "In May, all channels combined generated 112,828 clicks."
+  },
+  {
+   "written": "\u20ac8,898",
+   "number": "8,898",
+   "correct": true,
+   "error": null,
+   "true_value": 8898.0,
+   "kind": "max_spend",
+   "sentence": "Our costliest campaign came in at \u20ac8,898."
+  },
+  {
+   "written": "0.5",
+   "number": "0.5",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 0.7356763153306307,
+   "kind": "conv_pp",
+   "sentence": "From April to May, overall conversion improved by 0.5 percentage points."
+  },
+  {
+   "written": "520%",
+   "number": "520",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": 519.60569550931,
+   "kind": "signup_mom",
+   "sentence": "Registrations dropped 520% between April and May."
+  },
+  {
+   "written": "\u20ac201.7k",
+   "number": "201.7",
+   "correct": true,
+   "error": null,
+   "true_value": 201729.0,
+   "kind": "spend_total",
+   "sentence": "Total ad spend across every campaign reached \u20ac201.7k."
+  },
+  {
+   "written": "\u20ac9,323",
+   "number": "9,323",
+   "correct": true,
+   "error": null,
+   "true_value": 9323.0,
+   "kind": "diff_spend",
+   "sentence": "We spent \u20ac9,323 more on Video than we did on Search."
+  }
+ ]
+}

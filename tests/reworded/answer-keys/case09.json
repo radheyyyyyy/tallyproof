@@ -1,0 +1,105 @@
+{
+ "case": "case09",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "72,364",
+   "number": "72,364",
+   "correct": true,
+   "error": null,
+   "true_value": 72364.0,
+   "kind": "clicks_month",
+   "sentence": "March campaigns attracted 72,364 clicks."
+  },
+  {
+   "written": "\u20ac8,969",
+   "number": "8,969",
+   "correct": true,
+   "error": null,
+   "true_value": 8969.0,
+   "kind": "max_spend",
+   "sentence": "Spend on our largest individual campaign came to \u20ac8,969."
+  },
+  {
+   "written": "\u20ac33.24",
+   "number": "33.24",
+   "correct": true,
+   "error": null,
+   "true_value": 33.24018838304553,
+   "kind": "cps_ch",
+   "sentence": "On Email, we paid \u20ac33.24 for every registration."
+  },
+  {
+   "written": "0.6",
+   "number": "0.6",
+   "correct": true,
+   "error": null,
+   "true_value": -0.5865054798576481,
+   "kind": "conv_pp",
+   "sentence": "Overall conversion dropped 0.6 points between February and March."
+  },
+  {
+   "written": "\u20ac5,981",
+   "number": "5,981",
+   "correct": true,
+   "error": null,
+   "true_value": 5981.0,
+   "kind": "median_spend",
+   "sentence": "Median campaign spend was \u20ac5,981."
+  },
+  {
+   "written": "68.0%",
+   "number": "68.0",
+   "correct": true,
+   "error": null,
+   "true_value": 68.0,
+   "kind": "signup_mom",
+   "sentence": "Registrations in March were 68.0% higher than in February."
+  },
+  {
+   "written": "\u20ac134.9k",
+   "number": "134.9",
+   "correct": false,
+   "error": "off",
+   "true_value": 174791.0,
+   "kind": "spend_total",
+   "sentence": "Total advertising spend, summed across every campaign, reached \u20ac134.9k."
+  },
+  {
+   "written": "32",
+   "number": "32",
+   "correct": true,
+   "error": null,
+   "true_value": 32.0,
+   "kind": "count",
+   "sentence": "Altogether, 32 campaigns were run."
+  },
+  {
+   "written": "9,306",
+   "number": "9,306",
+   "correct": false,
+   "error": "wrong_segment",
+   "true_value": 10698.5,
+   "kind": "avg_clicks_ch",
+   "sentence": "On average, each Email campaign generated 9,306 clicks."
+  },
+  {
+   "written": "637",
+   "number": "637",
+   "correct": true,
+   "error": null,
+   "true_value": 637.0,
+   "kind": "signups_ch",
+   "sentence": "Email campaigns delivered a total of 637 registrations."
+  },
+  {
+   "written": "\u20ac30,937",
+   "number": "30,937",
+   "correct": true,
+   "error": null,
+   "true_value": 30937.0,
+   "kind": "diff_spend",
+   "sentence": "Search spend came in \u20ac30,937 above Video spend."
+  }
+ ]
+}

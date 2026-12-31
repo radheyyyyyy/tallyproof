@@ -1,0 +1,42 @@
+package com.tallyproof.web.model;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import java.time.Instant;
+import java.util.*;
+
+public interface Repos {
+    interface Users extends JpaRepository<UserAccount, UUID> { Optional<UserAccount> findByEmail(String email); }
+    interface Tokens extends JpaRepository<LoginToken, String> {
+        void deleteByExpiresAtBefore(Instant t);
+        /** marks a link used in one step, so two clicks at the same moment can't both sign in; 1 = this call won */
+        @org.springframework.data.jpa.repository.Modifying
+        @Query("update LoginToken t set t.used = true where t.tokenHash = ?1 and t.used = false and t.expiresAt > ?2")
+        int claim(String tokenHash, Instant now);
+        @Query("select count(t) from LoginToken t where t.expiresAt > ?1")
+        long countExpiringAfter(Instant t);
+    }
+    interface Sessions extends JpaRepository<WebSession, String> { void deleteByExpiresAtBefore(Instant t); }
+    interface Checks extends JpaRepository<CheckJob, UUID> {
+        List<CheckJob> findTop50ByUserIdOrderByCreatedAtDesc(UUID userId);
+        @Query("select count(c) from CheckJob c where c.userId = ?1 and c.createdAt >= ?2 and c.status <> com.tallyproof.web.model.CheckJob.Status.FAILED")
+        long countUsedSince(UUID userId, Instant since);
+        @Query("select count(c) from CheckJob c where c.userId = ?1 and (c.status = com.tallyproof.web.model.CheckJob.Status.QUEUED or c.status = com.tallyproof.web.model.CheckJob.Status.RUNNING)")
+        long countWaiting(UUID userId);
+        List<CheckJob> findByStatusIn(Collection<CheckJob.Status> s);
+    }
+    interface Files extends JpaRepository<StoredFile, UUID> {
+        List<StoredFile> findByCheckId(UUID checkId);
+        boolean existsByCheckId(UUID checkId);
+        @org.springframework.data.jpa.repository.Modifying
+        @org.springframework.transaction.annotation.Transactional
+        @Query("delete from StoredFile f where f.checkId = ?1")
+        int deleteForCheck(UUID checkId);
+        @org.springframework.data.jpa.repository.Modifying
+        @org.springframework.transaction.annotation.Transactional
+        @Query("delete from StoredFile f where f.createdAt < ?1")
+        int deleteOlderThan(Instant t);
+    }
+    interface Keys extends JpaRepository<AppKey, String> { }
+    interface Proofs extends JpaRepository<ProofLink, String> { List<ProofLink> findByCheckIdOrderByCreatedAtDesc(UUID checkId); }
+}

@@ -1,0 +1,114 @@
+{
+ "case": "case22",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$26",
+   "number": "26",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 1644.7,
+   "kind": "largest_order",
+   "sentence": "The largest single order in Q4 was worth $26."
+  },
+  {
+   "written": "$3,174",
+   "number": "3,174",
+   "correct": true,
+   "error": null,
+   "true_value": 3173.999999999999,
+   "kind": "region_gap",
+   "sentence": "South outsold West by $3,174 over the three months to December."
+  },
+  {
+   "written": "43",
+   "number": "43",
+   "correct": true,
+   "error": null,
+   "true_value": 43.0,
+   "kind": "product_count",
+   "sentence": "There were 43 orders for Plus in the fourth quarter."
+  },
+  {
+   "written": "672",
+   "number": "672",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 674.0,
+   "kind": "new_customers",
+   "sentence": "In Q4 we brought in 672 new customers."
+  },
+  {
+   "written": "38.2%",
+   "number": "38.2",
+   "correct": true,
+   "error": null,
+   "true_value": 38.16793893129771,
+   "kind": "channel_share",
+   "sentence": "The Store channel accounted for 38.2% of fourth-quarter orders."
+  },
+  {
+   "written": "7.5%",
+   "number": "7.5",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": 7.496012759170654,
+   "kind": "cust_growth",
+   "sentence": "New customer numbers fell 7.5% in Q4 relative to Q3."
+  },
+  {
+   "written": "$242.90",
+   "number": "242.90",
+   "correct": true,
+   "error": null,
+   "true_value": 242.89906249999999,
+   "kind": "region_avg",
+   "sentence": "Orders from the South averaged $242.90 in the December quarter."
+  },
+  {
+   "written": "21%",
+   "number": "21",
+   "correct": true,
+   "error": null,
+   "true_value": 20.962669219198684,
+   "kind": "median_change",
+   "sentence": "In the fourth quarter, median order value increased 21% to $176.92."
+  },
+  {
+   "written": "$176.92",
+   "number": "176.92",
+   "correct": true,
+   "error": null,
+   "true_value": 176.92,
+   "kind": "median_change",
+   "sentence": "In the fourth quarter, median order value increased 21% to $176.92."
+  },
+  {
+   "written": "26.3%",
+   "number": "26.3",
+   "correct": false,
+   "error": "off",
+   "true_value": 23.80026051538443,
+   "kind": "region_share",
+   "sentence": "South made up 26.3% of Q4 turnover."
+  },
+  {
+   "written": "$48.45",
+   "number": "48.45",
+   "correct": true,
+   "error": null,
+   "true_value": 48.45451038575668,
+   "kind": "sales_per_new",
+   "sentence": "Fourth-quarter sales per new customer came to $48.45."
+  },
+  {
+   "written": "110",
+   "number": "110",
+   "correct": false,
+   "error": "off",
+   "true_value": 131.0,
+   "kind": "order_count",
+   "sentence": "We received 110 orders in Q4."
+  }
+ ]
+}

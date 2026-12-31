@@ -1,0 +1,93 @@
+{
+  "case" : "case35",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "€274,424",
+    "number" : "274,424",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 274423.5,
+    "kind" : "avg_opex",
+    "sentence" : "Operating costs averaged €274,424 a month."
+  }, {
+    "written" : "€372.24",
+    "number" : "372.24",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 372.2422611036339,
+    "kind" : "rev_per_cust",
+    "sentence" : "Revenue per customer in May was €372.24."
+  }, {
+    "written" : "€3.29M",
+    "number" : "3.29",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 3293082.0,
+    "kind" : "opex_year",
+    "sentence" : "Operating costs for the year totalled €3.29M."
+  }, {
+    "written" : "€1.21M",
+    "number" : "1.21",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1123305.0,
+    "kind" : "best_month",
+    "sentence" : "Revenue peaked at €1.21M in a single month."
+  }, {
+    "written" : "6.2%",
+    "number" : "6.2",
+    "correct" : false,
+    "error" : "near_miss",
+    "true_value" : 6.417532028496903,
+    "kind" : "yoy",
+    "sentence" : "Full-year revenue grew 6.2% from 2025 to 2026."
+  }, {
+    "written" : "1.5%",
+    "number" : "1.5",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : -1.513480310334237,
+    "kind" : "mom",
+    "sentence" : "Revenue rose 1.5% from April to May."
+  }, {
+    "written" : "14.2%",
+    "number" : "14.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 14.206583362258476,
+    "kind" : "om_month",
+    "sentence" : "Operating margin in May was 14.2%."
+  }, {
+    "written" : "€1.11 million",
+    "number" : "1.11",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1106304.0,
+    "kind" : "rev_month",
+    "sentence" : "Revenue in May was €1.11 million."
+  }, {
+    "written" : "45%",
+    "number" : "45",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 44.509646534768024,
+    "kind" : "gm_month",
+    "sentence" : "Gross margin in May was 45%."
+  }, {
+    "written" : "7%",
+    "number" : "7",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 7.389484140494511,
+    "kind" : "pm_year",
+    "sentence" : "Profit margin in 2026 was 7%."
+  }, {
+    "written" : "€3.82M",
+    "number" : "3.82",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 4424597.0,
+    "kind" : "range_rev",
+    "sentence" : "Between March and June, revenue totalled €3.82M."
+  } ]
+}

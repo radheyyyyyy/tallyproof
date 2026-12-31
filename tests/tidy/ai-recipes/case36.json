@@ -1,0 +1,13 @@
+[
+{"sentence":2,"text":"25.4%","label":"Email share of spend","recipe":{"op":"share","part":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Email"}},"whole":{"op":"sum","table":"campaigns","column":"spend"}}},
+{"sentence":3,"text":"$0.56","label":"Overall cost per click","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend"},"to":{"op":"sum","table":"campaigns","column":"clicks"},"percent":false}},
+{"sentence":4,"text":"3,070","label":"Email sign-ups","recipe":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}}},
+{"sentence":6,"text":"$4,509","label":"Median campaign spend","recipe":{"op":"median","table":"campaigns","column":"spend"}},
+{"sentence":7,"text":"23","label":"Number of campaigns","recipe":{"op":"count","table":"campaigns"}},
+{"sentence":8,"text":"$8,845","label":"Largest campaign spend","recipe":{"op":"max","table":"campaigns","column":"spend"}},
+{"sentence":9,"text":"11,124","label":"Average Email campaign clicks","recipe":{"op":"avg","table":"campaigns","column":"clicks","where":{"channel":"Email"}}},
+{"sentence":10,"text":"$11.30","label":"Email cost per sign-up","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Email"}},"to":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}},"percent":false}},
+{"sentence":11,"text":"$414,352","label":"Total spend","recipe":{"op":"sum","table":"campaigns","column":"spend"}},
+{"sentence":13,"text":"4.1%","label":"Email conversion rate","recipe":{"op":"ratio","of":{"op":"sum","table":"campaigns","column":"signups","where":{"channel":"Email"}},"to":{"op":"sum","table":"campaigns","column":"clicks","where":{"channel":"Email"}},"percent":true}},
+{"sentence":14,"text":"$1,316","label":"Social spend minus Search spend","recipe":{"op":"diff","a":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Social"}},"b":{"op":"sum","table":"campaigns","column":"spend","where":{"channel":"Search"}}}}
+]

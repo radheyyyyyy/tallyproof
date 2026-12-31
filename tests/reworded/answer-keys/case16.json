@@ -1,0 +1,114 @@
+{
+ "case": "case16",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "65.3%",
+   "number": "65.3",
+   "correct": true,
+   "error": null,
+   "true_value": 65.32663316582915,
+   "kind": "cust_growth",
+   "sentence": "New customer numbers increased 65.3% between the June and September quarters."
+  },
+  {
+   "written": "\u20ac42.57",
+   "number": "42.57",
+   "correct": true,
+   "error": null,
+   "true_value": 42.567689969604864,
+   "kind": "sales_per_new",
+   "sentence": "Third-quarter sales per new customer stood at \u20ac42.57."
+  },
+  {
+   "written": "\u20ac28.0k",
+   "number": "28.0",
+   "correct": true,
+   "error": null,
+   "true_value": 28009.54,
+   "kind": "total_sales",
+   "sentence": "The shop's turnover in Q3 came to \u20ac28.0k."
+  },
+  {
+   "written": "\u20ac237.37",
+   "number": "237.37",
+   "correct": true,
+   "error": null,
+   "true_value": 237.36898305084748,
+   "kind": "avg_order",
+   "sentence": "The average order over the three months to September was worth \u20ac237.37."
+  },
+  {
+   "written": "19.7%",
+   "number": "19.7",
+   "correct": true,
+   "error": null,
+   "true_value": 19.683959881665345,
+   "kind": "median_change",
+   "sentence": "The median order value climbed 19.7% in the third quarter, to \u20ac165.87."
+  },
+  {
+   "written": "\u20ac165.87",
+   "number": "165.87",
+   "correct": true,
+   "error": null,
+   "true_value": 165.87,
+   "kind": "median_change",
+   "sentence": "The median order value climbed 19.7% in the third quarter, to \u20ac165.87."
+  },
+  {
+   "written": "658",
+   "number": "658",
+   "correct": true,
+   "error": null,
+   "true_value": 658.0,
+   "kind": "new_customers",
+   "sentence": "Q3 saw us add 658 new customers."
+  },
+  {
+   "written": "37.9%",
+   "number": "37.9",
+   "correct": true,
+   "error": null,
+   "true_value": 37.87187500461467,
+   "kind": "qoq",
+   "sentence": "Sales grew 37.9% in the third quarter versus the second."
+  },
+  {
+   "written": "\u20ac231.73",
+   "number": "231.73",
+   "correct": true,
+   "error": null,
+   "true_value": 231.7251612903226,
+   "kind": "region_avg",
+   "sentence": "The South region's orders averaged \u20ac231.73 in Q3."
+  },
+  {
+   "written": "\u20ac1,239",
+   "number": "1,239",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 1292.67,
+   "kind": "largest_order",
+   "sentence": "Q3's largest single order was worth \u20ac1,239."
+  },
+  {
+   "written": "141",
+   "number": "141",
+   "correct": false,
+   "error": "off",
+   "true_value": 118.0,
+   "kind": "order_count",
+   "sentence": "The September quarter saw 141 orders processed."
+  },
+  {
+   "written": "37",
+   "number": "37",
+   "correct": true,
+   "error": null,
+   "true_value": 37.0,
+   "kind": "product_count",
+   "sentence": "Pro was ordered 37 times during the third quarter."
+  }
+ ]
+}

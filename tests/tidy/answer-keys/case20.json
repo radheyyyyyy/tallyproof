@@ -1,0 +1,93 @@
+{
+  "case" : "case20",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "€1.43M",
+    "number" : "1.43",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1432263.0,
+    "kind" : "rev_month",
+    "sentence" : "November revenue came in at €1.43M."
+  }, {
+    "written" : "12.1%",
+    "number" : "12.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 12.054971624435186,
+    "kind" : "pm_year",
+    "sentence" : "In 2026, the profit margin came to 12.1%."
+  }, {
+    "written" : "€386.2k",
+    "number" : "386.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 386181.5,
+    "kind" : "avg_opex",
+    "sentence" : "Average monthly operating costs were €386.2k."
+  }, {
+    "written" : "€1.21 million",
+    "number" : "1.21",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 1437448.5,
+    "kind" : "median_rev",
+    "sentence" : "Median monthly revenue for the year was €1.21 million."
+  }, {
+    "written" : "€1.57 million",
+    "number" : "1.57",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1569559.0,
+    "kind" : "best_month",
+    "sentence" : "The best month of the year brought in €1.57 million of revenue."
+  }, {
+    "written" : "0.8",
+    "number" : "0.8",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.8040585070114616,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin improved by 0.8 percentage points from October to November."
+  }, {
+    "written" : "4.0%",
+    "number" : "4.0",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : -4.000924960873485,
+    "kind" : "mom",
+    "sentence" : "Revenue rose 4.0% from October to November."
+  }, {
+    "written" : "€4.26 million",
+    "number" : "4.26",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4263840.0,
+    "kind" : "range_rev",
+    "sentence" : "Revenue from June to August added up to €4.26 million."
+  }, {
+    "written" : "€4.63M",
+    "number" : "4.63",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 4634178.0,
+    "kind" : "opex_year",
+    "sentence" : "Operating costs for the year totalled €4.63M."
+  }, {
+    "written" : "13.4%",
+    "number" : "13.4",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 13.405987587475206,
+    "kind" : "om_month",
+    "sentence" : "Operating margin in November was 13.4%."
+  }, {
+    "written" : "€674.01",
+    "number" : "674.01",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 674.0061176470588,
+    "kind" : "rev_per_cust",
+    "sentence" : "In November, each customer brought in €674.01 of revenue."
+  } ]
+}

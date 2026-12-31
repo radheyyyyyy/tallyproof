@@ -1,0 +1,11 @@
+[
+{"sentence": 2, "text": "$215.70", "label": "Q3 average order value", "recipe": {"op": "avg", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+{"sentence": 3, "text": "674", "label": "Q3 new customers", "recipe": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}},
+{"sentence": 4, "text": "90", "label": "Q3 order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q3"}}},
+{"sentence": 5, "text": "$19,143", "label": "Q3 total sales", "recipe": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+{"sentence": 6, "text": "30", "label": "Q3 Pro order count", "recipe": {"op": "count", "table": "orders", "where": {"quarter": "Q3", "product": "Pro"}}},
+{"sentence": 7, "text": "$28.80", "label": "Q3 sales per new customer", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}, "percent": false}},
+{"sentence": 8, "text": "27%", "label": "New customers change Q2 to Q3", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q2"}}, "to": {"op": "sum", "table": "customers", "column": "new_customers", "where": {"quarter": "Q3"}}}},
+{"sentence": 9, "text": "$1,221", "label": "Largest Q3 order", "recipe": {"op": "max", "table": "orders", "column": "order_value", "where": {"quarter": "Q3"}}},
+{"sentence": 10, "text": "58%", "label": "Online share of Q3 orders", "recipe": {"op": "share", "part": {"op": "count", "table": "orders", "where": {"quarter": "Q3", "channel": "Online"}}, "whole": {"op": "count", "table": "orders", "where": {"quarter": "Q3"}}}}
+]

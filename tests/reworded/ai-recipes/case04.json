@@ -1,0 +1,13 @@
+[
+{"sentence":2,"text":"€840.84","label":"Largest Q4 order","recipe":{"op":"max","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":3,"text":"€18,073","label":"Q4 turnover","recipe":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":5,"text":"€238.30","label":"Q4 average order value","recipe":{"op":"avg","table":"orders","column":"order_value","where":{"quarter":"Q4"}}},
+{"sentence":6,"text":"17%","label":"New customers growth Q3 to Q4","recipe":{"op":"pct_change","from":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}}},
+{"sentence":7,"text":"55.3%","label":"Online share of Q4 orders","recipe":{"op":"share","part":{"op":"count","table":"orders","where":{"quarter":"Q4","channel":"Online"}},"whole":{"op":"count","table":"orders","where":{"quarter":"Q4"}}}},
+{"sentence":8,"text":"492","label":"Q4 new customers","recipe":{"op":"sum","table":"customers","column":"new_customers","where":{"quarter":"Q4"}}},
+{"sentence":9,"text":"18.4%","label":"South share of Q4 takings","recipe":{"op":"share","part":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"South"}},"whole":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":10,"text":"18.0%","label":"Q4 sales change vs Q3 (fall)","recipe":{"op":"pct_change","from":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q3"}},"to":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4"}}}},
+{"sentence":11,"text":"32","label":"Basic orders in Q4","recipe":{"op":"count","table":"orders","where":{"quarter":"Q4","product":"Basic"}}},
+{"sentence":12,"text":"94","label":"Q4 order count","recipe":{"op":"count","table":"orders","where":{"quarter":"Q4"}}},
+{"sentence":14,"text":"€2,754","label":"North minus South Q4 sales","recipe":{"op":"diff","a":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"North"}},"b":{"op":"sum","table":"orders","column":"order_value","where":{"quarter":"Q4","region":"South"}}}}
+]

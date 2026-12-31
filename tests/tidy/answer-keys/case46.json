@@ -1,0 +1,77 @@
+{
+  "case" : "case46",
+  "report" : "report.txt",
+  "figures" : [ {
+    "written" : "€138.60",
+    "number" : "138.60",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 138.5977700348432,
+    "kind" : "sales_per_new",
+    "sentence" : "Sales per new customer in Q4 were €138.60."
+  }, {
+    "written" : "46.4%",
+    "number" : "46.4",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : -51.68350168350168,
+    "kind" : "cust_growth",
+    "sentence" : "New customers fell 46.4% from Q3 to Q4."
+  }, {
+    "written" : "26.2%",
+    "number" : "26.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 26.248823508906458,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 26.2% to €203.60 in Q4."
+  }, {
+    "written" : "€203.60",
+    "number" : "203.60",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 181.08499999999998,
+    "kind" : "median_change",
+    "sentence" : "Median order value rose 26.2% to €203.60 in Q4."
+  }, {
+    "written" : "23.8%",
+    "number" : "23.8",
+    "correct" : false,
+    "error" : "wrong_period",
+    "true_value" : 20.49014570023903,
+    "kind" : "region_share",
+    "sentence" : "The South region's share of Q4 sales was 23.8%."
+  }, {
+    "written" : "€1,422",
+    "number" : "1,422",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1421.51,
+    "kind" : "largest_order",
+    "sentence" : "The largest single order in Q4 was €1,422."
+  }, {
+    "written" : "114",
+    "number" : "114",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 146.0,
+    "kind" : "order_count",
+    "sentence" : "The number of orders in Q4 was 114."
+  }, {
+    "written" : "€272.45",
+    "number" : "272.45",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 272.4490410958904,
+    "kind" : "avg_order",
+    "sentence" : "The average order value in Q4 was €272.45."
+  }, {
+    "written" : "55.8%",
+    "number" : "55.8",
+    "correct" : false,
+    "error" : "sign_flip",
+    "true_value" : 55.773570127861205,
+    "kind" : "qoq",
+    "sentence" : "Total sales fell 55.8% from Q3 to Q4."
+  } ]
+}

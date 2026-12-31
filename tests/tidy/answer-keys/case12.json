@@ -1,0 +1,77 @@
+{
+  "case" : "case12",
+  "report" : "report.pdf",
+  "figures" : [ {
+    "written" : "$3,595",
+    "number" : "3,595",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 3595.0,
+    "kind" : "median_spend",
+    "sentence" : "The median campaign spent $3,595."
+  }, {
+    "written" : "18.9",
+    "number" : "18.9",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 0.38481851652656873,
+    "kind" : "conv_pp",
+    "sentence" : "Overall conversion was up 18.9 percentage points in February compared with January."
+  }, {
+    "written" : "1,622",
+    "number" : "1,622",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1622.0,
+    "kind" : "signups_ch",
+    "sentence" : "Social brought in 1,622 sign-ups."
+  }, {
+    "written" : "$154,819",
+    "number" : "154,819",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 154819.0,
+    "kind" : "spend_total",
+    "sentence" : "Total ad spend from January to June came to $154,819."
+  }, {
+    "written" : "2.2%",
+    "number" : "2.2",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 2.226829033896676,
+    "kind" : "conv_ch",
+    "sentence" : "Social turned 2.2% of clicks into sign-ups."
+  }, {
+    "written" : "75,124",
+    "number" : "75,124",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 78255.0,
+    "kind" : "clicks_month",
+    "sentence" : "February brought 75,124 clicks across all channels."
+  }, {
+    "written" : "$8,699",
+    "number" : "8,699",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 8969.0,
+    "kind" : "max_spend",
+    "sentence" : "Our biggest single campaign spent $8,699."
+  }, {
+    "written" : "35.4%",
+    "number" : "35.4",
+    "correct" : false,
+    "error" : "wrong_segment",
+    "true_value" : 24.3006349349886,
+    "kind" : "share_ch",
+    "sentence" : "Social took 35.4% of total spend."
+  }, {
+    "written" : "320.0%",
+    "number" : "320.0",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 319.95565410199555,
+    "kind" : "signup_mom",
+    "sentence" : "Sign-ups rose 320.0% from January to February."
+  } ]
+}

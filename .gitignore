@@ -1,0 +1,4 @@
+target/
+dist/
+tallyproof-data/
+*.env

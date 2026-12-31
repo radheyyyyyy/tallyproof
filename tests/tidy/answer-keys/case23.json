@@ -1,0 +1,69 @@
+{
+  "case" : "case23",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "$445,714",
+    "number" : "445,714",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 445173.9166666667,
+    "kind" : "avg_opex",
+    "sentence" : "Operating costs averaged $445,714 a month."
+  }, {
+    "written" : "$483.24",
+    "number" : "483.24",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 483.2435754189944,
+    "kind" : "rev_per_cust",
+    "sentence" : "Revenue per customer in August was $483.24."
+  }, {
+    "written" : "0.1%",
+    "number" : "0.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 0.11371218491163725,
+    "kind" : "mom",
+    "sentence" : "Revenue rose 0.1% from July to August."
+  }, {
+    "written" : "10.5%",
+    "number" : "10.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 10.503915579776326,
+    "kind" : "om_month",
+    "sentence" : "Operating margin in August was 10.5%."
+  }, {
+    "written" : "$1,730,012",
+    "number" : "1,730,012",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1730012.0,
+    "kind" : "rev_month",
+    "sentence" : "August revenue came in at $1,730,012."
+  }, {
+    "written" : "$1,407,169",
+    "number" : "1,407,169",
+    "correct" : false,
+    "error" : "wrong_measure",
+    "true_value" : 1758777.0,
+    "kind" : "best_month",
+    "sentence" : "The best month of the year brought in $1,407,169 of revenue."
+  }, {
+    "written" : "$14.61M",
+    "number" : "14.61",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 1.4611563E7,
+    "kind" : "rev_year",
+    "sentence" : "2023 revenue reached $14.61M."
+  }, {
+    "written" : "5.3",
+    "number" : "5.3",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -5.3028729393589416,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin was down 5.3 points in August compared with July."
+  } ]
+}

@@ -1,0 +1,10 @@
+[
+{"sentence": 2, "text": "$235,469", "label": "Total ad spend", "recipe": {"op": "sum", "table": "campaigns", "column": "spend"}},
+{"sentence": 3, "text": "$841", "label": "Largest single campaign spend", "recipe": {"op": "max", "table": "campaigns", "column": "spend"}},
+{"sentence": 4, "text": "$9,059", "label": "Search spend minus Social spend", "recipe": {"op": "diff", "a": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Search"}}, "b": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Social"}}}},
+{"sentence": 5, "text": "204.3%", "label": "Sign-up change February to March", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "February"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "March"}}}},
+{"sentence": 6, "text": "$8.27", "label": "Email cost per sign-up", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Email"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Email"}}, "percent": false}},
+{"sentence": 7, "text": "$4,709", "label": "Median spend per campaign", "recipe": {"op": "median", "table": "campaigns", "column": "spend"}},
+{"sentence": 9, "text": "7,814", "label": "Average clicks per Email campaign", "recipe": {"op": "avg", "table": "campaigns", "column": "clicks", "where": {"channel": "Email"}}},
+{"sentence": 10, "text": "16.2%", "label": "Email share of total spend", "recipe": {"op": "share", "part": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Email"}}, "whole": {"op": "sum", "table": "campaigns", "column": "spend"}}}
+]

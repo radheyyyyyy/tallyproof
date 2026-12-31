@@ -1,0 +1,85 @@
+{
+  "case" : "case08",
+  "report" : "report.docx",
+  "figures" : [ {
+    "written" : "€817,843",
+    "number" : "817,843",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 817843.0,
+    "kind" : "rev_month",
+    "sentence" : "Revenue in February was €817,843."
+  }, {
+    "written" : "45%",
+    "number" : "45",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 44.91889030046109,
+    "kind" : "gm_month",
+    "sentence" : "Gross margin in February was 45%."
+  }, {
+    "written" : "€895,144",
+    "number" : "895,144",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 895144.0,
+    "kind" : "best_month",
+    "sentence" : "The best month of the year brought in €895,144 of revenue."
+  }, {
+    "written" : "€9,674,669",
+    "number" : "9,674,669",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 9647669.0,
+    "kind" : "range_rev",
+    "sentence" : "Between January and December, revenue totalled €9,674,669."
+  }, {
+    "written" : "€169.42",
+    "number" : "169.42",
+    "correct" : false,
+    "error" : "off",
+    "true_value" : 210.24241645244217,
+    "kind" : "rev_per_cust",
+    "sentence" : "In February, each customer brought in €169.42 of revenue."
+  }, {
+    "written" : "21%",
+    "number" : "21",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 20.905968504957553,
+    "kind" : "om_month",
+    "sentence" : "The operating margin for February came to 21%."
+  }, {
+    "written" : "3.1",
+    "number" : "3.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : -3.0794598851430237,
+    "kind" : "gm_pp",
+    "sentence" : "Gross margin narrowed by 3.1 percentage points from January to February."
+  }, {
+    "written" : "21.1%",
+    "number" : "21.1",
+    "correct" : false,
+    "error" : "transposed",
+    "true_value" : 12.114988345935904,
+    "kind" : "pm_year",
+    "sentence" : "Profit margin in 2025 was 21.1%."
+  }, {
+    "written" : "11.1%",
+    "number" : "11.1",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 11.089875954381823,
+    "kind" : "cagr",
+    "sentence" : "Revenue grew at a compound annual rate of 11.1% from 2021 to 2026."
+  }, {
+    "written" : "€801.5k",
+    "number" : "801.5",
+    "correct" : true,
+    "error" : null,
+    "true_value" : 801483.0,
+    "kind" : "median_rev",
+    "sentence" : "Median monthly revenue for the year was €801.5k."
+  } ]
+}

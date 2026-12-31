@@ -1,0 +1,105 @@
+{
+ "case": "case36",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "25.4%",
+   "number": "25.4",
+   "correct": false,
+   "error": "wrong_segment",
+   "true_value": 10.615717135890046,
+   "kind": "share_ch",
+   "sentence": "Email's share of total spend was 25.4%."
+  },
+  {
+   "written": "$0.56",
+   "number": "0.56",
+   "correct": true,
+   "error": null,
+   "true_value": 0.5643644097615901,
+   "kind": "cpc",
+   "sentence": "Cost per click across all campaigns came to $0.56."
+  },
+  {
+   "written": "3,070",
+   "number": "3,070",
+   "correct": false,
+   "error": "wrong_segment",
+   "true_value": 1356.0,
+   "kind": "signups_ch",
+   "sentence": "Email produced 3,070 registrations."
+  },
+  {
+   "written": "$4,509",
+   "number": "4,509",
+   "correct": true,
+   "error": null,
+   "true_value": 4509.0,
+   "kind": "median_spend",
+   "sentence": "The median campaign spent $4,509."
+  },
+  {
+   "written": "23",
+   "number": "23",
+   "correct": false,
+   "error": "off",
+   "true_value": 30.0,
+   "kind": "count",
+   "sentence": "In total, we ran 23 campaigns."
+  },
+  {
+   "written": "$8,845",
+   "number": "8,845",
+   "correct": true,
+   "error": null,
+   "true_value": 8845.0,
+   "kind": "max_spend",
+   "sentence": "Our priciest campaign cost $8,845."
+  },
+  {
+   "written": "11,124",
+   "number": "11,124",
+   "correct": false,
+   "error": "near_miss",
+   "true_value": 11126.333333333334,
+   "kind": "avg_clicks_ch",
+   "sentence": "Email campaigns drew an average of 11,124 clicks each."
+  },
+  {
+   "written": "$11.30",
+   "number": "11.30",
+   "correct": true,
+   "error": null,
+   "true_value": 11.300884955752212,
+   "kind": "cps_ch",
+   "sentence": "Each Email sign-up cost $11.30."
+  },
+  {
+   "written": "$414,352",
+   "number": "414,352",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 144352.0,
+   "kind": "spend_total",
+   "sentence": "Total ad spend across every campaign came to $414,352."
+  },
+  {
+   "written": "4.1%",
+   "number": "4.1",
+   "correct": true,
+   "error": null,
+   "true_value": 4.062434464783247,
+   "kind": "conv_ch",
+   "sentence": "Email converted at a rate of 4.1%."
+  },
+  {
+   "written": "$1,316",
+   "number": "1,316",
+   "correct": true,
+   "error": null,
+   "true_value": 1316.0,
+   "kind": "diff_spend",
+   "sentence": "Social spend exceeded Search spend by $1,316."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "case": "case14",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "$1,282,076",
+   "number": "1,282,076",
+   "correct": false,
+   "error": "wrong_measure",
+   "true_value": 1544735.0,
+   "kind": "best_month",
+   "sentence": "Our highest monthly revenue was $1,282,076."
+  },
+  {
+   "written": "$15.31 million",
+   "number": "15.31",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 13792851.0,
+   "kind": "rev_year",
+   "sentence": "Revenue for the 2024 year came to $15.31 million."
+  },
+  {
+   "written": "$4,190,100",
+   "number": "4,190,100",
+   "correct": true,
+   "error": null,
+   "true_value": 4190100.0,
+   "kind": "range_rev",
+   "sentence": "Combined turnover across February, March and April was $4,190,100."
+  },
+  {
+   "written": "31.7%",
+   "number": "31.7",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 13.730460801758824,
+   "kind": "pm_year",
+   "sentence": "The profit margin achieved in 2024 was 31.7%."
+  },
+  {
+   "written": "$338.3k",
+   "number": "338.3",
+   "correct": false,
+   "error": "transposed",
+   "true_value": 383263.25,
+   "kind": "avg_opex",
+   "sentence": "Monthly operating expenses averaged $338.3k."
+  },
+  {
+   "written": "10.8%",
+   "number": "10.8",
+   "correct": true,
+   "error": null,
+   "true_value": 10.841112983770241,
+   "kind": "cagr",
+   "sentence": "From 2023 to 2026, revenue rose at a compound annual growth rate of 10.8%."
+  },
+  {
+   "written": "$4.60M",
+   "number": "4.60",
+   "correct": true,
+   "error": null,
+   "true_value": 4599159.0,
+   "kind": "opex_year",
+   "sentence": "Total operating expenses for the year were $4.60M."
+  },
+  {
+   "written": "$1.40 million",
+   "number": "1.40",
+   "correct": true,
+   "error": null,
+   "true_value": 1401758.5,
+   "kind": "median_rev",
+   "sentence": "Median monthly revenue came to $1.40 million."
+  },
+  {
+   "written": "18%",
+   "number": "18",
+   "correct": true,
+   "error": null,
+   "true_value": 18.472872550660338,
+   "kind": "om_month",
+   "sentence": "In July, the operating margin was 18%."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "case": "case40",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "111",
+   "number": "111",
+   "correct": true,
+   "error": null,
+   "true_value": 111.0,
+   "kind": "order_count",
+   "sentence": "Q3 saw a total of 111 orders."
+  },
+  {
+   "written": "39.6%",
+   "number": "39.6",
+   "correct": true,
+   "error": null,
+   "true_value": 39.63963963963964,
+   "kind": "channel_share",
+   "sentence": "The Store channel handled 39.6% of Q3 orders."
+  },
+  {
+   "written": "$52.03",
+   "number": "52.03",
+   "correct": true,
+   "error": null,
+   "true_value": 52.032560747663545,
+   "kind": "sales_per_new",
+   "sentence": "Q3 sales per new customer came to $52.03."
+  },
+  {
+   "written": "$186.79",
+   "number": "186.79",
+   "correct": true,
+   "error": null,
+   "true_value": 186.79068965517243,
+   "kind": "region_avg",
+   "sentence": "South orders averaged $186.79 in the three months to September."
+  },
+  {
+   "written": "$266.23",
+   "number": "266.23",
+   "correct": false,
+   "error": "off",
+   "true_value": 250.78756756756755,
+   "kind": "avg_order",
+   "sentence": "The average order in Q3 was worth $266.23."
+  },
+  {
+   "written": "5%",
+   "number": "5",
+   "correct": true,
+   "error": null,
+   "true_value": 5.248905969015807,
+   "kind": "discount_share",
+   "sentence": "Discounts accounted for 5% of order value in Q3."
+  },
+  {
+   "written": "$2,432",
+   "number": "2,432",
+   "correct": false,
+   "error": "wrong_period",
+   "true_value": 987.7399999999998,
+   "kind": "region_gap",
+   "sentence": "In Q3, East outsold South by $2,432."
+  },
+  {
+   "written": "$27,837",
+   "number": "27,837",
+   "correct": true,
+   "error": null,
+   "true_value": 27837.42,
+   "kind": "total_sales",
+   "sentence": "The shop's Q3 turnover came to $27,837."
+  },
+  {
+   "written": "$1,506",
+   "number": "1,506",
+   "correct": true,
+   "error": null,
+   "true_value": 1505.97,
+   "kind": "largest_order",
+   "sentence": "The largest order placed in Q3 was $1,506."
+  }
+ ]
+}

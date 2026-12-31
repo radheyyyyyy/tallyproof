@@ -1,0 +1,32 @@
+// small helpers shared by every page
+async function api(path, opts = {}) {
+  const o = Object.assign({ credentials: 'same-origin', headers: {} }, opts);
+  if (o.method && o.method !== 'GET') o.headers['X-Tallyproof'] = '1';
+  if (o.json !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); delete o.json; }
+  const res = await fetch(path, o);
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok) { const err = new Error((data && data.error) || ('Something went wrong (' + res.status + ').')); err.status = res.status; throw err; }
+  return data;
+}
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined) e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k !== null && k !== undefined) e.append(k);
+  return e;
+}
+function $(id) { return document.getElementById(id); }
+function when(iso) { try { return new Date(iso).toLocaleString(); } catch (e) { return iso; } }
+const VERDICT = { MATCHED: 'Matches', WRONG: 'Wrong', NOT_CHECKED: "Couldn't check" };
+// the sentence with the figure marked; built from text nodes only, never HTML
+function sentenceWithFigure(sentence, figure, start, end) {
+  const p = el('div', { class: 'sentence' });
+  let a = start, b = end;
+  if (!(a >= 0 && b > a && sentence.substring(a, b).trim() === (figure || '').trim())) { a = sentence.indexOf(figure); b = a + (figure || '').length; }
+  if (a < 0) { p.append(sentence); return p; }
+  p.append(sentence.substring(0, a), el('mark', { text: sentence.substring(a, b) }), sentence.substring(b));
+  return p;
+}

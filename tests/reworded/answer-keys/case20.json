@@ -1,0 +1,105 @@
+{
+ "case": "case20",
+ "report": "report.txt",
+ "figures": [
+  {
+   "written": "\u20ac1.43M",
+   "number": "1.43",
+   "correct": true,
+   "error": null,
+   "true_value": 1432263.0,
+   "kind": "rev_month",
+   "sentence": "Revenue for November reached \u20ac1.43M."
+  },
+  {
+   "written": "12.1%",
+   "number": "12.1",
+   "correct": true,
+   "error": null,
+   "true_value": 12.054971624435186,
+   "kind": "pm_year",
+   "sentence": "We delivered a profit margin of 12.1% in 2026."
+  },
+  {
+   "written": "\u20ac386.2k",
+   "number": "386.2",
+   "correct": true,
+   "error": null,
+   "true_value": 386181.5,
+   "kind": "avg_opex",
+   "sentence": "Operating expenses averaged \u20ac386.2k each month."
+  },
+  {
+   "written": "\u20ac1.21 million",
+   "number": "1.21",
+   "correct": false,
+   "error": "off",
+   "true_value": 1437448.5,
+   "kind": "median_rev",
+   "sentence": "Over the year, median monthly turnover was \u20ac1.21 million."
+  },
+  {
+   "written": "\u20ac1.57 million",
+   "number": "1.57",
+   "correct": true,
+   "error": null,
+   "true_value": 1569559.0,
+   "kind": "best_month",
+   "sentence": "The year's top month produced revenue of \u20ac1.57 million."
+  },
+  {
+   "written": "0.8",
+   "number": "0.8",
+   "correct": true,
+   "error": null,
+   "true_value": 0.8040585070114616,
+   "kind": "gm_pp",
+   "sentence": "From October to November, gross margin widened by 0.8 percentage points."
+  },
+  {
+   "written": "4.0%",
+   "number": "4.0",
+   "correct": false,
+   "error": "sign_flip",
+   "true_value": -4.000924960873485,
+   "kind": "mom",
+   "sentence": "Turnover in November was up 4.0% on October."
+  },
+  {
+   "written": "\u20ac4.26 million",
+   "number": "4.26",
+   "correct": true,
+   "error": null,
+   "true_value": 4263840.0,
+   "kind": "range_rev",
+   "sentence": "Revenue across June, July and August totalled \u20ac4.26 million."
+  },
+  {
+   "written": "\u20ac4.63M",
+   "number": "4.63",
+   "correct": true,
+   "error": null,
+   "true_value": 4634178.0,
+   "kind": "opex_year",
+   "sentence": "Full-year operating expenses came to \u20ac4.63M."
+  },
+  {
+   "written": "13.4%",
+   "number": "13.4",
+   "correct": true,
+   "error": null,
+   "true_value": 13.405987587475206,
+   "kind": "om_month",
+   "sentence": "November's operating margin stood at 13.4%."
+  },
+  {
+   "written": "\u20ac674.01",
+   "number": "674.01",
+   "correct": true,
+   "error": null,
+   "true_value": 674.0061176470588,
+   "kind": "rev_per_cust",
+   "sentence": "Revenue per customer in November came to \u20ac674.01."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+ {"sentence": 2, "text": "$3,595", "label": "Median campaign spend", "recipe": {"op": "median", "table": "campaigns", "column": "spend"}},
+ {"sentence": 3, "text": "18.9 percentage points", "label": "Blended conversion change January to February", "recipe": {"op": "pp_change", "from": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "January"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "January"}}, "percent": true}, "to": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "February"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "February"}}, "percent": true}}},
+ {"sentence": 4, "text": "1,622", "label": "Social sign-ups", "recipe": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Social"}}},
+ {"sentence": 5, "text": "$154,819", "label": "Total spend", "recipe": {"op": "sum", "table": "campaigns", "column": "spend"}},
+ {"sentence": 6, "text": "2.2%", "label": "Social click-to-sign-up conversion", "recipe": {"op": "ratio", "of": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"channel": "Social"}}, "to": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"channel": "Social"}}, "percent": true}},
+ {"sentence": 7, "text": "75,124", "label": "February clicks", "recipe": {"op": "sum", "table": "campaigns", "column": "clicks", "where": {"month": "February"}}},
+ {"sentence": 8, "text": "$8,699", "label": "Highest campaign spend", "recipe": {"op": "max", "table": "campaigns", "column": "spend"}},
+ {"sentence": 9, "text": "35.4%", "label": "Social share of spend", "recipe": {"op": "share", "part": {"op": "sum", "table": "campaigns", "column": "spend", "where": {"channel": "Social"}}, "whole": {"op": "sum", "table": "campaigns", "column": "spend"}}},
+ {"sentence": 10, "text": "320.0%", "label": "Sign-up growth January to February", "recipe": {"op": "pct_change", "from": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "January"}}, "to": {"op": "sum", "table": "campaigns", "column": "signups", "where": {"month": "February"}}}}
+]
