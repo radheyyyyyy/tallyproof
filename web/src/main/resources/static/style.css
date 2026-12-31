@@ -44,8 +44,8 @@ main.narrow { max-width: 860px; }
 header.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 12px max(24px, calc((100% - 1120px) / 2 + 24px)); background: color-mix(in srgb, var(--bg) 72%, transparent);
   backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 650; font-size: 16px; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
-.brand::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; }
+.brand { display: inline-flex; align-items: center; gap: 0; font-weight: 650; font-size: 16px; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+.brand::before { content: "✓"; margin-right: 9px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; }
 .brand span { color: var(--soft); font-weight: 500; }
 .nav { display: flex; align-items: center; gap: 6px; }
 .nav a.link { color: var(--soft); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 8px; }
@@ -155,7 +155,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; m
 .chip.bad { background: var(--badbg); color: var(--bad); border-color: transparent; }
 .chip.na { background: var(--nabg); color: var(--na); border-color: transparent; }
 .chip.file { font-family: var(--mono); font-weight: 500; font-size: 12px; }
-.linkpill { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12.5px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--soft); overflow: hidden; white-space: nowrap; }
+.linkpill { display: flex; align-items: center; gap: 0; font-family: var(--mono); font-size: 12.5px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--soft); overflow: hidden; white-space: nowrap; }
 .linkpill b { color: var(--accent-text); font-weight: 600; }
 .switch { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--soft); }
 .switch i { width: 34px; height: 20px; border-radius: 99px; background: var(--accent); position: relative; flex: none; }
