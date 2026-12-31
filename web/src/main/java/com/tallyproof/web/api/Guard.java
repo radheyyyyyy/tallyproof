@@ -24,10 +24,8 @@ public class Guard implements Filter {
     private final AuthService auth; private final RateLimiter limiter; private final com.tallyproof.web.AppProps props;
     public Guard(AuthService auth, RateLimiter limiter, com.tallyproof.web.AppProps props) { this.auth = auth; this.limiter = limiter; this.props = props; }
 
-    /** how many proxies of the host add themselves to X-Forwarded-For after the visitor's address (Render: 3) */
-    static int proxyHops = Integer.parseInt(System.getenv().getOrDefault("TALLYPROOF_PROXY_HOPS", "3"));
-    private static final java.util.concurrent.atomic.AtomicInteger shown = new java.util.concurrent.atomic.AtomicInteger();
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Guard.class);
+    /** how many proxies of the host add themselves to X-Forwarded-For (checked on Render on 31 Dec 2026: 1) */
+    static int proxyHops = Integer.parseInt(System.getenv().getOrDefault("TALLYPROOF_PROXY_HOPS", "1"));
 
     /**
      * The person's address, used for rate limits. Behind a host, the visitor can write anything into
@@ -37,8 +35,6 @@ public class Guard implements Filter {
      */
     public static String clientIp(HttpServletRequest r, boolean behindProxy) {
         if (behindProxy) {
-            if (shown.getAndIncrement() < 10)
-                log.info("address headers seen: remote={} cf-connecting-ip={} x-forwarded-for={}", r.getRemoteAddr(), r.getHeader("CF-Connecting-IP"), r.getHeader("X-Forwarded-For"));
             String cf = r.getHeader("CF-Connecting-IP");
             if (cf != null && !cf.isBlank() && cf.length() < 64) return cf.trim();
             String x = r.getHeader("X-Forwarded-For");
@@ -70,9 +66,9 @@ public class Guard implements Filter {
         String path = req.getRequestURI();
         if (!path.startsWith("/api/")) { chain.doFilter(q, s); return; }
         res.setHeader("Cache-Control", "no-store");
+        if (path.equals("/api/health")) { res.setContentType("application/json"); res.getWriter().write("{\"ok\":true}"); return; }
         String ip = clientIp(req, props.behindProxy());
         req.setAttribute("tp.ip", ip);
-        if (path.equals("/api/health")) { res.setContentType("application/json"); res.getWriter().write("{\"ok\":true}"); return; }
         if (!limiter.allow("ip:" + ip, 300, 60_000)) { fail(res, 429, "Too many requests. Please wait a minute."); return; }
         if (!req.getMethod().equals("GET") && !"1".equals(req.getHeader("X-Tallyproof"))) { fail(res, 403, "Missing request header."); return; }
         // JSON bodies are small; only uploads may be large (their size is limited separately)
