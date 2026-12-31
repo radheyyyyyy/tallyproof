@@ -10,4 +10,7 @@ public class LoginToken {
     @Column(nullable = false) public String email;
     public Instant expiresAt;
     public boolean used;
+    /** hash of the 6-digit code sent in the same email; it works once, like the link, with at most 5 tries */
+    public String codeHash;
+    public Integer codeTries;
 }

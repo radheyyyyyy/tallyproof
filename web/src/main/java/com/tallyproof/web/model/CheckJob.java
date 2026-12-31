@@ -29,4 +29,5 @@ public class CheckJob {
     public String strictness;       // exact (default), half (within 0.5%), two (within 2%)
     public UUID previousId;         // the earlier version this report replaces
     @Column(length = 2_000_000) public String historyJson;   // [{at, what}], newest last
+    public Integer figuresFound;    // numbers spotted in the report so far, shown while the check runs
 }

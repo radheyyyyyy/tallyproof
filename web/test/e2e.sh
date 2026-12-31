@@ -15,6 +15,11 @@ signin() { # email cookiejar
   sleep 0.5
   $C -c $2 $H -H 'Content-Type: application/json' -d "{\"token\":\"$(lastlink $1)\"}" -o /dev/null -w "%{http_code}" $B/api/auth/verify
 }
+lastcode() { grep -a "SIGN-IN CODE for $1:" $LOG | tail -1 | sed 's/.*: *//' | tr -d ' \r'; }
+askcode() { $C $H -H 'Content-Type: application/json' -d "{\"email\":\"$1\"}" -o /dev/null -w "%{http_code}" ${2:-} $B/api/auth/request; sleep 0.5; }
+usecode() { # email code cookiejar -> status
+  $C -c $3 $H -H 'Content-Type: application/json' -d "{\"email\":\"$1\",\"code\":\"$2\"}" -o /dev/null -w "%{http_code}" $B/api/auth/code
+}
 waitdone() { # cookiejar id
   [ -z "${2:-}" ] && { echo NOID; return; }; for i in $(seq 1 60); do s=$($C -b $1 $B/api/checks/$2 | python3 -c "import json,sys; print(json.load(sys.stdin).get(\"status\",\"ERR\"))" 2>/dev/null); [ "$s" = DONE -o "$s" = FAILED -o "$s" = ERR ] && break; sleep 1; done; echo $s
 }
@@ -68,7 +73,23 @@ python3 -c 'import json; d=json.load(open("'$J'/p1.json")); d["record"]=d["recor
 ok "$(java -jar $CLI verify $J/fake.json --key $key 2>/dev/null | head -1 | cut -d: -f1)" "SIGNATURE NOT VALID" "an edited proof is caught"
 
 # another person can't see Alice's check or turn off her link
-ok "$(signin bob@example.com $J/b)" 200 "second user signs in"
+# the second user signs in with the 6-digit code from the email instead of the link
+ok "$(askcode bob@example.com)" 200 "second user asks for a sign-in email"
+bc=$(lastcode bob@example.com); bl=$(lastlink bob@example.com)
+ok "$(echo "$bc" | grep -cE '^[0-9]{6}$')" 1 "the email carries a 6-digit code"
+ok "$(usecode bob@example.com 12a456 $J/x) $(usecode bob@example.com '' $J/x) $(usecode alice@example.com $bc $J/x)" "400 400 400" "a code with letters, an empty code, or bob's code for another email are refused"
+ok "$(usecode bob@example.com "${bc:0:3} ${bc:3:3}" $J/b)" 200 "the right code signs in, with or without the space"
+ok "$($C -b $J/b $B/api/me | python3 -c 'import json,sys; print(json.load(sys.stdin)["email"])')" "bob@example.com" "the code gives the right account"
+ok "$(usecode bob@example.com $bc $J/x)" 400 "the same code can't be used twice"
+ok "$(code -c $J/x $H -H 'Content-Type: application/json' -d "{\"token\":\"$bl\"}" $B/api/auth/verify)" 400 "once the code is used, the link in the same email stops working too"
+# five wrong codes lock that email's code and its link
+# (sent from another loopback address, since each address may ask for only 5 sign-in emails in 10 minutes)
+ok "$(askcode dave@example.com "--interface 127.0.0.2")" 200 "a fourth user asks for a sign-in email"
+dc=$(lastcode dave@example.com); dl_=$(lastlink dave@example.com); wrong=$(printf '%06d' $(( (10#$dc + 1) % 1000000 )))
+r=""; for i in 1 2 3 4 5; do r="$r$(usecode dave@example.com $wrong $J/x) "; done
+ok "$r" "400 400 400 400 400 " "wrong codes are refused"
+ok "$(usecode dave@example.com $dc $J/x)" 400 "after 5 wrong tries even the right code stops working"
+ok "$(code -c $J/x $H -H 'Content-Type: application/json' -d "{\"token\":\"$dl_\"}" $B/api/auth/verify)" 400 "and the link in that email stops working too"
 ok "$(code -b $J/b $B/api/checks/$id)" 404 "other users can't open a check"
 ok "$(code -b $J/b $H -X POST $B/api/proofs/$p1/off)" 404 "other users can't turn off a link"
 ok "$(code -b $J/a $H -X POST $B/api/proofs/$p1/off)" 200 "owner turns a link off"
@@ -223,6 +244,22 @@ ok "$(waitdone $J/b $b3)" DONE "a report whose sentence starts with = runs"
 $C -b $J/b $B/api/checks/$b3/export.csv -o $J/inj-out.csv
 ok "$(python3 -c 'import csv; r=list(csv.reader(open("'$J'/inj-out.csv",encoding="utf-8-sig"))); print(all(not c.startswith(("=","+","-","@")) for row in r for c in row), any(c.startswith("'"'"'=") for row in r for c in row))')" "True True" "CSV cells that look like formulas get an apostrophe, so they can't run"
 ok "$(code -b $J/b $H -X POST $B/api/checks/$b2/delete-files) $(code -b $J/b $H -F report=@$J/b1fixed.txt -F previous=$b2 $B/api/checks)" "200 400" "a new version needs spreadsheets again once the earlier ones are deleted"
+
+# a figure with no source: a best guess, and setting it aside
+sed 's/Repeat buyers drove most of the change./Repeat buyers drove most of the change. The support team answered 1,240 customer emails in Q3./' $T/cases/case01/report.txt > $J/extra.txt
+g1=$($C -b $J/b $H -F report=@$J/extra.txt -F sheets=@$T/cases/case01/source.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $g1)" DONE "a report with a number that has no source runs"
+$C -b $J/b $B/api/checks/$g1 > $J/g1.json
+ok "$(python3 -c 'import json; d=json.load(open("'$J'/g1.json")); print(d["matched"], d["wrong"], d["notChecked"], d["figuresFound"])')" "6 4 1 11" "it can't tell about the extra number, and says how many figures it found"
+un=$(python3 -c 'import json; print([f["n"] for f in json.load(open("'$J'/g1.json"))["figures"] if f["verdict"]=="NOT_CHECKED"][0])')
+mt=$(python3 -c 'import json; print([f["n"] for f in json.load(open("'$J'/g1.json"))["figures"] if f["verdict"]=="MATCHED"][0])')
+ok "$(code -b $J/b $B/api/checks/$g1/figures/$un/guess) $(code -b $J/b $B/api/checks/$g1/figures/99/guess) $(code -b $J/a $B/api/checks/$g1/figures/$un/guess)" "200 404 404" "a best guess is offered to the owner only"
+ok "$($C -b $J/b $B/api/checks/$g1/figures/$mt/guess | python3 -c 'import json,sys; d=json.load(sys.stdin); print("recipe" in d and "value" in d)')" "True" "a guess comes with its recipe and the number it gives"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"aside":true}' $B/api/checks/$g1/figures/$mt/set-aside)" 409 "a figure that was checked can't be set aside"
+ok "$(code -b $J/a $H -H 'Content-Type: application/json' -d '{"aside":true}' $B/api/checks/$g1/figures/$un/set-aside)" 404 "another user can't set a figure aside"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"aside":true}' $B/api/checks/$g1/figures/$un/set-aside)" 200 "the owner sets the extra number aside"
+ok "$($C -b $J/b $B/api/checks/$g1 | python3 -c 'import json,sys; d=json.load(sys.stdin); f=[x for x in d["figures"] if x["n"]=='$un'][0]; print(d["matched"], d["wrong"], d["notChecked"], f.get("setAside"), any("aside" in e["what"] for e in d["history"]))')" "6 4 0 True True" "set aside, it no longer counts as can't tell, and the history says so"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"aside":false}' $B/api/checks/$g1/figures/$un/set-aside) $($C -b $J/b $B/api/checks/$g1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["notChecked"])')" "200 1" "putting it back counts it again"
 
 # free tier: 10 a month
 for i in $(seq 3 10); do

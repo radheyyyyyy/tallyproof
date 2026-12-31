@@ -1,13 +1,40 @@
+// Home page: try the sample with no account, or ask for a sign-in code (the email also has a link).
+let sentTo = '', resendTimer = null;
+async function ask(email) {
+  await api('/api/auth/request', { method: 'POST', json: { email } });
+  sentTo = email;
+  $('sentto').textContent = email;
+  $('opengmail').classList.toggle('hidden', !/@(gmail|googlemail)\.com$/i.test(email));
+  $('form').classList.add('hidden'); $('codeform').classList.remove('hidden'); $('signupnote').classList.add('hidden');
+  $('code').value = ''; $('code').focus();
+  // "Send again" waits 30 seconds, so a slow email isn't sent twice
+  let left = 30; const b = $('resend'); b.disabled = true; clearInterval(resendTimer);
+  resendTimer = setInterval(() => { left--; b.textContent = left > 0 ? 'Send again in ' + left + ' s' : 'Send again'; if (left <= 0) { b.disabled = false; clearInterval(resendTimer); } }, 1000);
+}
 $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const msg = $('msg'); msg.className = 'msg'; msg.textContent = '';
   $('go').disabled = true;
   try {
-    await api('/api/auth/request', { method: 'POST', json: { email: $('email').value } });
-    msg.textContent = 'Check your email for the sign-in link (and your spam folder if it isn\'t there in a minute). It works once and expires in 15 minutes.'
-      + (location.hostname === 'localhost' ? ' Running on your own laptop with no mail server? The link is printed in the window where Tallyproof runs.' : '');
+    await ask($('email').value.trim());
+    if (location.hostname === 'localhost') msg.textContent = 'Running on your own laptop with no mail server? The code is printed in the window where Tallyproof runs.';
   } catch (err) { msg.className = 'msg error'; msg.textContent = err.message; }
   finally { $('go').disabled = false; }
 });
+// typing the 6th digit signs in by itself, so there's nothing more to press
+$('code').addEventListener('input', () => { const d = $('code').value.replace(/\D/g, ''); if (d.length === 6) $('codeform').requestSubmit(); });
+$('codeform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('msg'); msg.className = 'msg'; msg.textContent = '';
+  $('codego').disabled = true;
+  try { await api('/api/auth/code', { method: 'POST', json: { email: sentTo, code: $('code').value } }); location.href = '/app.html'; }
+  catch (err) { msg.className = 'msg error'; msg.textContent = err.message; $('code').select(); }
+  finally { $('codego').disabled = false; }
+});
+$('resend').addEventListener('click', async () => {
+  const msg = $('msg'); msg.className = 'msg'; msg.textContent = '';
+  try { await ask(sentTo); msg.textContent = 'Sent again. Use the code in the newest email.'; } catch (err) { msg.className = 'msg error'; msg.textContent = err.message; }
+});
+$('otheremail').addEventListener('click', () => { $('codeform').classList.add('hidden'); $('form').classList.remove('hidden'); $('signupnote').classList.remove('hidden'); $('email').focus(); });
 api('/api/me').then(() => { location.href = '/app.html'; }).catch(() => {});
 $('ctatop').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0 }); setTimeout(() => $('email').focus(), 300); });

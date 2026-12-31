@@ -35,6 +35,21 @@ await sleep(500);
 const lines = fs.readFileSync(LOG, 'utf8').split('\n'); const i = lines.findLastIndex(l => l.includes('SIGN-IN LINK for carol@example.com'));
 const token = lines[i + 1].trim().split('#')[1];
 await api('/api/auth/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+// first visit: only the upload box and the sample, no empty totals or list
+let d0 = await page('/app.html');
+ok(d0.querySelector('#kpis').classList.contains('hidden') && d0.querySelector('#recent').classList.contains('hidden') && d0.querySelector('#samplelink') !== null, 'first visit shows only the upload box and the sample link');
+{ // one drop area sorts the files into report and sheets
+  const w = d0.defaultView, drop = d0.querySelector('#dropall');
+  const ev = new w.Event('drop', { bubbles: true, cancelable: true });
+  ev.dataTransfer = { files: [new w.File(['x'], 'q3 review.pdf'), new w.File(['a,b'], 'sales.xlsx'), new w.File(['a,b'], 'costs.csv')] };
+  drop.dispatchEvent(ev);
+  const kinds = [...d0.querySelectorAll('#picked .kind')].map(x => x.textContent).join(',');
+  ok(kinds === 'Report,Sheet,Sheet' && d0.querySelector('#send').textContent === 'Check 1 report against 2 sheets', 'dropped files are sorted into report and sheets (' + kinds + ')');
+  const ev2 = new w.Event('drop', { bubbles: true, cancelable: true }); ev2.dataTransfer = { files: [new w.File(['x'], 'photo.png')] }; drop.dispatchEvent(ev2);
+  ok(/isn't a report or a spreadsheet/.test(d0.querySelector('#umsg').textContent), 'a file of the wrong kind is named, with how to go on');
+  d0.querySelector('#picked li:last-child .x').click();
+  ok(d0.querySelectorAll('#picked li').length === 3 && d0.querySelector('#umsg').textContent === '', 'the × removes a file');
+}
 const fd = new FormData();
 fd.append('report', new Blob([fs.readFileSync(T + '/cases/case02/report.docx')]), 'report.docx');
 fd.append('sheets', new Blob([fs.readFileSync(T + '/cases/case02/source.xlsx')]), 'source.xlsx');
@@ -44,7 +59,7 @@ const { token: pt } = await api('/api/checks/' + id + '/proofs', { method: 'POST
 const check = await api('/api/checks/' + id);
 
 let d = await page('/index.html');
-ok(d.querySelector('#email') !== null, 'home page draws the sign-in form');
+ok(d.querySelector('#email') !== null && d.querySelector('#trysample').getAttribute('href') === '/app.html#sample' && d.querySelector('#codeform') !== null, 'home page draws the sample button, the email form and the code form');
 d = await page('/app.html');
 ok(d.querySelectorAll('#checks li').length >= 1 && /\d+ of 10 checks/.test(d.querySelector('#usage').textContent), 'my checks list and usage draw');
 ok(d.querySelectorAll('#kpis .kpi').length === 4 && Number(d.querySelector('#k-figs').textContent) >= check.figures.length, 'the month totals draw at the top of the dashboard');
@@ -66,6 +81,21 @@ ok(d.querySelectorAll('#history li').length >= 2, 'the history lists what happen
 const firstFig = [...d.querySelectorAll('#figs .fig')].find(x => !x.classList.contains('on'));
 if (firstFig) { firstFig.click(); await sleep(1500); }
 ok(!firstFig || firstFig.ownerDocument.querySelector('#figs .fig.on').dataset.n === firstFig.dataset.n, 'clicking another figure opens it on the right');
+ok(d.querySelectorAll('#pane .panetabs [role=tab]').length === 3 && d.querySelectorAll('#pane .tabbody.hidden').length === 2, 'the chosen figure opens in 3 tabs, one shown');
+{ const before = d.querySelector('#figs .fig.on').dataset.n; d.dispatchEvent(new d.defaultView.KeyboardEvent('keydown', { key: 'j', bubbles: true })); await sleep(800);
+  ok(d.querySelector('#figs .fig.on').dataset.n !== before, 'pressing J moves to the next figure'); }
+// the sample check, with no account
+const saved = cookie; cookie = '';
+d = await page('/app.html#sample');
+ok(!d.querySelector('#demobar').classList.contains('hidden') && d.querySelectorAll('#figs .fig').length === 11, 'the sample check draws without an account (11 figures)');
+ok(d.querySelector('#signup') && !d.querySelector('#signup').classList.contains('hidden') && d.querySelector('#logout').classList.contains('hidden'), 'the sample offers "Check my own report" instead of Sign out');
+ok(/two digits look swapped/.test(d.querySelector('#pane').textContent) || /Likely cause/.test(d.querySelector('#pane').textContent), 'the sample opens on a wrong figure with its likely cause');
+const unsure = d.querySelector('#figs .fig.NOT_CHECKED'); unsure.click(); await sleep(1500);
+const btns = [...d.querySelectorAll('#pane .nextsteps button')].map(b => b.textContent);
+ok(btns.includes('Pick the cells myself') && btns.includes('Not a figure to check'), "a can't-tell figure offers next steps");
+[...d.querySelectorAll('#pane .nextsteps button')].find(b => b.textContent === 'Not a figure to check').click(); await sleep(600);
+ok(/This is the sample/.test(d.querySelector('#pane').textContent), 'changes in the sample explain themselves instead of failing');
+cookie = saved;
 d = await page('/p/' + pt);
 ok(d.querySelector('#sig').textContent.startsWith('Signed by Tallyproof'), 'public proof page shows the signature check');
 ok(d.querySelectorAll('#figs .fig').length === check.figures.length, 'public proof page draws every figure');

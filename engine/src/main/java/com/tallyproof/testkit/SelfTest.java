@@ -150,6 +150,8 @@ public class SelfTest {
         // ---- batch 2: likely causes in plain words
         ok(String.valueOf(Causes.arithmetic(one("Units were 4,358.", "4,358"), new BigDecimal("4538"), null)).startsWith("two digits look swapped"), "cause: swapped digits");
         ok(String.valueOf(Causes.arithmetic(one("Units were 4,338.", "4,338"), new BigDecimal("4538"), null)).startsWith("one digit is different"), "cause: one digit");
+        ok(String.valueOf(Causes.arithmetic(one("East was 61% of sales.", "61%"), new BigDecimal("16.1471"), null)).startsWith("two digits look swapped"), "cause: swapped digits in a 2-digit share");
+        ok(!String.valueOf(Causes.arithmetic(one("There were 22 orders.", "22"), new BigDecimal("28"), null)).contains("digit"), "cause: no digit slip claimed for 22 against 28");
         ok(String.valueOf(Causes.arithmetic(one("Revenue was $4,830.", "$4,830"), new BigDecimal("4830000"), null)).contains("1,000 times smaller"), "cause: thousands and units mixed up");
         ok(String.valueOf(Causes.arithmetic(one("Margin was 41.8%.", "41.8%"), new BigDecimal("0.418"), null)).contains("100 times"), "cause: share written as a percent");
         ok(String.valueOf(Causes.arithmetic(one("Revenue was $1,240.", "$1,240"), new BigDecimal("-1240"), null)).contains("fall"), "cause: the sign is the other way");

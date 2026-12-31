@@ -11,7 +11,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/app.html"><svg viewBox="0 0 256 256" fill="none" aria-hidden="true"><g transform="translate(-6 0)"><path d="M106 30V154A44 44 0 0 0 150 198H152M60 86H170" stroke="currentColor" stroke-width="34" stroke-linecap="round"/><rect x="178" y="172" width="52" height="52" rx="11" fill="#0E9F6E"/></g></svg> Tallyproof</a>
-  <nav class="nav"><span class="who" id="who"></span><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button><button class="quiet small" id="logout">Sign out</button></nav>
+  <nav class="nav"><span class="who" id="who"></span><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button><button class="quiet small" id="logout">Sign out</button><a class="button small hidden" id="signup" href="/#signin">Check my own report</a></nav>
 </header>
 <main class="wide" id="main">
 
@@ -20,42 +20,40 @@
     <div class="dashhead">
       <div>
         <p class="eyebrow" id="monthname">This month</p>
-        <h1>Your checks</h1>
+        <h1 id="hometitle">Your checks</h1>
       </div>
       <div class="usage"><span class="hint" id="usage"></span><div class="meter"><i id="meterbar"></i></div></div>
     </div>
 
-    <section class="kpis" id="kpis" aria-label="This month at a glance">
+    <section class="kpis hidden" id="kpis" aria-label="This month at a glance">
       <div class="kpi"><span>Checks run</span><b id="k-checks">–</b><small id="k-checks-sub">of 10 free</small></div>
       <div class="kpi"><span>Figures checked</span><b id="k-figs">–</b><small>in finished checks</small></div>
       <div class="kpi bad"><span>Wrong figures found</span><b id="k-wrong">–</b><small>caught before they went out</small></div>
-      <div class="kpi ok"><span>Match rate</span><b id="k-rate">–</b><small>of figures that could be checked</small></div>
+      <div class="kpi ok"><span>Figures that match</span><b id="k-rate">–</b><small>of those that could be checked</small></div>
     </section>
 
-    <div class="dashgrid">
+    <div class="dashgrid" id="dashgrid">
       <section class="card newcheck" aria-labelledby="newh">
-        <div class="cardhead"><h2 id="newh">New check</h2></div>
+        <div class="cardhead"><h2 id="newh">New check</h2><a class="hint" href="#sample" id="samplelink">See a sample check first</a></div>
         <form id="upload">
-          <label class="drop" id="dropreport" for="report">
-            <svg class="ico" viewBox="0 0 40 48" fill="none" aria-hidden="true"><path d="M6 4h20l10 10v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.4"/><path d="M26 4v10h10M11 24h18M11 31h18M11 38h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            <span class="droptext"><b>1. Your report</b><span class="types">PDF, Word, text or Markdown</span><span class="picked" id="reportname"></span></span>
-            <input type="file" id="report" accept=".pdf,.docx,.txt,.md" required>
+          <label class="drop big" id="dropall" for="allfiles">
+            <svg class="ico" viewBox="0 0 40 48" fill="none" aria-hidden="true"><path d="M6 4h20l10 10v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.4"/><path d="M20 36V20M13 27l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="droptext"><b>Drop the report and its spreadsheets here</b><span class="types">All at once, or press to pick them. A PDF, Word, text or Markdown report, and 1 to 5 Excel or CSV sheets.</span></span>
+            <input type="file" id="allfiles" multiple accept=".pdf,.docx,.txt,.md,.xlsx,.csv">
           </label>
-          <label class="drop" id="dropsheets" for="sheets">
-            <svg class="ico" viewBox="0 0 40 48" fill="none" aria-hidden="true"><rect x="4" y="6" width="32" height="36" rx="3" stroke="currentColor" stroke-width="2.4"/><path d="M4 17h32M4 28h32M15 6v36M26 6v36" stroke="currentColor" stroke-width="2.4"/><rect x="26" y="28" width="10" height="11" fill="#0E9F6E"/></svg>
-            <span class="droptext"><b>2. Its spreadsheets</b><span class="types">Excel or CSV, 1 to 5 files</span><span class="picked" id="sheetsname"></span></span>
-            <input type="file" id="sheets" accept=".xlsx,.csv" multiple required>
-          </label>
-          <label class="field" for="strictness"><span>How close must a number be?</span>
-            <select id="strictness"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select></label>
+          <ul class="picked-list" id="picked" aria-live="polite"></ul>
           <label class="checkline" for="notifyme"><input type="checkbox" id="notifyme"> Email me when it's ready</label>
+          <details class="more"><summary>More options</summary>
+            <label class="field" for="strictness"><span>How close is close enough?</span>
+              <select id="strictness"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select></label>
+          </details>
           <button type="submit" id="send" class="accent wide-btn">Check the figures</button>
-          <p class="hint small-note">Each sheet becomes a table, and its first row should hold the column names. Files are kept encrypted for 24 hours, then deleted.</p>
-          <div class="msg" id="umsg"></div>
+          <p class="hint small-note">The first row of each sheet should hold the column names. Files are kept encrypted for 24 hours, then deleted.</p>
+          <div class="msg" id="umsg" aria-live="polite"></div>
         </form>
       </section>
 
-      <section class="card recent" aria-labelledby="recenth">
+      <section class="card recent" id="recent" aria-labelledby="recenth">
         <div class="cardhead">
           <h2 id="recenth">Recent checks</h2>
           <div class="tabs" id="listfilter" role="group" aria-label="Show">
@@ -72,6 +70,10 @@
   <!-- ===================== one check ===================== -->
   <div id="one" class="hidden">
     <a href="/app.html" id="back" class="back">← All checks</a>
+    <div class="demobar hidden" id="demobar">
+      <span><b>This is a sample check</b> of a made-up quarterly report against its spreadsheet. Look around: press any figure.</span>
+      <a class="button small accent" href="/#signin">Check my own report</a>
+    </div>
     <h1 class="page" id="title"></h1>
     <p class="meta" id="meta"></p>
 
@@ -79,8 +81,21 @@
       <div class="cardhead"><h2>Checking your report</h2><span class="eta" id="eta"></span></div>
       <ol class="steps" id="steps"></ol>
       <div class="bar"><i id="progbar"></i></div>
+      <p class="hint" id="foundsofar"></p>
       <label class="checkline" for="notifyrun"><input type="checkbox" id="notifyrun"> Email me when it's ready, so I can close this page</label>
       <div class="msg" id="nmsg"></div>
+    </section>
+
+    <section class="card failbox hidden" id="failbox" aria-live="polite">
+      <div class="cardhead"><h2>This check couldn't run</h2><span class="hint">It doesn't count toward your free checks</span></div>
+      <p class="badline" id="failmsg"></p>
+      <div class="row"><a class="button accent small" href="/app.html" id="failagain">Upload again</a>
+        <button type="button" class="quiet small" id="failhelp" aria-expanded="false" aria-controls="filehelp">See which files work</button></div>
+      <ul class="hint hidden filehelp" id="filehelp">
+        <li>The report: a PDF with real text (not a scan), a Word .docx, or a .txt or .md file.</li>
+        <li>The spreadsheets: Excel .xlsx or CSV, up to 5, with column names in the first row and data under them.</li>
+        <li>Not locked with a password, and up to 30 MB in all.</li>
+      </ul>
     </section>
 
     <div class="counts" id="counts"></div>
@@ -89,22 +104,25 @@
 
     <div class="toolbar hidden" id="tools">
       <div class="row">
-        <a class="button quiet small" id="dlpdf">Marked-up PDF</a>
-        <a class="button quiet small" id="dlxlsx">Excel</a>
-        <a class="button quiet small" id="dlcsv">CSV</a>
-        <a class="button quiet small" id="dlfixed">Corrected report</a>
-        <button type="button" class="quiet small" id="newverbtn" aria-expanded="false" aria-controls="newver">Check a new version</button>
+        <details class="menu" id="dlmenu"><summary class="button quiet small">Download</summary>
+          <div class="menulist">
+            <a id="dlpdf">Marked-up PDF</a><a id="dlxlsx">Excel spreadsheet</a><a id="dlcsv">CSV file</a><a id="dlfixed">Corrected report (text)</a>
+          </div>
+        </details>
+        <button type="button" class="quiet small" id="sharebtn">Share a proof link</button>
+        <button type="button" class="accent small" id="newverbtn" aria-expanded="false" aria-controls="newver">Upload a new version</button>
       </div>
-      <div class="row strictrow">
-        <label for="strict" class="inline">Strictness</label>
-        <select id="strict"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select>
-        <button type="button" class="quiet small" id="recheck">Check again</button>
-      </div>
-      <div class="msg" id="tmsg"></div>
+      <details class="menu right" id="setmenu"><summary class="button quiet small">How close is close enough?</summary>
+        <div class="menulist pad">
+          <select id="strict" aria-label="How close is close enough"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select>
+          <button type="button" class="quiet small" id="recheck">Check all figures again</button>
+        </div>
+      </details>
+      <div class="msg" id="tmsg" aria-live="polite"></div>
     </div>
 
     <section class="card hidden" id="newver" aria-labelledby="newverh">
-      <div class="cardhead"><h2 id="newverh">Check a new version</h2><span class="hint">Shows what got fixed and what's still wrong</span></div>
+      <div class="cardhead"><h2 id="newverh">Upload a new version</h2><span class="hint">Shows what got fixed and what's still wrong</span></div>
       <form id="newverform">
         <label class="drop" id="dropnv" for="nvreport">
           <span class="droptext"><b>The new version of the report</b><span class="types">PDF, Word, text or Markdown</span><span class="picked" id="nvreportname"></span></span>
@@ -122,9 +140,10 @@
     <div class="workspace hidden" id="workspace">
       <section class="figlist" aria-label="Figures">
         <div class="tabs" id="figfilter" role="group" aria-label="Show"></div>
+        <p class="hint keys">Tip: press <kbd>J</kbd> and <kbd>K</kbd> to move between figures.</p>
         <div id="figs"></div>
       </section>
-      <aside class="pane" id="pane"></aside>
+      <aside class="pane" id="pane" aria-label="The chosen figure"></aside>
     </div>
 
     <div class="twocol lower">

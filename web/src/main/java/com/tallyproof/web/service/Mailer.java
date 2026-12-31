@@ -23,10 +23,12 @@ public class Mailer {
         this.sender = sender; this.props = props; this.env = env;
     }
 
-    public void sendSignInLink(String to, String link) {
-        String text = "Open this link to sign in to Tallyproof. It works once and expires in 15 minutes.\n\n" + link
-                + "\n\nIf you didn't ask for it, you can ignore this email.";
-        send(to, "Your Tallyproof sign-in link", text, "SIGN-IN LINK for " + to + " (no mail server set, so it is shown here):\n  " + link);
+    public void sendSignInLink(String to, String link, String code) {
+        String spaced = code.substring(0, 3) + " " + code.substring(3);
+        String text = "Your Tallyproof sign-in code is " + spaced + "\n\nType it on the page where you asked for it, or open this link instead:\n" + link
+                + "\n\nThe code and the link work once and end in 15 minutes. If you didn't ask for them, you can ignore this email.";
+        send(to, "Your Tallyproof sign-in code: " + spaced, text,
+                "SIGN-IN LINK for " + to + " (no mail server set, so it is shown here):\n  " + link + "\n  SIGN-IN CODE for " + to + ": " + code);
     }
 
     /**

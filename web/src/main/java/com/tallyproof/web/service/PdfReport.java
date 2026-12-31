@@ -91,7 +91,7 @@ public class PdfReport {
         String v = f.path("verdict").asText();
         Color c = v.equals("MATCHED") ? TICK : v.equals("WRONG") ? PENCIL : SLATE;
         Color wash = v.equals("MATCHED") ? TICK_WASH : v.equals("WRONG") ? PENCIL_WASH : UNSURE_WASH;
-        String label = v.equals("MATCHED") ? "Matches" : v.equals("WRONG") ? "Wrong" : "Couldn't check";
+        String label = f.path("setAside").asBoolean(false) ? "Set aside (not a figure)" : v.equals("MATCHED") ? "Matches" : v.equals("WRONG") ? "Wrong" : "Can't tell yet";
         String sentence = clean(f.path("sentenceText").asText());
         List<String> lines = new ArrayList<>();
         float tw = W - 2 * M - 14;

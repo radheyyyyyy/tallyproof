@@ -26,7 +26,7 @@ public class Exports {
             for (JsonNode c : f.path("cells")) cells.add(c.asText());
             out.add(new String[]{
                     String.valueOf(f.path("n").asInt() + 1),
-                    switch (f.path("verdict").asText()) { case "MATCHED" -> "Matches"; case "WRONG" -> "Wrong"; default -> "Couldn't check"; },
+                    f.path("setAside").asBoolean(false) ? "Set aside (not a figure)" : switch (f.path("verdict").asText()) { case "MATCHED" -> "Matches"; case "WRONG" -> "Wrong"; default -> "Can't tell yet"; },
                     f.path("figure").asText(), f.path("sentenceText").asText(), f.path("sourceValue").asText(""),
                     f.path("suggestion").asText(""), f.path("cause").asText(f.path("verdict").asText().equals("NOT_CHECKED") ? f.path("note").asText("") : ""),
                     f.path("recipeWords").asText(""), String.join("; ", cells),
@@ -76,7 +76,7 @@ public class Exports {
 
             Sheet sum = wb.createSheet("Summary");
             String[][] lines = {{"Report", j.reportName}, {"Checked", j.createdAt.toString()}, {"Match", String.valueOf(j.matched)},
-                    {"Wrong", String.valueOf(j.wrong)}, {"Couldn't check", String.valueOf(j.notChecked)},
+                    {"Wrong", String.valueOf(j.wrong)}, {"Can't tell yet", String.valueOf(j.notChecked)},
                     {"Report fingerprint (SHA-256)", j.reportSha256 == null ? "" : j.reportSha256}, {"Made by", "Tallyproof"}};
             for (int i = 0; i < lines.length; i++) {
                 Row x = sum.createRow(i);

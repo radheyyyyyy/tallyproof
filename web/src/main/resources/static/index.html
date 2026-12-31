@@ -25,12 +25,29 @@
       <h1 class="enter"><span class="line">Your report says 46.1%.</span><span class="line second">The spreadsheet says 41.8%.</span></h1>
       <p class="lead enter later">Tallyproof traces every figure in a report back to the cells it came from, and marks each one before your reader does.</p>
       <div id="signin" class="enter last">
+        <div class="tryrow">
+          <a class="button accent" href="/app.html#sample" id="trysample">Try it on a sample report</a>
+          <span class="hint">No account needed. See a finished check in one click.</span>
+        </div>
         <form id="form" class="signup">
-          <input type="email" id="email" aria-label="Your email" required autocomplete="email" placeholder="you@company.com">
-          <button type="submit" id="go">Check my first report</button>
+          <input type="email" id="email" aria-label="Your email" required autocomplete="email" spellcheck="false" placeholder="you@company.com">
+          <button type="submit" id="go" class="quiet">Check my own report</button>
         </form>
-        <div class="msg" id="msg"></div>
-        <p class="signup-note">Free for 10 reports a month. We email you a sign-in link, so there's no password to make.</p>
+        <form id="codeform" class="codeform hidden" aria-labelledby="codeh">
+          <p id="codeh" class="codehead">We emailed a 6-digit code to <b id="sentto"></b></p>
+          <div class="signup">
+            <input type="text" id="code" aria-label="6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" spellcheck="false" placeholder="123 456" required>
+            <button type="submit" id="codego">Sign in</button>
+          </div>
+          <div class="row codelinks">
+            <a class="hint hidden" id="opengmail" href="https://mail.google.com/mail/u/0/#search/from%3Atallyproof+OR+subject%3Atallyproof" target="_blank" rel="noopener">Open Gmail</a>
+            <button type="button" class="quiet small" id="resend" disabled>Send again in 30 s</button>
+            <button type="button" class="quiet small" id="otheremail">Use another email</button>
+          </div>
+          <p class="hint small-note">You can also open the link in the email. Not there in a minute? Look in spam or promotions.</p>
+        </form>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <p class="signup-note" id="signupnote">Free for 10 reports a month. We email you a code to sign in, so there's no password to make.</p>
       </div>
     </div>
     <div class="hero-3d" id="hero3d" aria-hidden="true"><img src="/brand/hero-fallback.svg" alt=""></div>
@@ -106,7 +123,7 @@
   <section class="closing">
     <h3>Check your next report before anyone else does</h3>
     <p>Upload a report and the sheets behind it. It takes about a minute.</p>
-    <a class="button" href="#" id="ctatop">Check my first report</a>
+    <a class="button" href="/app.html#sample">Try it on a sample report</a> <a class="button quiet-dark" href="#" id="ctatop">Check my own report</a>
   </section>
 </main>
 <footer><span>Tallyproof, a free test version</span><a href="/app.html">Sign in</a></footer>

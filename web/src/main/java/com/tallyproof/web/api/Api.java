@@ -64,6 +64,20 @@ public class Api {
         return ResponseEntity.ok(Map.of("ok", true));
     }
 
+    @PostMapping("/api/auth/code")
+    public ResponseEntity<?> code(@RequestBody Map<String, String> body, HttpServletRequest req, HttpServletResponse res) {
+        String email = AuthService.cleanEmail(body.get("email"));
+        if (email == null) return err(HttpStatus.BAD_REQUEST, "Please enter the email you asked for the code with.");
+        if (!limiter.allow("code-ip:" + req.getAttribute("tp.ip"), 20, 600_000) || !limiter.allow("code-mail:" + email, 10, 600_000))
+            return err(HttpStatus.TOO_MANY_REQUESTS, "Too many tries. Please wait 10 minutes, or use the link in the email.");
+        Optional<String> sid = auth.useCode(email, body.get("code"));
+        if (sid.isEmpty()) return err(HttpStatus.BAD_REQUEST, "That code didn't work. Check the newest email from Tallyproof, or ask for a new code.");
+        ResponseCookie c = ResponseCookie.from(Guard.COOKIE, sid.get()).httpOnly(true).secure(props.secureCookies())
+                .sameSite("Lax").path("/").maxAge(AuthService.SESSION_LIFE).build();
+        res.addHeader(HttpHeaders.SET_COOKIE, c.toString());
+        return ResponseEntity.ok(Map.of("ok", true));
+    }
+
     @PostMapping("/api/auth/logout")
     public ResponseEntity<?> logout(HttpServletRequest req, HttpServletResponse res) {
         auth.signOut(Guard.cookie(req));
@@ -139,6 +153,7 @@ public class Api {
         o.put("strictness", j.strictness == null ? "exact" : j.strictness);
         if (j.previousId != null) o.put("previousId", j.previousId.toString());
         if (j.notifiedAt != null) o.put("notifiedAt", j.notifiedAt.toString());
+        if (j.figuresFound != null) o.put("figuresFound", j.figuresFound);
         checks.progress(j).ifPresent(p -> o.putObject("progress").put("stage", p.stage()).put("step", p.step()).put("steps", p.steps())
                 .put("secondsLeft", p.secondsLeft()).put("ahead", p.ahead()));
         return o;
@@ -267,6 +282,23 @@ public class Api {
         if (note != null && !(note instanceof String)) return err(HttpStatus.BAD_REQUEST, "The note must be text.");
         try { return ResponseEntity.ok(checks.review(o.get(), n, Boolean.TRUE.equals(body.get("reviewed")), (String) note)); }
         catch (IllegalArgumentException e) { return err(HttpStatus.NOT_FOUND, "No such figure."); }
+    }
+
+    @GetMapping("/api/checks/{id}/figures/{n}/guess")
+    public ResponseEntity<?> guess(@PathVariable UUID id, @PathVariable int n, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        ResponseEntity<?> stop = needFiles(o, req); if (stop != null) return stop;
+        try { return ResponseEntity.ok(checks.guess(o.get(), n)); }
+        catch (IllegalArgumentException e) { return err(HttpStatus.NOT_FOUND, "No such figure."); }
+        catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
+        catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't make a guess for this figure."); }
+    }
+
+    @PostMapping("/api/checks/{id}/figures/{n}/set-aside")
+    public ResponseEntity<?> setAside(@PathVariable UUID id, @PathVariable int n, @RequestBody Map<String, Object> body, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req); ResponseEntity<?> stop = finished(o); if (stop != null) return stop;
+        try { return ResponseEntity.ok(checks.setAside(o.get(), n, !Boolean.FALSE.equals(body.get("aside")))); }
+        catch (IllegalArgumentException e) { return err(e.getMessage().startsWith("only") ? HttpStatus.CONFLICT : HttpStatus.NOT_FOUND, e.getMessage().startsWith("only") ? "Only a figure that couldn't be checked can be set aside." : "No such figure."); }
     }
 
     @PostMapping("/api/checks/{id}/strictness")

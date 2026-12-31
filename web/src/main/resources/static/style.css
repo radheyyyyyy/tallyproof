@@ -344,8 +344,7 @@ button, .tab, [role=button] { touch-action: manipulation; }
 #figs .fig.on { background: var(--mist); border-color: var(--rule); }
 #figs .fig.on + .fig { border-top-color: transparent; }
 #figs .fig .sentence { font-size: 15px; line-height: 1.55; margin: 6px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pane { position: sticky; top: 84px; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 24px 26px; max-height: calc(100vh - 100px); overflow: auto; }
-@media (max-width: 900px) { .pane { position: static; max-height: none; } }
+.pane { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 22px 26px 26px; outline: 0; }
 .panefig { margin: 0; font-size: 26px; word-break: break-word; }
 .say { font-size: 17px; margin: 14px 0 6px; }
 .say.bad b { color: var(--pencil); } .say.ok b { color: var(--tick); } .say.na { color: var(--slate); }
@@ -410,6 +409,78 @@ label.inline { margin: 0; font-size: 14px; color: var(--slate); font-weight: 400
 .history .when { color: var(--quiet); font-size: 13.5px; }
 @media (max-width: 600px) { .history li { grid-template-columns: 1fr; gap: 0; } }
 .lower .card { margin: 0; }
+
+/* ---------- ease-of-use fixes ---------- */
+/* landing: sample first, then the email or the code */
+.tryrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 16px; }
+.tryrow .button { height: 48px; }
+.codeform { margin: 0; }
+.codehead { margin: 0 0 10px; font-size: 15.5px; color: var(--slate); }
+.codehead b { color: var(--ink); word-break: break-all; }
+#code { letter-spacing: .24em; font-size: 20px; font-variant-numeric: tabular-nums; }
+.codelinks { margin-top: 10px; align-items: center; }
+.codelinks a.hint { font-weight: 500; color: var(--focus); }
+.closing .button.quiet-dark { background: transparent; color: var(--mist); border-color: color-mix(in srgb, var(--mist) 40%, transparent); }
+.closing .button.quiet-dark:hover { border-color: var(--mist); }
+
+/* dashboard: first visit shows only the upload box */
+.dashgrid.solo { grid-template-columns: minmax(0, 640px); }
+.drop.big { min-height: 190px; align-items: center; text-align: center; justify-content: center; }
+.drop.big .droptext { display: flex; flex-direction: column; gap: 4px; align-items: center; max-width: 30em; }
+.picked-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.picked-list:empty { display: none; }
+.pick { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); font-size: 14.5px; }
+.pick .kind { flex: none; font-size: 12.5px; font-weight: 600; color: var(--tick); background: var(--tick-wash); border-radius: 6px; padding: 1px 8px; }
+.pick.bad .kind { color: var(--pencil); background: var(--pencil-wash); }
+.pick .fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick .x { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 8px; background: transparent; color: var(--slate); border: 0; box-shadow: none; font-size: 20px; line-height: 1; }
+.pick .x:hover { background: var(--mist); color: var(--ink); box-shadow: none; }
+.more { margin: 8px 0 4px; }
+.more > summary { font-size: 14px; color: var(--slate); cursor: pointer; }
+.more .field { max-width: 320px; }
+.wide-btn { width: 100%; margin-top: 12px; }
+.msg.warn { color: var(--ink); background: var(--unsure-wash); border-radius: 10px; padding: 8px 12px; }
+.msg.warn:empty { display: none; }
+
+/* check page */
+.demobar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 12px 0 6px; padding: 12px 16px; border-radius: 14px; background: var(--tick-wash); border: 1px solid color-mix(in srgb, var(--tick) 30%, transparent); font-size: 15px; }
+.failbox { border-color: color-mix(in srgb, var(--pencil) 35%, var(--rule)); }
+.failbox .row { margin-top: 12px; }
+.filehelp { margin: 12px 0 0; padding-left: 20px; font-size: 14.5px; }
+.filehelp li { padding: 2px 0; }
+.menu { position: relative; display: inline-block; }
+.menu > summary { list-style: none; cursor: pointer; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: "▾"; font-size: 11px; margin-left: 2px; color: var(--slate); }
+.menulist { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 220px; display: grid; padding: 6px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); box-shadow: 0 14px 34px -12px rgba(11,31,58,.35); }
+.menu.right .menulist { left: auto; right: 0; }
+.menulist a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; cursor: pointer; }
+.menulist a:hover, .menulist a:focus-visible { background: var(--mist); }
+.menulist.pad { gap: 8px; padding: 12px; min-width: 260px; }
+.menulist.pad button { margin: 0; }
+.keys { margin: 8px 2px 0; font-size: 13px; color: var(--quiet); }
+.keys kbd { font: 600 12px var(--mono); padding: 1px 6px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; background: var(--paper); color: var(--slate); }
+@media (hover: none) { .keys { display: none; } }
+.panetop { gap: 12px; align-items: center; }
+.panetabs { margin: 16px 0 4px; }
+.tab[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(11,31,58,.12); }
+.tabbody { padding-top: 6px; }
+.actions { margin-top: 12px; }
+.nextsteps { margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--mist); display: grid; gap: 10px; }
+.nextsteps .guess p { margin: 0 0 8px; }
+.nextsteps .row { gap: 8px; }
+.fig.aside { opacity: .62; }
+.sheetbar { display: none; }
+/* phone: the chosen figure opens as a full screen with Back and next/previous */
+@media (max-width: 899px) {
+  body.sheet-open { overflow: hidden; }
+  body.sheet-open .pane { position: fixed; inset: 0; z-index: 50; border-radius: 0; border: 0; overflow-y: auto; padding: 0 18px 40px; }
+  body.sheet-open .sheetbar { display: flex; position: sticky; top: 0; z-index: 2; justify-content: space-between; align-items: center; gap: 8px; margin: 0 -18px 4px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  body:not(.sheet-open) .pane { display: none; }
+  .workspace .figlist { padding: 8px; }
+  .toolbar { padding: 10px; }
+  .toolbar > .row { width: 100%; }
+}
 
 /* ---------- motion: one entrance for the first screen only ---------- */
 .enter { animation: enter .9s cubic-bezier(.2,.7,.2,1) both; }

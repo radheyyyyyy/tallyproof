@@ -19,7 +19,7 @@ import java.util.UUID;
 @Order(1)
 public class Guard implements Filter {
     public static final String COOKIE = "tp_session", USER = "tp.user";
-    private static final Set<String> PUBLIC_API = Set.of("/api/auth/request", "/api/auth/verify", "/api/proof-key", "/api/health");
+    private static final Set<String> PUBLIC_API = Set.of("/api/auth/request", "/api/auth/verify", "/api/auth/code", "/api/proof-key", "/api/health");
 
     private final AuthService auth; private final RateLimiter limiter; private final com.tallyproof.web.AppProps props;
     public Guard(AuthService auth, RateLimiter limiter, com.tallyproof.web.AppProps props) { this.auth = auth; this.limiter = limiter; this.props = props; }

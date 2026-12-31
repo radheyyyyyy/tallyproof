@@ -49,12 +49,14 @@ public class Causes {
         BigDecimal scale = scaleOf(f);
         String a = stated.abs().divide(scale, MC).setScale(dec, RoundingMode.HALF_UP).toPlainString();
         String b = got.abs().divide(scale, MC).setScale(dec, RoundingMode.HALF_UP).toPlainString();
-        if (a.length() == b.length() && !a.equals(b) && a.replaceAll("[^0-9]", "").replaceAll("0+$", "").length() >= 3) {
+        int real = a.replaceAll("[^0-9]", "").replaceAll("^0+", "").replaceAll("0+$", "").length();
+        if (a.length() == b.length() && !a.equals(b) && real >= 2) {
             int diff = 0, first = -1;
             for (int i = 0; i < a.length(); i++) if (a.charAt(i) != b.charAt(i)) { diff++; if (first < 0) first = i; }
+            // a swap is telling even in a 2-digit number (61% against 16%); one changed digit needs at least 3 real digits
             if (diff == 2 && first + 1 < a.length() && a.charAt(first) == b.charAt(first + 1) && a.charAt(first + 1) == b.charAt(first))
                 return "two digits look swapped (" + a + " against " + b + "), likely a typing slip";
-            if (diff == 1) return "one digit is different (" + a + " against " + b + "), likely a typing slip";
+            if (diff == 1 && real >= 3) return "one digit is different (" + a + " against " + b + "), likely a typing slip";
         }
 
 

@@ -15,6 +15,8 @@ public interface Repos {
         int claim(String tokenHash, Instant now);
         @Query("select count(t) from LoginToken t where t.expiresAt > ?1")
         long countExpiringAfter(Instant t);
+        /** the newest link still open for an email: only its code is accepted */
+        Optional<LoginToken> findFirstByEmailAndUsedFalseAndExpiresAtAfterOrderByExpiresAtDesc(String email, Instant now);
     }
     interface Sessions extends JpaRepository<WebSession, String> { void deleteByExpiresAtBefore(Instant t); }
     interface Checks extends JpaRepository<CheckJob, UUID> {

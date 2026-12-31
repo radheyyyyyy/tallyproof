@@ -63,3 +63,31 @@ finished pages. Its suggested dark look and Fira fonts were not used, to keep th
 - **Downloads:** marked-up PDF (DejaVu Sans bundled, so ₹ prints), Excel with Figures and Summary sheets, CSV with
   formula-looking cells made plain text.
 - **New version:** upload a newer report against the same spreadsheets; the page shows fixed, still wrong and new.
+
+## Ease-of-use pass (10 fixes, Dec 31)
+
+Found by walking the landing page, sign-in, dashboard and check page on desktop and phone width, scored against
+Nielsen's 10 rules and the Vercel web interface checklist, and compared with how Linear, Superhuman, Notion and DataSnipper
+handle first use, uploads, waiting, results and errors.
+
+1. **Sample first.** `/app.html#sample` opens a finished check of a made-up report with no account. It is served from
+   `static/sample/*.json` (made by running case01 plus one sourceless sentence). Changes and downloads in the sample say
+   "This is the sample…" instead of failing.
+2. **Sign-in code.** Each sign-in email carries a 6-digit code beside the link. The code is stored only as a hash tied to its
+   link, works once, ends with the link (15 minutes), only the newest open link's code counts, and 5 wrong tries kill the
+   code and the link. Codes are limited to 20 tries per address and 10 per email in 10 minutes. Typing the 6th digit signs in;
+   "Open Gmail" shows for Gmail addresses; "Send again" waits 30 seconds.
+3. **One drop area.** Drop everything at once; files are sorted into Report and Sheet chips by type, each with ×, and the
+   button says "Check 1 report against 2 sheets". A file of another kind is named with how to go on.
+4. **Figure in 3 tabs.** What's wrong (or Result, or What to do) · How it's worked out · Rows used. The pane no longer scrolls
+   inside itself.
+5. **Next steps for "Can't tell yet".** A best guess with "Yes, check it", "Pick the cells myself" (opens the editor), and
+   "Not a figure to check" (sets it aside; set-aside figures count in no total and show as "Set aside" in exports).
+6. **Plain words.** "Can't tell yet", "How it's worked out", "How close is close enough?". The public proof page keeps
+   "Couldn't check", since its reader can't act on it.
+7. **Calmer toolbar.** Download menu (PDF, Excel, CSV, corrected text), Share a proof link, Upload a new version, and the
+   strictness setting in its own small menu.
+8. **Phone.** Under 900 px a figure opens as a full screen with Back and ↑ ↓; Escape closes it.
+9. **First visit.** No empty totals or list until the first check; just the upload box and the sample link.
+10. **Errors and waiting.** A failed check shows what happened, Upload again, and which files work. While a check runs it
+    shows how many figures it has found so far. J and K move between figures.

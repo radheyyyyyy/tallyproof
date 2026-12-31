@@ -266,6 +266,10 @@ public class CheckService {
             if (store.tables.isEmpty())
                 throw new SheetStore.TooBig("None of the spreadsheets has a row of column names with data under it, so there's nothing to check against.");
             Report r = new Report(j.reportName, ReportReader.read(o.report));
+            int found = 0;
+            FigureFinder ff = new FigureFinder();
+            for (int i = 0; i < r.sentences.size(); i++) found += ff.find(i, r.sentences.get(i)).size();
+            j.figuresFound = found;
             List<Planned> plans;
             String writer;
             boolean useAi = aiOn();
@@ -349,8 +353,7 @@ public class CheckService {
                     + word(upd.path("verdict").asText()) + " now) to: " + upd.path("recipeWords").asText());
         } finally { deleteTree(o.dir); }
         j.resultsJson = all.toString();
-        j.matched = 0; j.wrong = 0; j.notChecked = 0;
-        for (JsonNode x : all) switch (x.get("verdict").asText()) { case "MATCHED" -> j.matched++; case "WRONG" -> j.wrong++; default -> j.notChecked++; }
+        recount(j, all);
         checks.save(j);
         return all.get(n);
     }
@@ -414,15 +417,62 @@ public class CheckService {
             JsonNode o = old.get(x.get("sentence").asInt() + "|" + x.get("start").asInt() + "|" + x.get("figure").asText());
             if (o == null) continue;
             for (String k : List.of("fixed", "reviewed", "reviewedAt", "reviewNote")) if (o.has(k)) ((ObjectNode) x).set(k, o.get(k));
+            if (o.has("setAside") && "NOT_CHECKED".equals(x.path("verdict").asText())) ((ObjectNode) x).set("setAside", o.get("setAside"));
             if (o.has("label") && !x.has("label")) ((ObjectNode) x).set("label", o.get("label"));
         }
         j.resultsJson = now.toString();
-        j.matched = 0; j.wrong = 0; j.notChecked = 0;
-        for (JsonNode x : now) switch (x.get("verdict").asText()) { case "MATCHED" -> j.matched++; case "WRONG" -> j.wrong++; default -> j.notChecked++; }
+        recount(j, now);
         String name = switch (level) { case "half" -> "within 0.5%"; case "two" -> "within 2%"; default -> "exact to the digits written"; };
         event(j, "Checked again, " + name + ": " + m0 + " match and " + w0 + " wrong before, " + j.matched + " and " + j.wrong + " now");
         j.strictness = level;
         checks.save(j);
+    }
+
+    /** a first guess at where a figure comes from, by the built-in rules, for the person to confirm */
+    public JsonNode guess(CheckJob j, int n) throws Exception {
+        JsonNode figs = results(j);
+        if (n < 0 || n >= figs.size()) throw new IllegalArgumentException("no such figure");
+        JsonNode f = figs.get(n);
+        Opened o = open(j.id);
+        try {
+            return withSheets(j, store -> {
+                try {
+                    Report r = new Report(j.reportName, ReportReader.read(o.report));
+                    for (Planned p : new RuleWriter().write(r, store))
+                        if (p.sentence == f.get("sentence").asInt() && f.get("figure").asText().equals(p.text) && p.recipe != null && p.recipe.isObject()) {
+                            ObjectNode out = json.createObjectNode();
+                            out.set("recipe", p.recipe);
+                            out.put("words", RecipeWords.say(p.recipe));
+                            try { out.put("value", show(new com.tallyproof.recipe.RecipeRunner(store).run(p.recipe))); } catch (Exception ignored) { }
+                            return out;
+                        }
+                    return json.createObjectNode();
+                } catch (Exception e) { throw new IllegalStateException(e); }
+            });
+        } finally { deleteTree(o.dir); }
+    }
+
+    /** the owner says a number isn't a figure to check (a page number, a phone number); it is set aside, not counted */
+    public synchronized JsonNode setAside(CheckJob j, int n, boolean aside) {
+        ArrayNode all = (ArrayNode) results(j);
+        if (n < 0 || n >= all.size()) throw new IllegalArgumentException("no such figure");
+        ObjectNode f = (ObjectNode) all.get(n);
+        if (!"NOT_CHECKED".equals(f.path("verdict").asText())) throw new IllegalArgumentException("only figures that couldn't be checked can be set aside");
+        if (aside) f.put("setAside", true); else f.remove("setAside");
+        j.resultsJson = all.toString();
+        recount(j, all);
+        event(j, (aside ? "Set aside " : "Put back ") + f.path("figure").asText() + (aside ? " as not a figure to check" : ""));
+        checks.save(j);
+        return f;
+    }
+
+    /** matched, wrong and couldn't-check counts; figures set aside count in none of them */
+    void recount(CheckJob j, JsonNode all) {
+        j.matched = 0; j.wrong = 0; j.notChecked = 0;
+        for (JsonNode x : all) {
+            if (x.path("setAside").asBoolean(false)) continue;
+            switch (x.get("verdict").asText()) { case "MATCHED" -> j.matched++; case "WRONG" -> j.wrong++; default -> j.notChecked++; }
+        }
     }
 
     /** the report as text with every wrong figure swapped for the number the sheets give */
