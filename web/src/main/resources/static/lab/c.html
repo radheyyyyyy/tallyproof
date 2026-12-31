@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/brand/icon-180.png">
+<link rel="preload" href="/fonts/mona-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<title>3D idea C: The checking lens | Tickfig lab</title>
+<meta name="description" content="Tickfig checks every number in a report against the spreadsheet it came from. It marks each figure right or wrong, shows the cells used, suggests the fix, and gives you a signed proof link. Free.">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tickfig">
+<meta property="og:title" content="Tickfig: check every figure in a report against its spreadsheet">
+<meta property="og:description" content="Every number in your report, traced to the cells it came from. Wrong figures marked, with the fix. Free.">
+<meta property="og:url" content="/">
+<meta property="og:image" content="/brand/og.png">
+<meta property="og:image:alt" content="Tickfig: a report figure marked wrong, with what the spreadsheet says">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tickfig","url":"/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Checks every figure in a report against its source spreadsheet, marks wrong figures with the fix, and makes a signed proof link.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><svg viewBox="0 0 256 256" fill="none" aria-hidden="true"><g transform="translate(-6 0)"><path d="M106 30V154A44 44 0 0 0 150 198H152M60 86H170" stroke="currentColor" stroke-width="34" stroke-linecap="round"/><rect x="178" y="172" width="52" height="52" rx="11" fill="#0E9F6E"/></g></svg> Tickfig</a>
+  <nav class="nav">
+    <a class="link" href="#marks">How it checks</a>
+    <a class="link" href="#proof">Proof links</a>
+    <a class="link" href="/#signin" id="navsignin">Sign in</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1 class="enter"><span class="line">Your report says 46.1%.</span><span class="line second">The spreadsheet says 41.8%.</span></h1>
+      <p class="lead enter later">Tickfig traces every figure in a report back to the cells it came from, and marks each one before your reader does.</p>
+      <div id="signin" class="enter last">
+        <div class="tryrow">
+          <a class="button accent" href="/sample" id="trysample">Try it on a sample report</a>
+          <span class="hint">No account needed. See a finished check in one click.</span>
+        </div>
+        <form id="form" class="signup">
+          <input type="email" id="email" aria-label="Your email" required autocomplete="email" spellcheck="false" placeholder="you@company.com">
+          <button type="submit" id="go" class="quiet">Check my own report</button>
+        </form>
+        <form id="codeform" class="codeform hidden" aria-labelledby="codeh">
+          <p id="codeh" class="codehead">We emailed a 6-digit code to <b id="sentto"></b></p>
+          <div class="signup">
+            <input type="text" id="code" aria-label="6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" spellcheck="false" placeholder="123 456" required>
+            <button type="submit" id="codego">Sign in</button>
+          </div>
+          <div class="row codelinks">
+            <a class="hint hidden" id="opengmail" href="https://mail.google.com/mail/u/0/#search/from%3Atickfig+OR+subject%3Atickfig" target="_blank" rel="noopener">Open Gmail</a>
+            <button type="button" class="quiet small" id="resend" disabled>Send again in 30 s</button>
+            <button type="button" class="quiet small" id="otheremail">Use another email</button>
+          </div>
+          <p class="hint small-note">You can also open the link in the email. Not there in a minute? Look in spam or promotions.</p>
+        </form>
+        <div class="msg" id="msg" aria-live="polite"></div>
+        <p class="signup-note" id="signupnote">Free for 10 reports a month. We email you a code to sign in, so there's no password to make.</p>
+      </div>
+    </div>
+    <div class="hero-3d" id="hero3d" aria-hidden="true"><img src="/brand/hero-fallback.svg" alt=""></div>
+  </section>
+
+  <section class="band" id="marks">
+    <div class="band-head">
+      <h3>Marked up the way an auditor would</h3>
+      <p>Every figure gets a mark in the margin. You see at a glance which numbers hold up, which don't, and what the sheet actually says.</p>
+    </div>
+    <div class="sheet">
+      <div class="page">
+        <p class="doc-title">Q3 board update, page 2</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0E9F6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Revenue rose to <span class="fg ok">$4.82M</span> in the third quarter, up <span class="fg ok">12.4%</span> on last year, helped by <span class="fg ok">318</span> new accounts.</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#D92D3A" stroke-width="2.8" stroke-linecap="round"/></svg></span>Gross margin reached <span class="fg bad">46.1%</span><span class="margin-note">sheet says 41.8%</span> as hosting costs fell.</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0E9F6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Churn came down to <span class="fg ok">2.3%</span>, the lowest since the plan began.</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7B8A9E" stroke-width="2" stroke-dasharray="3 3"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3" stroke="#7B8A9E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#7B8A9E"/></svg></span>The North region now brings in about <span class="fg unsure">a third</span> of all sales.</p>
+      </div>
+      <ul class="legend">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0E9F6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Agrees with the sheet</b><span>Worked out again from the real cells. Rounding is allowed for, so 12.4% and 12.43% both agree.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#D92D3A" stroke-width="2.8" stroke-linecap="round"/></svg><div><b>Doesn't agree</b><span>You see the figure the sheet gives, and exactly which cells it used.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7B8A9E" stroke-width="2" stroke-dasharray="3 3"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3" stroke="#7B8A9E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#7B8A9E"/></svg><div><b>Couldn't be traced</b><span>Said plainly, with the reason, so nothing is passed off as checked.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <h3>The AI only points. Code does the sums.</h3>
+      <p>Language models read reports well and add up badly. So the AI's only job is to say which cells a figure came from. Plain code then does the arithmetic with exact decimals.</p>
+    </div>
+    <div class="trace">
+      <div><small>In the report</small><div class="what">"Gross margin reached 46.1%"</div></div>
+      <div><small>Which cells</small><div class="what">Revenue and cost of sales, Q3 rows</div><div class="who-does">Found by the AI</div></div>
+      <div><small>The sum</small><div class="what">(4,820,113 − 2,804,207) ÷ 4,820,113</div><div class="who-does">Done by code</div></div>
+      <div><small>The mark</small><div class="what"><span class="answer">41.8%, so 46.1% is wrong</span></div><div class="who-does">Same answer every time</div></div>
+    </div>
+  </section>
+
+  <section class="band" id="proof">
+    <div class="proofband">
+      <div>
+        <h3>Send the proof, not a promise</h3>
+        <p class="lead">When the figures hold up, share one link. Your reader sees every figure, how it was checked, and a signature that shows nothing was changed afterwards.</p>
+        <ul>
+          <li><b>Hide the numbers</b> if they're confidential. The marks still show.</li>
+          <li><b>Turn a link off</b> whenever you like. Links end after 90 days anyway.</li>
+          <li><b>Anyone can verify it</b> offline with the open-source engine.</li>
+        </ul>
+      </div>
+      <div class="proofcard">
+        <svg class="seal" viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="currentColor"/><circle cx="42" cy="42" r="30" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M29 43l9 9 18-19" stroke="#3DDC97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="url">tickfig.devs.surf/p/9f2c…a71</p>
+        <p class="big">9 of 10 <span>figures agree</span></p>
+        <p class="hint">Q3 board update.pdf, checked against finance-q3.xlsx</p>
+        <div class="rows">
+          <div><span>Revenue $4.82M</span><span class="stamp-ok">Agrees</span></div>
+          <div><span>Growth 12.4%</span><span class="stamp-ok">Agrees</span></div>
+          <div><span>Gross margin 46.1%</span><span class="stamp-bad">Sheet says 41.8%</span></div>
+          <div><span>Signature</span><span class="stamp-ok">Valid, unchanged</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <h3>Your files don't stay</h3>
+      <p>Files are kept encrypted for 24 hours so you can correct a figure's check, then deleted for good. Results keep only the figures and the cells that were used.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h3>Check your next report before anyone else does</h3>
+    <p>Upload a report and the sheets behind it. It takes about a minute.</p>
+    <a class="button" href="/sample">Try it on a sample report</a> <a class="button quiet-dark" href="/#signin" id="ctatop">Check my own report</a>
+  </section>
+</main>
+<footer><span>Tickfig, a free test version</span><a href="/#signin" id="footsignin">Sign in</a></footer>
+<script src="/common.js"></script>
+
+<script type="module" src="/lab/c.js"></script>
+</body>
+</html>

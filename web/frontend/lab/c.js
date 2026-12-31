@@ -74,7 +74,7 @@ run((ctx) => {
       for (const tl of tiles) {
         const a = tl.a0 + spin + (reduce ? 0.3 : 0);
         tl.grp.position.set(Math.sin(a) * 4.6, 0, Math.cos(a) * 4.6);
-        tl.grp.lookAt(tl.grp.position.clone().multiplyScalar(2).applyMatrix4(ringGroup.matrixWorld).sub(new Vector3()).length() ? camera.position.clone().applyMatrix4(ringGroup.matrixWorld.clone().invert()) : camera.position);
+        tl.grp.lookAt(camera.position);
         // checked as it passes in front of the lens; the mark fades as it goes round the back
         const front = Math.cos(a);                     // 1 = nearest the viewer
         const want = front > 0.55 ? 1 : front < -0.3 ? 0 : tl.state === 1 ? 1 : 0;
