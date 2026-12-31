@@ -2,107 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark light">
 <script src="/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<title>Tallyproof: every number in your report, proven</title>
-<meta name="description" content="Upload a report and the spreadsheets it came from. Tallyproof re-works every figure from the real cells and gives you a signed proof link.">
+<title>Tallyproof: check every figure in a report against its spreadsheet</title>
+<meta name="description" content="Tallyproof traces every figure in a report back to the spreadsheet cells it came from, marks each one, and gives you a signed proof link.">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/">Tally<span>proof</span></a>
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7v18M12.5 7v18M18 7v18M23.5 7v18"/></g><path d="M4.5 18.5l6.5 6 16.5-16" stroke="#0E9F6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Tallyproof</a>
   <nav class="nav">
-    <a class="link" href="#how">How it works</a>
-    <a class="link" href="#features">Features</a>
+    <a class="link" href="#marks">How it checks</a>
+    <a class="link" href="#proof">Proof links</a>
+    <a class="link" href="/app.html">Sign in</a>
     <button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button>
-    <a class="button quiet small" href="/app.html">Open app</a>
   </nav>
 </header>
 <main>
-  <div class="grid-bg"></div>
   <section class="hero">
     <div>
-      <span class="eyebrow rise"><span class="dot"></span>Free · 10 checks a month</span>
-      <h1 class="rise d1">Every number in your report, <span class="hl">proven.</span></h1>
-      <p class="lead rise d2">Upload a report and the spreadsheets it came from. Tallyproof works every figure out again from the real cells, flags the ones that are wrong, and gives you a signed link that proves it.</p>
-      <div id="signin" class="rise d3">
-        <form id="form" class="mailform">
-          <input type="email" id="email" aria-label="Email" required autocomplete="email" placeholder="you@work.com">
-          <button type="submit" id="go" class="accent">Get a sign-in link</button>
+      <h1 class="enter"><span class="line">Your report says 46.1%.</span><span class="line second">The spreadsheet says 41.8%.</span></h1>
+      <p class="lead enter later">Tallyproof traces every figure in a report back to the cells it came from, and marks each one before your reader does.</p>
+      <div id="signin" class="enter last">
+        <form id="form" class="signup">
+          <input type="email" id="email" aria-label="Your email" required autocomplete="email" placeholder="you@company.com">
+          <button type="submit" id="go">Check my first report</button>
         </form>
         <div class="msg" id="msg"></div>
-        <p class="mailnote">No password. No card. Files deleted after 24 h.</p>
+        <p class="signup-note">Free for 10 reports a month. We email you a sign-in link, so there's no password to make.</p>
       </div>
     </div>
-    <div class="mock rise d4" aria-hidden="true">
-      <div class="mock-bar"><i></i><i></i><i></i><span>q3-board-update.pdf</span></div>
-      <div class="mock-body">
-        <p>Revenue rose to <span class="f y">$4.82M</span> in Q3, up <span class="f y">12.4%</span> on last year, driven by <span class="f y">318</span> new accounts.</p>
-        <p>Gross margin reached <span class="f n">46.1%</span><span class="fix">source: 41.8%</span> while churn fell to <span class="f y">2.3%</span>.</p>
-        <p>The North region now brings in <span class="f n">38%</span><span class="fix">source: 33.6%</span> of sales.</p>
+    <div class="hero-3d" id="hero3d" aria-hidden="true"><img src="/brand/hero-fallback.svg" alt=""></div>
+  </section>
+
+  <section class="band" id="marks">
+    <div class="band-head">
+      <h3>Marked up the way an auditor would</h3>
+      <p>Every figure gets a mark in the margin. You see at a glance which numbers hold up, which don't, and what the sheet actually says.</p>
+    </div>
+    <div class="sheet">
+      <div class="page">
+        <p class="doc-title">Q3 board update, page 2</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0E9F6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Revenue rose to <span class="fg ok">$4.82M</span> in the third quarter, up <span class="fg ok">12.4%</span> on last year, helped by <span class="fg ok">318</span> new accounts.</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#D92D3A" stroke-width="2.8" stroke-linecap="round"/></svg></span>Gross margin reached <span class="fg bad">46.1%</span><span class="margin-note">sheet says 41.8%</span> as hosting costs fell.</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0E9F6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Churn came down to <span class="fg ok">2.3%</span>, the lowest since the plan began.</p>
+        <p><span class="margin-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7B8A9E" stroke-width="2" stroke-dasharray="3 3"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3" stroke="#7B8A9E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#7B8A9E"/></svg></span>The North region now brings in about <span class="fg unsure">a third</span> of all sales.</p>
       </div>
-      <div class="mock-foot">
-        <div class="chips"><span class="chip ok">5 match</span><span class="chip bad">2 wrong</span><span class="chip na">0 skipped</span></div>
-        <span class="stamp">✓ signed · ed25519</span>
+      <ul class="legend">
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#0E9F6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Agrees with the sheet</b><span>Worked out again from the real cells. Rounding is allowed for, so 12.4% and 12.43% both agree.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#D92D3A" stroke-width="2.8" stroke-linecap="round"/></svg><div><b>Doesn't agree</b><span>You see the figure the sheet gives, and exactly which cells it used.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7B8A9E" stroke-width="2" stroke-dasharray="3 3"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.3" stroke="#7B8A9E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#7B8A9E"/></svg><div><b>Couldn't be traced</b><span>Said plainly, with the reason, so nothing is passed off as checked.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <h3>The AI only points. Code does the sums.</h3>
+      <p>Language models read reports well and add up badly. So the AI's only job is to say which cells a figure came from. Plain code then does the arithmetic with exact decimals.</p>
+    </div>
+    <div class="trace">
+      <div><small>In the report</small><div class="what">"Gross margin reached 46.1%"</div></div>
+      <div><small>Which cells</small><div class="what">Revenue and cost of sales, Q3 rows</div><div class="who-does">Found by the AI</div></div>
+      <div><small>The sum</small><div class="what">(4,820,113 − 2,804,207) ÷ 4,820,113</div><div class="who-does">Done by code</div></div>
+      <div><small>The mark</small><div class="what"><span class="answer">41.8%, so 46.1% is wrong</span></div><div class="who-does">Same answer every time</div></div>
+    </div>
+  </section>
+
+  <section class="band" id="proof">
+    <div class="proofband">
+      <div>
+        <h3>Send the proof, not a promise</h3>
+        <p class="lead">When the figures hold up, share one link. Your reader sees every figure, how it was checked, and a signature that shows nothing was changed afterwards.</p>
+        <ul>
+          <li><b>Hide the numbers</b> if they're confidential. The marks still show.</li>
+          <li><b>Turn a link off</b> whenever you like. Links end after 90 days anyway.</li>
+          <li><b>Anyone can verify it</b> offline with the open-source engine.</li>
+        </ul>
+      </div>
+      <div class="proofcard">
+        <svg class="seal" viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="currentColor"/><circle cx="42" cy="42" r="30" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M29 43l9 9 18-19" stroke="#3DDC97" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="url">tallyproof-f3kk.onrender.com/p/9f2c…a71</p>
+        <p class="big">9 of 10 <span>figures agree</span></p>
+        <p class="hint">Q3 board update.pdf, checked against finance-q3.xlsx</p>
+        <div class="rows">
+          <div><span>Revenue $4.82M</span><span class="stamp-ok">Agrees</span></div>
+          <div><span>Growth 12.4%</span><span class="stamp-ok">Agrees</span></div>
+          <div><span>Gross margin 46.1%</span><span class="stamp-bad">Sheet says 41.8%</span></div>
+          <div><span>Signature</span><span class="stamp-ok">Valid, unchanged</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="features">
-    <div class="section-head">
-      <span class="eyebrow">Why it's different</span>
-      <h3>The AI finds the numbers. <span class="hl">Code does the maths.</span></h3>
-      <p class="lead">AI is great at reading and bad at arithmetic. So it only points at the cells; plain code adds them up, with exact decimals, every time.</p>
-    </div>
-    <div class="bento">
-      <div class="tile wide glow">
-        <div><h4>Checks the hard figures too</h4><p>Totals, averages, medians, shares, margins, % changes, percentage points and growth rates. Rounding is allowed for, so 12.4% and 12.43% both pass.</p></div>
-        <div class="chips"><span class="chip file">sum</span><span class="chip file">median</span><span class="chip file">share</span><span class="chip file">pct_change</span><span class="chip file">pp_change</span><span class="chip file">cagr</span></div>
-      </div>
-      <div class="tile">
-        <div><h4>Tested before launch</h4><p>Caught every planted mistake in a blind test, with no false alarms.</p></div>
-        <div class="big-num">169/169<small>caught</small></div>
-      </div>
-      <div class="tile">
-        <div><h4>Your files, as they are</h4><p>Reports in PDF, Word or text. Sources in Excel or CSV, up to 5 at once.</p></div>
-        <div class="chips"><span class="chip file">.pdf</span><span class="chip file">.docx</span><span class="chip file">.txt</span><span class="chip file">.xlsx</span><span class="chip file">.csv</span></div>
-      </div>
-      <div class="tile">
-        <div><h4>A proof anyone can open</h4><p>Share one link. It shows each figure, how it was checked, and a signature nobody can fake.</p></div>
-        <div class="linkpill">tallyproof/p/<b>9f2c…a71</b></div>
-      </div>
-      <div class="tile">
-        <div><h4>Keep the numbers private</h4><p>Share the ticks and crosses without showing a single figure.</p></div>
-        <span class="switch"><i></i>Hide the numbers</span>
-      </div>
-      <div class="tile half">
-        <div><h4>Gone in 24 hours</h4><p>Files are kept encrypted for a day so you can fix a recipe, then deleted for good. Results keep only the figures and the cells used.</p></div>
-        <div class="chips"><span class="chip">AES-256 encrypted</span><span class="chip">auto-deleted</span></div>
-      </div>
-      <div class="tile half">
-        <div><h4>Verify it yourself, offline</h4><p>The checking engine is open source. Anyone can re-check a proof on their own computer.</p></div>
-        <div class="term">$ java -jar tallyproof.jar verify proof.json<br><b>SIGNATURE VALID</b></div>
-      </div>
+  <section class="band">
+    <div class="band-head">
+      <h3>Your files don't stay</h3>
+      <p>Files are kept encrypted for 24 hours so you can correct a figure's check, then deleted for good. Results keep only the figures and the cells that were used.</p>
     </div>
   </section>
 
-  <section class="section" id="how">
-    <div class="section-head"><span class="eyebrow">How it works</span><h3>Three steps. About a minute.</h3></div>
-    <div class="steps">
-      <div><b>Upload</b><span>Drop in your report and the 1 to 5 spreadsheets it was built from.</span></div>
-      <div><b>Every figure checked</b><span>Each number is matched to the cells it came from and worked out again by code.</span></div>
-      <div><b>Share the proof</b><span>Fix anything that's wrong, then send a signed link, with or without the numbers.</span></div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <h3>Stop hoping the numbers are right.</h3>
-    <p class="lead">Check your next report before anyone else does.</p>
-    <a class="button accent" href="#top" id="ctatop">Start free</a>
+  <section class="closing">
+    <h3>Check your next report before anyone else does</h3>
+    <p>Upload a report and the sheets behind it. It takes about a minute.</p>
+    <a class="button" href="#" id="ctatop">Check my first report</a>
   </section>
 </main>
-<footer><span>Tallyproof · test version</span><span>Made for people who send numbers to other people.</span></footer>
+<footer><span>Tallyproof, a free test version</span><a href="/app.html">Sign in</a></footer>
 <script src="/common.js"></script>
 <script src="/index.js"></script>
+<script type="module" src="/hero3d.js"></script>
 </body>
 </html>

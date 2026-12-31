@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark light">
 <script src="/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <title>My checks · Tallyproof</title>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/app.html">Tally<span>proof</span></a>
+  <a class="brand" href="/app.html"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7v18M12.5 7v18M18 7v18M23.5 7v18"/></g><path d="M4.5 18.5l6.5 6 16.5-16" stroke="#0E9F6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Tallyproof</a>
   <nav class="nav"><span class="who" id="who"></span><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button><button class="quiet small" id="logout">Sign out</button></nav>
 </header>
 <main class="narrow">
   <div id="home">
-    <div class="apphead rise">
+    <div class="apphead">
       <h1>Check a report</h1>
       <div class="usage"><span class="hint" id="usage"></span><div class="meter"><i id="meterbar"></i></div></div>
     </div>
-    <div class="card rise d1">
+    <div class="card">
       <form id="upload">
         <div class="drops">
           <label class="drop" id="dropreport" for="report">
@@ -38,12 +38,12 @@
         </div>
         <div class="formfoot">
           <span class="hint">Each sheet becomes a table. The first row must hold the column names.</span>
-          <button type="submit" id="send" class="accent">Check figures →</button>
+          <button type="submit" id="send" class="accent">Check the figures</button>
         </div>
         <div class="msg" id="umsg"></div>
       </form>
     </div>
-    <div class="card rise d2"><div class="cardhead"><h2>My checks</h2></div><ul class="list" id="checks"></ul></div>
+    <div class="card"><div class="cardhead"><h2>My checks</h2></div><ul class="list" id="checks"></ul></div>
   </div>
 
   <div id="one" class="hidden">

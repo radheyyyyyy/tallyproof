@@ -30,10 +30,10 @@ function sentenceWithFigure(sentence, figure, start, end) {
   p.append(sentence.substring(0, a), el('mark', { text: sentence.substring(a, b) }), sentence.substring(b));
   return p;
 }
-// theme toggle: device setting by default, your choice remembered on this device
+// theme toggle: your choice is remembered on this device
 (function () {
   const b = document.getElementById('theme'); if (!b) return;
-  const cur = () => document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const cur = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   const show = () => { b.textContent = cur() === 'dark' ? '☀' : '☾'; b.setAttribute('aria-label', cur() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); };
   b.addEventListener('click', () => { const n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('tp-theme', n); } catch (e) { } show(); });
   show();

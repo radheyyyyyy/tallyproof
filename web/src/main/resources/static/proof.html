@@ -2,32 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark light">
 <script src="/theme.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <meta name="robots" content="noindex">
 <title>Proof of checked figures · Tallyproof</title>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/">Tally<span>proof</span></a>
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7v18M12.5 7v18M18 7v18M23.5 7v18"/></g><path d="M4.5 18.5l6.5 6 16.5-16" stroke="#0E9F6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Tallyproof</a>
   <nav class="nav"><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button><a class="button quiet small" href="/">Check your own report</a></nav>
 </header>
 <main class="narrow">
-  <div id="gone" class="center hidden"><div class="card"><div class="seal">?</div><h2>This proof isn't available</h2><p id="gonemsg"></p></div></div>
+  <div id="gone" class="center hidden"><div class="card"><h2>This proof isn't available</h2><p id="gonemsg"></p></div></div>
   <div id="page" class="hidden">
-    <div class="verdict rise">
+    <div class="verdict">
       <div class="ring" id="ring"><b id="ringnum">–</b></div>
       <div>
-        <span class="eyebrow"><span class="dot"></span>Proof of checked figures</span>
+        <span class="kicker">Proof of checked figures</span>
         <h1 id="title"></h1>
         <p id="summary" class="lead"></p>
       </div>
     </div>
-    <div class="counts rise d1" id="counts"></div>
-    <div class="sigbox rise d1" id="sig"></div>
-    <div class="card rise d2"><div class="cardhead"><h2>Every figure</h2><span class="hint">As checked by the server</span></div><div id="figs"></div></div>
-    <div class="twocol rise d3">
+    <div class="counts" id="counts"></div>
+    <div class="sigbox" id="sig"></div>
+    <div class="card"><div class="cardhead"><h2>Every figure</h2><span class="hint">As checked by the server</span></div><div id="figs"></div></div>
+    <div class="twocol">
       <div class="card">
         <h2>Is this the same file you have?</h2>
         <p class="hint">Pick your copy of the report or a spreadsheet. Your browser works out its fingerprint (SHA-256) and compares it. The file never leaves your computer.</p>
@@ -45,7 +45,7 @@
     </div>
   </div>
 </main>
-<footer><span>Made with Tallyproof</span><a href="/">Check your own report free →</a></footer>
+<footer><span>Made with Tallyproof</span><a href="/">Check your own report</a></footer>
 <script src="/common.js"></script>
 <script src="/proof.js"></script>
 </body>
