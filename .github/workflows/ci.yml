@@ -32,6 +32,10 @@ jobs:
             java -jar $CLI test tests/$set --writer files:tests/$set/ai-recipes | tee /tmp/score-$set.txt
             grep -q "Gate: PASSED" /tmp/score-$set.txt
           done
+      - name: Engine self-test (one check for each bug found so far)
+        run: java -jar engine/target/tallyproof-engine-0.1.0-cli.jar selftest
+      - name: Messy, realistic files (title rows, merged cells, totals, lakh, dates, CSV quirks)
+        run: python3 tests/messy/run.py engine/target/tallyproof-engine-0.1.0-cli.jar
       - name: Start the web app on PostgreSQL
         run: |
           export TALLYPROOF_FILES_KEY="$(head -c 32 /dev/urandom | base64)"

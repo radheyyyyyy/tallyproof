@@ -1,0 +1,122 @@
+package com.tallyproof.testkit;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.tallyproof.engine.*;
+import com.tallyproof.io.SheetStore;
+import com.tallyproof.recipe.RecipeRunner;
+import com.tallyproof.writer.LlmWriter;
+
+import java.math.BigDecimal;
+import java.nio.file.*;
+import java.util.*;
+
+/**
+ * Small checks, one or more for each bug found in the end-to-end review (31 Dec 2026), so none comes back.
+ * Run: java -jar tallyproof-engine-cli.jar selftest   (exits with 1 if any check fails)
+ */
+public class SelfTest {
+    private static int pass, fail;
+
+    private static void ok(boolean cond, String what) {
+        if (cond) pass++; else { fail++; System.out.println("FAIL " + what); }
+    }
+
+    private static List<String> figs(String s) {
+        List<String> out = new ArrayList<>();
+        for (Figure f : new FigureFinder().find(0, s)) out.add(f.text);
+        return out;
+    }
+
+    private static Figure one(String s, String text) { return new FigureFinder().parseText(0, s, text); }
+
+    public static int run() throws Exception {
+        // ---- reading numbers as written
+        ok(figs("Total revenue was ₹42,63,139.").equals(List.of("₹42,63,139")), "Indian grouping 42,63,139 is one number");
+        ok(one("Total revenue was ₹42,63,139.", "₹42,63,139").value.compareTo(new BigDecimal("4263139")) == 0, "Indian grouping value");
+        ok(figs("More than ₹17,00,000 came in.").equals(List.of("₹17,00,000")), "17,00,000 is one number");
+        ok(figs("Revenue was $4,830,000.").equals(List.of("$4,830,000")), "western grouping still works");
+        ok(figs("Sales review for FY 2025-26, prepared on 15 May 2026.").isEmpty(), "a year range and a date are not figures");
+        ok(figs("The meeting is at 10:30 on 2026-06-12.").isEmpty(), "times and ISO dates are not figures");
+        ok(figs("Invoices dated 12/06/2026 were paid.").isEmpty(), "day/month/year dates are not figures");
+        ok(figs("Margins held between 10-12% this year.").equals(List.of("10", "12%")), "a range is not a minus number");
+        ok(one("The account fell to -5% overall.", "-5%").value.signum() < 0, "a real minus sign still counts");
+        ok(one("Net result was −$1,200 for the year.", "−$1,200").value.compareTo(new BigDecimal("-1200")) == 0, "unicode minus before a currency sign");
+        ok(one("Profit was $1.2 mn last year.", "$1.2 mn").value.compareTo(new BigDecimal("1200000")) == 0, "mn means million");
+        ok(one("Sales hit ₹3.5 cr in May.", "₹3.5 cr").value.compareTo(new BigDecimal("35000000")) == 0, "cr means crore");
+        ok(one("North revenue was more than ₹17,00,000.", "₹17,00,000").bound == Figure.Bound.AT_LEAST, "'more than' is a lower bound");
+        ok(one("Returns stayed under 5% all year.", "5%").bound == Figure.Bound.AT_MOST, "'under' is an upper bound");
+        ok(one("That is about ₹42.6 lakh.", "₹42.6 lakh").bound == Figure.Bound.ABOUT, "'about' allows a little room");
+        ok(one("Revenue added up to €6.80M.", "€6.80M").bound == Figure.Bound.EXACT, "'added up to' is exact, not 'at most'");
+
+        // ---- matching with bounds
+        Figure more = one("North revenue was more than ₹17,00,000.", "₹17,00,000");
+        JsonNode sum = RecipeRunner.JSON.readTree("{\"op\":\"sum\"}");
+        ok(Checker.matches(more, new BigDecimal("1741002"), sum), "more than 17 lakh: 17.41 lakh agrees");
+        ok(!Checker.matches(more, new BigDecimal("1600000"), sum), "more than 17 lakh: 16 lakh does not");
+        Figure about = one("Costs rose by roughly 12% this year.", "12%");
+        ok(Checker.matches(about, new BigDecimal("12.17"), RecipeRunner.JSON.readTree("{\"op\":\"pct_change\"}")), "roughly 12%: 12.17% agrees");
+
+        // ---- sentences
+        ok(Report.split("South missed its target by Rs. 67,138. Next steps follow.").size() == 2, "'Rs.' doesn't end a sentence");
+        ok(Report.split("Spend was approx. 5% higher vs. Q1. Done.").size() == 2, "'approx.' and 'vs.' don't end a sentence");
+
+        // ---- cells
+        ok(SheetStore.toNumber("₹ 1,23,456").compareTo(new BigDecimal("123456")) == 0, "rupee sign with a space");
+        ok(SheetStore.toNumber("Rs. 500").compareTo(new BigDecimal("500")) == 0, "Rs. before a number");
+        ok(SheetStore.toNumber("1,200 USD").compareTo(new BigDecimal("1200")) == 0, "currency code after a number");
+        ok(SheetStore.toNumber("(1,200)").compareTo(new BigDecimal("-1200")) == 0, "brackets mean minus");
+        ok(SheetStore.toNumber("−3.5").compareTo(new BigDecimal("-3.5")) == 0, "unicode minus in a cell");
+        ok(SheetStore.toNumber("12.5%").compareTo(new BigDecimal("12.5")) == 0, "percent text keeps the shown number");
+        ok(SheetStore.isPlaceholder("-") && SheetStore.isPlaceholder("n/a") && !SheetStore.isPlaceholder("0"), "dashes and n/a are empty cells");
+        ok(SheetStore.date("Jun-25", true).toString().equals("2025-06-01"), "Jun-25 is June 2025");
+        ok(SheetStore.date("15/04/2025", true).toString().equals("2025-04-15"), "day-first dates");
+        List<List<String>> rows = List.of(List.of("Sharma Traders - Sales", "", ""), List.of("Region", "Units", "Revenue"),
+                List.of("North", "10", "100"), List.of("South", "12", "140"));
+        ok(SheetStore.fromHeader(new ArrayList<>(rows)).get(0).get(0).equals("Region"), "a title row above the header is skipped");
+
+        // a CSV with a quoted line break, a byte-order mark and a total row
+        Path dir = Files.createTempDirectory("tp-selftest");
+        Path csv = dir.resolve("q.csv");
+        Files.write(csv, ("\uFEFFRegion,Notes,Sales\r\nNorth,\"two\nlines\",100\r\nSouth,ok,50\r\nTotal,,150\r\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        Path semi = dir.resolve("w.csv");
+        Files.write(semi, "Item;Cost\r\nPaper;€12\r\nInk;€30\r\n".getBytes(java.nio.charset.Charset.forName("windows-1252")));
+        try (SheetStore st = new SheetStore()) {
+            st.load(csv); st.load(semi);
+            SheetStore.Table q = st.tables.get("q");
+            ok(q != null && q.rows == 3 && q.column("region") != null, "a quoted line break doesn't split a row; the byte-order mark is gone");
+            ok(q != null && q.totalRows == 1, "a Total row is noticed");
+            BigDecimal s = new RecipeRunner(st).run(RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"q\",\"column\":\"sales\"}"));
+            ok(s.compareTo(new BigDecimal("150")) == 0, "sums leave the Total row out");
+            BigDecimal t = new RecipeRunner(st).run(RecipeRunner.JSON.readTree("{\"op\":\"value\",\"table\":\"q\",\"column\":\"sales\",\"where\":{\"region\":\"Total\"}}"));
+            ok(t.compareTo(new BigDecimal("150")) == 0, "the Total row can still be read by name");
+            BigDecimal w = new RecipeRunner(st).run(RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"w\",\"column\":\"cost\"}"));
+            ok(w.compareTo(new BigDecimal("42")) == 0, "a Windows CSV with semicolons and euro signs is read");
+        }
+        CheckServiceLikeCleanup.delete(dir);
+
+        // ---- money kept as minus numbers
+        try (SheetStore st = new SheetStore()) {
+            Path c = dir.resolve("c.csv"); Files.createDirectories(dir);
+            Files.writeString(c, "Line,Y1,Y2\nCosts,-100,-112\n");
+            st.load(c);
+            BigDecimal g = new RecipeRunner(st).run(RecipeRunner.JSON.readTree(
+                    "{\"op\":\"pct_change\",\"from\":{\"op\":\"value\",\"table\":\"c\",\"column\":\"y1\",\"where\":{\"line\":\"Costs\"}},\"to\":{\"op\":\"value\",\"table\":\"c\",\"column\":\"y2\",\"where\":{\"line\":\"Costs\"}}}"));
+            ok(g.compareTo(new BigDecimal("12")) == 0, "costs from -100 to -112 rose 12%");
+        }
+        CheckServiceLikeCleanup.delete(dir);
+
+        // ---- an AI answer that was cut off part-way keeps the figures that arrived whole
+        String cut = "```json\n[{\"sentence\":1,\"text\":\"5%\",\"recipe\":null},{\"sentence\":2,\"text\":\"$4";
+        ok(RecipeRunner.JSON.readTree(LlmWriter.extractJson(cut)).size() == 1, "a cut-off AI answer is salvaged");
+
+        System.out.println("self-test: " + pass + " passed, " + fail + " failed");
+        return fail;
+    }
+
+    /** small helper so this file doesn't depend on the web module */
+    static class CheckServiceLikeCleanup {
+        static void delete(Path p) {
+            try (var st = Files.walk(p)) { st.sorted(Comparator.reverseOrder()).forEach(x -> x.toFile().delete()); } catch (Exception ignored) { }
+        }
+    }
+}

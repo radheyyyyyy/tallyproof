@@ -9,9 +9,13 @@ async function loadMe() {
   } catch (e) { if (e.status === 401) location.href = '/'; }
 }
 
+let listPoll = null;
 async function loadList() {
-  const ul = $('checks'); ul.replaceChildren();
+  clearTimeout(listPoll);
   const list = await api('/api/checks');
+  const ul = $('checks'); ul.replaceChildren();
+  // while a check is still running, look again every few seconds so it turns into a result by itself
+  if (list.some(c => c.status === 'QUEUED' || c.status === 'RUNNING')) listPoll = setTimeout(() => { if (!current) { loadList(); loadMe(); } }, 3000);
   if (!list.length) { ul.append(el('li', { class: 'hint', text: 'No checks yet. Drop a report and its spreadsheets above to start.' })); return; }
   for (const c of list) {
     let state;
@@ -82,7 +86,9 @@ async function openCheck(id) {
       el('span', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.url }), el('div', { class: 'hint', text: (l.showNumbers ? 'Numbers shown' : 'Numbers hidden') + ', ' + (l.active ? 'ends ' + when(l.expires) : 'turned off or ended') })),
       l.active ? el('span', { class: 'row' },
         el('button', { class: 'quiet small', text: 'Copy', onclick: (e) => { navigator.clipboard.writeText(l.url); e.target.textContent = 'Copied ✓'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1500); } }),
-        el('button', { class: 'danger small', text: 'Turn off', onclick: async () => { await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
+        el('button', { class: 'danger small', text: 'Turn off', onclick: async () => {
+          if (!confirm('Turn off this proof link? Anyone who has it will no longer be able to open it.')) return;
+          await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
   }
   $('files').textContent = c.filesKept ? 'Kept encrypted until ' + when(c.filesDeletedBy) + ', so you can fix a recipe. Then deleted.' : 'Deleted. Results keep only the figures and the cells used.';
   $('delfiles').classList.toggle('hidden', !c.filesKept);
@@ -93,12 +99,18 @@ $('mkproof').addEventListener('click', async () => {
   try { await api('/api/checks/' + current + '/proofs', { method: 'POST', json: { showNumbers: $('shownums').checked } }); openCheck(current); }
   catch (e) { m.className = 'msg error'; m.textContent = e.message; }
 });
-$('delfiles').addEventListener('click', async () => { await api('/api/checks/' + current + '/delete-files', { method: 'POST' }); openCheck(current); });
+$('delfiles').addEventListener('click', async () => {
+  if (!confirm('Delete your files now? The results stay, but you won\'t be able to fix a figure\'s recipe afterwards.')) return;
+  await api('/api/checks/' + current + '/delete-files', { method: 'POST' }); openCheck(current);
+});
 $('logout').addEventListener('click', async () => { await api('/api/auth/logout', { method: 'POST' }); location.href = '/'; });
 
 $('upload').addEventListener('submit', async (e) => {
   e.preventDefault();
   const m = $('umsg'); m.className = 'msg'; m.textContent = '';
+  const all = [...$('report').files, ...$('sheets').files];
+  if (all.reduce((n, f) => n + f.size, 0) > 30 * 1024 * 1024) { m.className = 'msg error'; m.textContent = 'These files are too big: 30 MB in all at most.'; return; }
+  if ($('sheets').files.length > 5) { m.className = 'msg error'; m.textContent = 'Add 1 to 5 spreadsheets.'; return; }
   const fd = new FormData();
   fd.append('report', $('report').files[0]);
   for (const f of $('sheets').files) fd.append('sheets', f);
@@ -109,7 +121,7 @@ $('upload').addEventListener('submit', async (e) => {
 });
 
 function route() {
-  clearTimeout(poll);
+  clearTimeout(poll); clearTimeout(listPoll);
   const id = location.hash.slice(1);
   if (id) openCheck(id).catch(e => { if (e.status === 401) location.href = '/'; });
   else { $('one').classList.add('hidden'); $('home').classList.remove('hidden'); current = null; loadMe(); loadList(); }

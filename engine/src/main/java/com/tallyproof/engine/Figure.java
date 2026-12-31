@@ -16,6 +16,8 @@ public class Figure {
     public Unit unit = Unit.NUMBER;
     public BigDecimal halfStep; // rounding allowance implied by how it was written
     public int signHint;        // +1 rose/grew, -1 fell/dropped, 0 none
+    public enum Bound { EXACT, AT_LEAST, AT_MOST, ABOUT }
+    public Bound bound = Bound.EXACT; // "more than 300" -> AT_LEAST, "under 5%" -> AT_MOST, "about 40" -> ABOUT
 
     @Override public String toString() { return "[" + sentence + "] " + text + " = " + value + " " + unit; }
 }

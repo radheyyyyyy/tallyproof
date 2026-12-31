@@ -63,6 +63,7 @@ Tallyproof checking engine (Phase 0)
             }
             case "packs" -> packs(Path.of(args.get(0)), Path.of(args.get(1)));
             case "verify" -> verify(Path.of(args.get(0)), opt.get("key"));
+            case "selftest" -> { if (com.tallyproof.testkit.SelfTest.run() > 0) System.exit(1); }
             default -> System.out.print(HELP);
         }
     }

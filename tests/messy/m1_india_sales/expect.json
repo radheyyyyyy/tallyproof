@@ -1,0 +1,52 @@
+[
+ {
+  "find": "Total revenue was",
+  "text": "₹42,63,139",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "That is about",
+  "text": "₹42.6 lakh",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "North brought in",
+  "text": "40.2%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Average discount",
+  "text": "7.8%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Units sold in June",
+  "text": "2,028",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "South revenue",
+  "text": "31.5%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "missed its target",
+  "text": "Rs. 67,138",
+  "verdict": "WRONG"
+ },
+ {
+  "find": "more than",
+  "text": "₹17,00,000",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "between",
+  "text": "10",
+  "verdict": "NOT_CHECKED"
+ },
+ {
+  "find": "between",
+  "text": "12%",
+  "verdict": "NOT_CHECKED"
+ }
+]

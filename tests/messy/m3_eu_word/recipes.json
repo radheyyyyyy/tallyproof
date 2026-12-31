@@ -1,0 +1,120 @@
+[
+ {
+  "find": "Revenue grew",
+  "text": "15%",
+  "recipe": {
+   "op": "pct_change",
+   "from": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2025",
+    "where": {
+     "line": "Revenue"
+    }
+   },
+   "to": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2026",
+    "where": {
+     "line": "Revenue"
+    }
+   }
+  }
+ },
+ {
+  "find": "Revenue grew",
+  "text": "€4.83 million",
+  "recipe": {
+   "op": "value",
+   "table": "p_l",
+   "column": "fy2026",
+   "where": {
+    "line": "Revenue"
+   }
+  }
+ },
+ {
+  "find": "Gross margin was",
+  "text": "47.0%",
+  "recipe": {
+   "op": "ratio",
+   "of": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2026",
+    "where": {
+     "line": "Gross profit"
+    }
+   },
+   "to": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2026",
+    "where": {
+     "line": "Revenue"
+    }
+   },
+   "percent": true
+  }
+ },
+ {
+  "find": "Gross margin was",
+  "text": "45.0%",
+  "recipe": {
+   "op": "ratio",
+   "of": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2025",
+    "where": {
+     "line": "Gross profit"
+    }
+   },
+   "to": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2025",
+    "where": {
+     "line": "Revenue"
+    }
+   },
+   "percent": true
+  }
+ },
+ {
+  "find": "Operating profit reached",
+  "text": "€0.98m",
+  "recipe": {
+   "op": "value",
+   "table": "p_l",
+   "column": "fy2026",
+   "where": {
+    "line": "Operating profit"
+   }
+  }
+ },
+ {
+  "find": "Operating costs rose",
+  "text": "12%",
+  "recipe": {
+   "op": "pct_change",
+   "from": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2025",
+    "where": {
+     "line": "Operating costs"
+    }
+   },
+   "to": {
+    "op": "value",
+    "table": "p_l",
+    "column": "fy2026",
+    "where": {
+     "line": "Operating costs"
+    }
+   }
+  }
+ }
+]

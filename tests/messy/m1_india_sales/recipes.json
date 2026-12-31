@@ -1,0 +1,122 @@
+[
+ {
+  "find": "Total revenue was",
+  "text": "₹42,63,139",
+  "recipe": {
+   "op": "sum",
+   "table": "sales",
+   "column": "revenue"
+  }
+ },
+ {
+  "find": "That is about",
+  "text": "₹42.6 lakh",
+  "recipe": {
+   "op": "sum",
+   "table": "sales",
+   "column": "revenue"
+  }
+ },
+ {
+  "find": "North brought in",
+  "text": "40.2%",
+  "recipe": {
+   "op": "share",
+   "part": {
+    "op": "sum",
+    "table": "sales",
+    "column": "revenue",
+    "where": {
+     "region": "North"
+    }
+   },
+   "whole": {
+    "op": "sum",
+    "table": "sales",
+    "column": "revenue"
+   }
+  }
+ },
+ {
+  "find": "Average discount",
+  "text": "7.8%",
+  "recipe": {
+   "op": "avg",
+   "table": "sales",
+   "column": "discount"
+  }
+ },
+ {
+  "find": "Units sold in June",
+  "text": "2,028",
+  "recipe": {
+   "op": "sum",
+   "table": "sales",
+   "column": "units",
+   "where": {
+    "month_month": "June",
+    "month_year": 2025
+   }
+  }
+ },
+ {
+  "find": "South revenue",
+  "text": "31.5%",
+  "recipe": {
+   "op": "pct_change",
+   "from": {
+    "op": "sum",
+    "table": "sales",
+    "column": "revenue",
+    "where": {
+     "region": "South",
+     "month_month": "April"
+    }
+   },
+   "to": {
+    "op": "sum",
+    "table": "sales",
+    "column": "revenue",
+    "where": {
+     "region": "South",
+     "month_month": "June"
+    }
+   }
+  }
+ },
+ {
+  "find": "missed its target",
+  "text": "Rs. 67,138",
+  "recipe": {
+   "op": "diff",
+   "a": {
+    "op": "value",
+    "table": "targets",
+    "column": "target",
+    "where": {
+     "region": "South"
+    }
+   },
+   "b": {
+    "op": "sum",
+    "table": "sales",
+    "column": "revenue",
+    "where": {
+     "region": "South"
+    }
+   }
+  }
+ },
+ {
+  "find": "more than",
+  "text": "₹17,00,000",
+  "recipe": {
+   "op": "sum",
+   "table": "sales",
+   "column": "revenue",
+   "where": {
+    "region": "North"
+   }
+  }
+ }
+]

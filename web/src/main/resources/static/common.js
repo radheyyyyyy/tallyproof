@@ -8,10 +8,15 @@ async function api(path, opts = {}) {
   const o = Object.assign({ credentials: 'same-origin', headers: {} }, opts);
   if (o.method && o.method !== 'GET') o.headers['X-Tallyproof'] = '1';
   if (o.json !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); delete o.json; }
-  const res = await fetch(path, o);
+  let res;
+  try { res = await fetch(path, o); }
+  catch (e) { const err = new Error("Couldn't reach Tallyproof. Check your connection and try again."); err.status = 0; throw err; }
   let data = null;
   try { data = await res.json(); } catch (e) { data = null; }
-  if (!res.ok) { const err = new Error((data && data.error) || ('Something went wrong (' + res.status + ').')); err.status = res.status; throw err; }
+  if (!res.ok) {
+    const plain = { 413: 'These files are too big: 30 MB in all at most.', 429: 'Too many tries in a short time. Please wait a minute and try again.', 502: 'Tallyproof is waking up or restarting. Please try again in a minute.', 503: 'Tallyproof is busy right now. Please try again in a minute.' };
+    const err = new Error((data && data.error) || plain[res.status] || ('Something went wrong (' + res.status + ').')); err.status = res.status; throw err;
+  }
   return data;
 }
 function el(tag, attrs = {}, ...kids) {

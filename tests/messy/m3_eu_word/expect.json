@@ -1,0 +1,37 @@
+[
+ {
+  "find": "Revenue grew",
+  "text": "15%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Revenue grew",
+  "text": "€4.83 million",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Gross margin was",
+  "text": "47.0%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Gross margin was",
+  "text": "45.0%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Operating profit reached",
+  "text": "€0.98m",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Operating costs rose",
+  "text": "12%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "€4,830,000",
+  "text": "€4,830,000",
+  "verdict": "NOT_CHECKED"
+ }
+]

@@ -63,6 +63,8 @@ public class RecipeRunner {
             case "share": return div(eval(r.get("part")), eval(r.get("whole"))).multiply(BigDecimal.valueOf(100));
             case "pct_change": {
                 BigDecimal a = eval(r.get("from")), b = eval(r.get("to"));
+                // costs or losses kept as minus numbers: "costs rose 12%" means the size grew, so compare sizes
+                if (a.signum() < 0 && b.signum() < 0) { a = a.abs(); b = b.abs(); }
                 return div(b.subtract(a), a.abs()).multiply(BigDecimal.valueOf(100));
             }
             case "pp_change": case "diff": {
@@ -106,6 +108,11 @@ public class RecipeRunner {
         }
         List<Object> params = new ArrayList<>();
         String where = whereSql(t, r.get("where"), params);
+        // rows labelled "Total" repeat the rows above them: leave them out of sums and averages,
+        // unless the recipe asks for that row by name
+        if (t.totalRows > 0 && !op.equals("value") && !namesTotal(r.get("where"))) {
+            where = (where.isEmpty() ? " WHERE " : where + " AND ") + "NOT \"" + SheetStore.TOTAL_COL + "\"";
+        }
         String c = col == null ? null : "\"" + col.name + "\"";
         String sql = switch (op) {
             case "sum" -> "SELECT sum(" + c + "), count(" + c + ") FROM \"" + t.name + "\"" + where;
@@ -144,6 +151,15 @@ public class RecipeRunner {
         } catch (java.sql.SQLException e) {
             throw new RecipeError("query failed: " + e.getMessage());
         }
+    }
+
+    private static boolean namesTotal(JsonNode w) {
+        if (w == null || !w.isObject()) return false;
+        for (JsonNode v : w) {
+            if (v.isTextual() && v.asText().trim().toLowerCase(Locale.ROOT).matches("((grand|sub)[\\s-]*)?totals?:?")) return true;
+            if (v.isArray()) for (JsonNode x : v) if (x.isTextual() && x.asText().trim().toLowerCase(Locale.ROOT).matches("((grand|sub)[\\s-]*)?totals?:?")) return true;
+        }
+        return false;
     }
 
     private String whereSql(SheetStore.Table t, JsonNode w, List<Object> params) throws RecipeError {

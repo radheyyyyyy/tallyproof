@@ -168,6 +168,8 @@ public class CheckService {
         try (SheetStore store = new SheetStore()) {
             o = open(id);
             for (Path s : o.sheets) store.load(s);
+            if (store.tables.isEmpty())
+                throw new SheetStore.TooBig("None of the spreadsheets has a row of column names with data under it, so there's nothing to check against.");
             Report r = new Report(j.reportName, ReportReader.read(o.report));
             List<Planned> plans;
             String writer;

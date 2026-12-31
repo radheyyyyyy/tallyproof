@@ -108,6 +108,27 @@ tok=$(lastlink race@example.com)
 for k in 1 2 3 4; do ($C $H -H 'Content-Type: application/json' -d "{\"token\":\"$tok\"}" -o /dev/null -w "%{http_code}\n" $B/api/auth/verify > $J/race$k) & done; wait
 ok "$(cat $J/race* | grep -c 200)" 1 "a sign-in link works only once, even when clicked 4 times at once"
 
+# ---- messy, realistic files (tests/messy): each upload type runs, nothing breaks, dates and times aren't figures
+M=$(dirname $T)/messy
+ok "$(signin carol@example.com $J/c)" 200 "third user signs in"
+m1=$($C -b $J/c $H -F report=@$M/m1_india_sales/report.txt -F sheets=@$M/m1_india_sales/sales.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/c $m1)" DONE "Excel with a title row, merged cells, a total row and lakh figures runs"
+ok "$($C -b $J/c $B/api/checks/$m1 | python3 -c 'import json,sys; f=[x["figure"] for x in json.load(sys.stdin)["figures"]]; print(sorted(set(f) & {"-26","-06","-12","30","63,139","00,000"}))')" "[]" "dates, times, year ranges and lakh numbers are read as written"
+m2=$($C -b $J/c $H -F report=@$M/m2_us_csv/report.md -F sheets=@$M/m2_us_csv/campaigns.csv $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/c $m2)" DONE "Markdown report with a CSV that has quoted line breaks runs"
+m3=$($C -b $J/c $H -F report=@$M/m3_eu_word/report.docx -F sheets=@$M/m3_eu_word/pnl.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/c $m3)" DONE "Word report with a formula sheet runs"
+m4=$($C -b $J/c $H -F report=@$M/odd/cost_report.txt -F sheets=@$M/odd/windows.csv $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/c $m4)" DONE "a CSV saved by Excel on Windows (semicolons, not UTF-8) runs"
+ok "$($C -b $J/c $B/api/checks/$m4 | python3 -c 'import json,sys; print(json.load(sys.stdin)["matched"])')" 1 "and its figure is checked"
+m5=$($C -b $J/c $H -F report=@$M/odd/cost_report.txt -F sheets=@$M/odd/title_only.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/c $m5)" FAILED "a sheet with no table is refused"
+ok "$($C -b $J/c $B/api/checks/$m5 | python3 -c 'import json,sys; print("column names" in json.load(sys.stdin).get("error",""))')" True "with a message that says why"
+m6=$($C -b $J/c $H -F report=@$M/odd/no_numbers.txt -F sheets=@$M/odd/windows.csv $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/c $m6)" DONE "a report with no figures finishes"
+done_n=$($C -b $J/c $B/api/checks | python3 -c 'import json,sys; print(sum(1 for c in json.load(sys.stdin) if c["status"]!="FAILED"))')
+ok "$($C -b $J/c $B/api/me | python3 -c 'import json,sys; print(json.load(sys.stdin)["used"])')" "$done_n" "a failed check doesn't use up the free allowance"
+
 # free tier: 10 a month
 for i in $(seq 3 10); do
   r=$($C -b $J/a $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')

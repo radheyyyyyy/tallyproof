@@ -1,0 +1,37 @@
+[
+ {
+  "find": "| Search |",
+  "text": "$26.4k",
+  "verdict": "NOT_CHECKED"
+ },
+ {
+  "find": "Total spend came",
+  "text": "$46.7k",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Spend in Q2",
+  "text": "14.3%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "leads in total",
+  "text": "4,013",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Net result",
+  "text": "$10,520",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Email click-through",
+  "text": "22.7%",
+  "verdict": "MATCHED"
+ },
+ {
+  "find": "Search spend was",
+  "text": "$26.5k",
+  "verdict": "WRONG"
+ }
+]

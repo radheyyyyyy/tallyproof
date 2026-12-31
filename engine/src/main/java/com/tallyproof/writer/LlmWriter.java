@@ -21,6 +21,7 @@ import java.util.*;
  */
 public class LlmWriter implements RecipeWriter {
     private final String url, model, key;
+    static final int MAX_ANSWER_TOKENS = 12_000;
 
     public LlmWriter() { this(null, null, null); }
 
@@ -42,6 +43,8 @@ public class LlmWriter implements RecipeWriter {
         ObjectNode body = RecipeRunner.JSON.createObjectNode();
         body.put("model", model);
         body.put("temperature", 0);
+        // some hosts stop answers after a few hundred words unless told otherwise, which cuts the list short
+        body.put("max_tokens", MAX_ANSWER_TOKENS);
         ArrayNode msgs = body.putArray("messages");
         msgs.addObject().put("role", "system").put("content", Prompt.RULES);
         msgs.addObject().put("role", "user").put("content", Prompt.inputs(report, sheets));
@@ -58,9 +61,19 @@ public class LlmWriter implements RecipeWriter {
     }
 
     /** models often wrap JSON in ``` fences or add a sentence; take the outermost [ ... ] */
-    static String extractJson(String s) {
+    public static String extractJson(String s) {
         int a = s.indexOf('['), b = s.lastIndexOf(']');
-        if (a < 0 || b < a) throw new RuntimeException("AI gave no JSON list");
-        return s.substring(a, b + 1);
+        if (a < 0) throw new RuntimeException("AI gave no JSON list");
+        if (b > a) {
+            String whole = s.substring(a, b + 1);
+            try { RecipeRunner.JSON.readTree(whole); return whole; } catch (Exception ignored) { }
+        }
+        // the answer was cut off part-way: keep every figure that arrived whole
+        String part = s.substring(a);
+        for (int cut = part.lastIndexOf('}'); cut > 0; cut = part.lastIndexOf('}', cut - 1)) {
+            String tryIt = part.substring(0, cut + 1) + "]";
+            try { if (RecipeRunner.JSON.readTree(tryIt).isArray()) return tryIt; } catch (Exception ignored) { }
+        }
+        throw new RuntimeException("AI gave no usable JSON list");
     }
 }

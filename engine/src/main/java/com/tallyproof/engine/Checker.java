@@ -18,6 +18,7 @@ public class Checker {
     private final SheetStore store;
     private final FigureFinder finder = new FigureFinder();
     private static final BigDecimal TINY = new BigDecimal("0.000000001");
+    private static final BigDecimal ABOUT_SHARE = new BigDecimal("0.05");
 
     public Checker(SheetStore store) { this.store = store; }
 
@@ -94,7 +95,14 @@ public class Checker {
         BigDecimal got = computed;
         if (isChange(recipe) && f.signHint == 0) { stated = stated.abs(); got = got.abs(); }
         BigDecimal tol = f.halfStep.add(got.abs().multiply(TINY)).add(TINY);
-        return stated.subtract(got).abs().compareTo(tol) <= 0;
+        BigDecimal gap = got.subtract(stated);           // positive when the sheet gives more
+        return switch (f.bound == null ? Figure.Bound.EXACT : f.bound) {
+            case AT_LEAST -> gap.compareTo(tol.negate()) >= 0;   // "more than 300": 318 agrees
+            case AT_MOST -> gap.compareTo(tol) <= 0;             // "under 5%": 4.2% agrees
+            // "about 40": within the rounding written, or within 5% of the figure, whichever is wider
+            case ABOUT -> gap.abs().compareTo(tol.max(stated.abs().multiply(ABOUT_SHARE))) <= 0;
+            default -> gap.abs().compareTo(tol) <= 0;
+        };
     }
 
     // ---- nearby search: change one thing in the recipe and see if the written number appears ----

@@ -1,0 +1,76 @@
+[
+ {
+  "find": "Total spend came",
+  "text": "$46.7k",
+  "recipe": {
+   "op": "sum",
+   "table": "campaigns",
+   "column": "spend"
+  }
+ },
+ {
+  "find": "Spend in Q2",
+  "text": "14.3%",
+  "recipe": {
+   "op": "pct_change",
+   "from": {
+    "op": "sum",
+    "table": "campaigns",
+    "column": "spend",
+    "where": {
+     "quarter": "Q1"
+    }
+   },
+   "to": {
+    "op": "sum",
+    "table": "campaigns",
+    "column": "spend",
+    "where": {
+     "quarter": "Q2"
+    }
+   }
+  }
+ },
+ {
+  "find": "leads in total",
+  "text": "4,013",
+  "recipe": {
+   "op": "sum",
+   "table": "campaigns",
+   "column": "leads"
+  }
+ },
+ {
+  "find": "Net result",
+  "text": "$10,520",
+  "recipe": {
+   "op": "sum",
+   "table": "campaigns",
+   "column": "net"
+  }
+ },
+ {
+  "find": "Email click-through",
+  "text": "22.7%",
+  "recipe": {
+   "op": "avg",
+   "table": "campaigns",
+   "column": "ctr",
+   "where": {
+    "channel": "Email"
+   }
+  }
+ },
+ {
+  "find": "Search spend was",
+  "text": "$26.5k",
+  "recipe": {
+   "op": "sum",
+   "table": "campaigns",
+   "column": "spend",
+   "where": {
+    "channel": "Search"
+   }
+  }
+ }
+]
