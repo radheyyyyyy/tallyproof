@@ -10,11 +10,11 @@ async function api(path, opts = {}) {
   if (o.json !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(o.json); delete o.json; }
   let res;
   try { res = await fetch(path, o); }
-  catch (e) { const err = new Error("Couldn't reach Tallyproof. Check your connection and try again."); err.status = 0; throw err; }
+  catch (e) { const err = new Error("Couldn't reach Tickfig. Check your connection and try again."); err.status = 0; throw err; }
   let data = null;
   try { data = await res.json(); } catch (e) { data = null; }
   if (!res.ok) {
-    const plain = { 413: 'These files are too big: 30 MB in all at most.', 429: 'Too many tries in a short time. Please wait a minute and try again.', 502: 'Tallyproof is waking up or restarting. Please try again in a minute.', 503: 'Tallyproof is busy right now. Please try again in a minute.' };
+    const plain = { 413: 'These files are too big: 30 MB in all at most.', 429: 'Too many tries in a short time. Please wait a minute and try again.', 502: 'Tickfig is waking up or restarting. Please try again in a minute.', 503: 'Tickfig is busy right now. Please try again in a minute.' };
     const err = new Error((data && data.error) || plain[res.status] || ('Something went wrong (' + res.status + ').')); err.status = res.status; throw err;
   }
   return data;

@@ -25,9 +25,9 @@ public class Mailer {
 
     public void sendSignInLink(String to, String link, String code) {
         String spaced = code.substring(0, 3) + " " + code.substring(3);
-        String text = "Your Tallyproof sign-in code is " + spaced + "\n\nType it on the page where you asked for it, or open this link instead:\n" + link
+        String text = "Your Tickfig sign-in code is " + spaced + "\n\nType it on the page where you asked for it, or open this link instead:\n" + link
                 + "\n\nThe code and the link work once and end in 15 minutes. If you didn't ask for them, you can ignore this email.";
-        send(to, "Your Tallyproof sign-in code: " + spaced, text,
+        send(to, "Your Tickfig sign-in code: " + spaced, text,
                 "SIGN-IN LINK for " + to + " (no mail server set, so it is shown here):\n  " + link + "\n  SIGN-IN CODE for " + to + ": " + code);
     }
 
@@ -36,8 +36,8 @@ public class Mailer {
      * signed-in app, never the report's sentences or numbers, so a forwarded email gives nothing away.
      */
     public void sendCheckReady(String to, String reportName, boolean ok, int matched, int wrong, int notChecked, String link) {
-        String subject = ok ? "Your Tallyproof check is ready: " + matched + " match, " + wrong + " wrong"
-                            : "Your Tallyproof check couldn't run";
+        String subject = ok ? "Your Tickfig check is ready: " + matched + " match, " + wrong + " wrong"
+                            : "Your Tickfig check couldn't run";
         String body = ok
                 ? "The check of " + reportName + " has finished.\n\n" + matched + " figures match the spreadsheets, " + wrong
                   + " are wrong and " + notChecked + " couldn't be checked.\n\nSee every figure (you'll need to be signed in):\n" + link
@@ -67,7 +67,7 @@ public class Mailer {
         try {
             var json = new com.fasterxml.jackson.databind.ObjectMapper();
             var body = json.createObjectNode();
-            body.putObject("sender").put("email", props.mailFrom()).put("name", props.mailFromName() == null || props.mailFromName().isBlank() ? "Tallyproof" : props.mailFromName());
+            body.putObject("sender").put("email", props.mailFrom()).put("name", props.mailFromName() == null || props.mailFromName().isBlank() ? "Tickfig" : props.mailFromName());
             body.putArray("to").addObject().put("email", to);
             body.put("subject", subject);
             body.put("textContent", text);

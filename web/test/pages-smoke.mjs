@@ -62,7 +62,7 @@ const { token: pt } = await api('/api/checks/' + id + '/proofs', { method: 'POST
 const check = await api('/api/checks/' + id);
 
 let d = await page('/index.html');
-ok(d.querySelector('#email') !== null && d.querySelector('#trysample').getAttribute('href') === '/app.html#sample' && d.querySelector('#codeform') !== null, 'home page draws the sample button, the email form and the code form');
+ok(d.querySelector('#email') !== null && d.querySelector('#trysample').getAttribute('href') === '/sample' && d.querySelector('#codeform') !== null, 'home page draws the sample button, the email form and the code form');
 d = await page('/app.html');
 ok(d.querySelectorAll('#checks li').length >= 1 && /\d+ of 10 checks/.test(d.querySelector('#usage').textContent), 'my checks list and usage draw');
 ok(d.querySelectorAll('#kpis .kpi').length === 4 && Number(d.querySelector('#k-figs').textContent) >= check.figures.length, 'the month totals draw at the top of the dashboard');
@@ -98,6 +98,7 @@ d = await page('/app.html#sample');
 ok(!d.querySelector('#demobar').classList.contains('hidden') && d.querySelectorAll('#figs .fig').length === 11, 'the sample check draws without an account (11 figures)');
 ok(d.querySelector('#signup') && !d.querySelector('#signup').classList.contains('hidden') && d.querySelector('#logout').classList.contains('hidden'), 'the sample offers "Check my own report" instead of Sign out');
 ok(/two digits look swapped/.test(d.querySelector('#pane').textContent) || /Likely cause/.test(d.querySelector('#pane').textContent), 'the sample opens on a wrong figure with its likely cause');
+{ const s2 = await page('/sample'); ok(!s2.querySelector('#demobar').classList.contains('hidden') && s2.querySelectorAll('#figs .fig').length === 11, 'the sample also opens at its own address, /sample'); }
 const unsure = d.querySelector('#figs .fig.NOT_CHECKED'); unsure.click(); await sleep(1500);
 const btns = [...d.querySelectorAll('#pane .nextsteps button')].map(b => b.textContent);
 ok(btns.includes('Pick the cells myself') && btns.includes('Not a figure to check'), "a can't-tell figure offers next steps");
@@ -105,7 +106,7 @@ ok(btns.includes('Pick the cells myself') && btns.includes('Not a figure to chec
 ok(/This is the sample/.test(d.querySelector('#pane').textContent), 'changes in the sample explain themselves instead of failing');
 cookie = saved;
 d = await page('/p/' + pt);
-ok(d.querySelector('#sig').textContent.startsWith('Signed by Tallyproof'), 'public proof page shows the signature check');
+ok(d.querySelector('#sig').textContent.startsWith('Signed by Tickfig'), 'public proof page shows the signature check');
 ok(d.querySelector('#waShare').getAttribute('href').startsWith('https://wa.me/?text='), 'the public proof page can be passed on by WhatsApp');
 ok(d.querySelectorAll('#figs .fig').length === check.figures.length, 'public proof page draws every figure');
 d = await page('/p/not-a-real-token');

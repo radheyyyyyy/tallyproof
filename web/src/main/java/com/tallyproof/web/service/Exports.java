@@ -78,7 +78,7 @@ public class Exports {
             Sheet sum = wb.createSheet("Summary");
             String[][] lines = {{"Report", j.reportName}, {"Checked", j.createdAt.toString()}, {"Match", String.valueOf(j.matched)},
                     {"Wrong", String.valueOf(j.wrong)}, {"Can't tell yet", String.valueOf(j.notChecked)},
-                    {"Report fingerprint (SHA-256)", j.reportSha256 == null ? "" : j.reportSha256}, {"Made by", "Tallyproof"}};
+                    {"Report fingerprint (SHA-256)", j.reportSha256 == null ? "" : j.reportSha256}, {"Made by", "Tickfig"}};
             for (int i = 0; i < lines.length; i++) {
                 Row x = sum.createRow(i);
                 Cell a = x.createCell(0, CellType.STRING); a.setCellValue(lines[i][0]); a.setCellStyle(head);

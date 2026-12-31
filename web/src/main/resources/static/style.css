@@ -1,4 +1,4 @@
-/* Tallyproof. "The auditor's sheet": paper, ink, tick marks and a red pencil. Light first, dark on request.
+/* Tickfig. "The auditor's sheet": paper, ink, tick marks and a red pencil. Light first, dark on request.
    Fonts: Fraunces (headlines, OFL) and IBM Plex Sans (text and figures, OFL), served from this site. See docs/DESIGN.md. */
 @font-face { font-family: "Fraunces"; font-weight: 400; font-display: swap; src: url(/fonts/fraunces-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url(/fonts/fraunces-latin-600-normal.woff2) format("woff2"); }

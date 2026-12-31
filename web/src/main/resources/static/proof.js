@@ -15,7 +15,7 @@ async function load() {
   const checked = c.matched + c.wrong, pct = checked ? Math.round(100 * c.matched / checked) : 0;
   $('ring').style.setProperty('--p', String(pct));
   $('ringnum').replaceChildren(String(c.matched) + '/' + String(checked), el('small', { text: 'match' }));
-  $('sig').replaceChildren(proof.signatureValid ? el('span', { class: 'okline', text: 'Signed by Tallyproof. The record has not been changed since the link was made.' }) : el('span', { class: 'badline', text: 'Warning: the signature does not match this record.' }));
+  $('sig').replaceChildren(proof.signatureValid ? el('span', { class: 'okline', text: 'Signed by Tickfig. The record has not been changed since the link was made.' }) : el('span', { class: 'badline', text: 'Warning: the signature does not match this record.' }));
   for (const f of rec.figures) {
     const d = el('div', { class: 'fig ' + f.verdict });
     d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }), f.recipeFixedByOwner ? el('span', { class: 'hint', text: '(recipe set by the owner)' }) : null));

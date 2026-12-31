@@ -46,6 +46,26 @@ public class Guard implements Filter {
         return r.getRemoteAddr();
     }
 
+    /**
+     * Where a page request at the old free address should go: only from a *.onrender.com host, only for GET and HEAD,
+     * and only when the base address is a different, https host of our own. Anything else stays where it is.
+     */
+    static String movedTo(HttpServletRequest req, String baseUrl) {
+        if (baseUrl == null || !("GET".equals(req.getMethod()) || "HEAD".equals(req.getMethod()))) return null;
+        String host = req.getHeader("Host");
+        if (host == null) return null;
+        host = host.toLowerCase(java.util.Locale.ROOT).replaceAll(":\\d+$", "");
+        if (!host.endsWith(".onrender.com")) return null;
+        java.net.URI b;
+        try { b = java.net.URI.create(baseUrl.trim()); } catch (IllegalArgumentException e) { return null; }
+        if (!"https".equals(b.getScheme()) || b.getHost() == null) return null;
+        String target = b.getHost().toLowerCase(java.util.Locale.ROOT);
+        if (target.equals(host) || target.endsWith(".onrender.com") || target.equals("localhost")) return null;
+        String path = req.getRequestURI(), query = req.getQueryString();
+        if (path == null || !path.startsWith("/") || path.startsWith("//")) path = "/";
+        return "https://" + b.getRawAuthority() + path + (query == null ? "" : "?" + query);
+    }
+
     public static String cookie(HttpServletRequest r) {
         if (r.getCookies() == null) return null;
         for (Cookie c : r.getCookies()) if (COOKIE.equals(c.getName())) return c.getValue();
@@ -65,7 +85,18 @@ public class Guard implements Filter {
         if (props.secureCookies()) res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
         String path = req.getRequestURI();
         // pages and scripts are checked with the server on every load, so a new version never meets an old page
-        if (!path.startsWith("/api/")) { if (!path.startsWith("/fonts/")) res.setHeader("Cache-Control", "no-cache"); chain.doFilter(q, s); return; }
+        if (!path.startsWith("/api/")) {
+            // once the site has its own domain, pages opened at the old onrender.com address move there, with the same path
+            // (proof links and sign-in links already sent keep working; the API is left alone so nothing half-done breaks)
+            String to = movedTo(req, props.baseUrl());
+            if (to != null) { res.setStatus(301); res.setHeader("Location", to); return; }
+            if (!path.startsWith("/fonts/")) res.setHeader("Cache-Control", "no-cache");
+            // private pages and proof links stay out of search results
+            if (path.startsWith("/p/") || path.equals("/app.html") || path.equals("/signin.html") || path.equals("/proof.html"))
+                res.setHeader("X-Robots-Tag", "noindex, nofollow");
+            chain.doFilter(q, s); return;
+        }
+        res.setHeader("X-Robots-Tag", "noindex");
         res.setHeader("Cache-Control", "no-store");
         if (path.equals("/api/health")) { res.setContentType("application/json"); res.getWriter().write("{\"ok\":true}"); return; }
         String ip = clientIp(req, props.behindProxy());

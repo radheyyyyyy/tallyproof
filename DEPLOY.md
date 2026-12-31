@@ -1,4 +1,4 @@
-# Put Tallyproof online for free
+# Put Tickfig online for free
 
 Everything here uses free plans. As of 31 Dec 2026, none of these providers' pages asked for a card for their free plan
 (Render's page doesn't mention one, Brevo's says none is needed; check each sign-up page yourself). You make each account

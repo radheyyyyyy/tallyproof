@@ -24,7 +24,7 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Build
-        run: mvn -B -q -DskipTests install
+        run: mvn -B -q install   # builds and runs the small Java tests (address move)
       - name: Phase 0 accuracy gate (tidy and reworded reports, AI recipes)
         run: |
           CLI=engine/target/tallyproof-engine-0.1.0-cli.jar

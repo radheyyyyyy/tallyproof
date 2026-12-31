@@ -1,4 +1,4 @@
-# Tallyproof design direction, second pass (31 Dec 2026, updated after Radhey's review)
+# Tickfig (formerly Tallyproof) design direction, second pass (31 Dec 2026, updated after Radhey's review)
 
 Made with Anthropic's frontend-design skill (anthropics/skills, skills/frontend-design) after studying 19 product
 sites in a browser: Linear, Stripe, Vercel, Raycast, Framer, Spline, Resend, Clerk, Supabase, Render, Ramp, Mercury,
@@ -106,3 +106,14 @@ handle first use, uploads, waiting, results and errors.
   month names ignored), even though their values changed.
 - **Biggest mistakes first:** each wrong figure carries `offBy`, how far it is from the sheets in percent; the list, the
   PDF and the first figure opened put the biggest first. The CSV and Excel files have an "Off by (%)" column.
+
+## Renamed to Tickfig, and search basics (Dec 31)
+
+- Everything people see says Tickfig: pages, emails, the PDF, downloads, the proof page. Code names stay `tallyproof`.
+- The traced "t" with the green cell still fits (t for Tickfig, the green cell for a ticked figure), so it stays.
+  New: `brand/og.png` (1200×630 share card) and `brand/icon-180.png` (phone home-screen icon).
+- Search: home page title, description, canonical link, Open Graph and Twitter card, SoftwareApplication structured
+  data; `/robots.txt` and `/sitemap.xml` built from the base address; the sample check at `/sample` is open to search;
+  `/app.html`, `/signin.html`, `/p/*` and the API send `X-Robots-Tag: noindex`.
+- Moving address: when `TALLYPROOF_BASE_URL` is an https domain of our own, GET and HEAD requests for pages at a
+  `*.onrender.com` host get a 301 to the same path there. The API is not moved. See DOMAIN.md for the steps.

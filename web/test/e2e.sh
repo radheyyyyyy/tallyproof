@@ -162,7 +162,7 @@ ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d '{"on":true}' $B/ap
 ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"on":true}' $B/api/checks/$d2/notify)" 404 "another person can't switch on someone else's email"
 ok "$(waitdone $J/c $d1) $(waitdone $J/c $d2)" "DONE DONE" "both checks finish"
 sleep 1
-ok "$(grep -ac "CHECK READY EMAIL for carol@example.com: Your Tallyproof check is ready" $LOG)" 2 "one ready email for each check that asked (both, even the one switched on while waiting)"
+ok "$(grep -ac "CHECK READY EMAIL for carol@example.com: Your Tickfig check is ready" $LOG)" 2 "one ready email for each check that asked (both, even the one switched on while waiting)"
 ok "$(grep -a -A1 "CHECK READY EMAIL for carol@example.com" $LOG | grep -c "/app.html#$d1")" 1 "the email links to the check inside the signed-in app"
 ok "$($C -b $J/c $B/api/checks/$d1 | python3 -c 'import json,sys; d=json.load(sys.stdin); print("progress" in d, "notifiedAt" in d)')" "False True" "a finished check has no progress and records that the email went"
 ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d '{"on":true}' $B/api/checks/$d1/notify)" 409 "a finished check can't ask for an email"
@@ -283,6 +283,16 @@ sed 's/1,240/1,315/; s/658 new/702 new/' $J/extra.txt > $J/next.txt
 g2=$($C -b $J/b $H -F report=@$J/next.txt -F previous=$g1 $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
 ok "$(waitdone $J/b $g2)" DONE "next month's report runs with the same spreadsheets"
 ok "$($C -b $J/b $B/api/checks/$g2 | python3 -c 'import json,sys; d=json.load(sys.stdin); fs=d["figures"]; a=[f for f in fs if f["figure"]=="702"][0]; b=[f for f in fs if f["figure"]=="1,315"][0]; print(d.get("reused"), a.get("reused"), a["recipe"]["op"], b.get("setAside"), d["notChecked"], any("checked your way" in e["what"] for e in d["history"]))')" "2 True max True 0 True" "the hand-set figure and the set-aside one keep their settings, though their numbers changed"
+
+# the new name and the search basics
+$C $B/ > $J/home.html
+ok "$(python3 -c 'import sys; h=open("'$J'/home.html").read(); print("<title>Tickfig:" in h, "__BASE__" not in h, "rel=\"canonical\" href=\"http://localhost:8080/\"" in h, "application/ld+json" in h, "og:image" in h, "Tallyproof" not in h)')" "True True True True True True" "the home page is named Tickfig and carries its own address, share card and structured data"
+ok "$($C $B/robots.txt | grep -c -E '^(Disallow: /p/|Disallow: /api/|Disallow: /app.html|Sitemap: http://localhost:8080/sitemap.xml)$')" 4 "robots.txt keeps private pages out and points to the sitemap"
+ok "$($C $B/sitemap.xml | python3 -c 'import sys,xml.dom.minidom as m; d=m.parseString(sys.stdin.read()); print([e.firstChild.data for e in d.getElementsByTagName("loc")])')" "['http://localhost:8080/', 'http://localhost:8080/sample']" "the sitemap lists the home page and the sample"
+ok "$(code $B/sample) $($C $B/sample | grep -c -E 'content="index, follow"|rel="canonical" href="http://localhost:8080/sample"|<title>Sample check')" "200 3" "the sample check has its own address that search engines may show"
+ok "$($C -D - -o /dev/null $B/p/abc | grep -ci '^x-robots-tag: noindex') $($C -D - -o /dev/null $B/app.html | grep -ci '^x-robots-tag: noindex') $($C -D - -o /dev/null $B/ | grep -ci '^x-robots-tag')" "1 1 0" "proof links and the signed-in app are kept out of search; the home page isn't"
+ok "$(code -H 'Host: tallyproof-f3kk.onrender.com' $B/p/abc)" 200 "with no domain of its own yet, the old address stays where it is"
+ok "$(code $B/brand/og.png) $(code $B/brand/icon-180.png)" "200 200" "the share picture and the phone icon are there"
 
 # free tier: 10 a month
 for i in $(seq 3 10); do

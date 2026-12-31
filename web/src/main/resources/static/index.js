@@ -17,7 +17,7 @@ $('form').addEventListener('submit', async (e) => {
   $('go').disabled = true;
   try {
     await ask($('email').value.trim());
-    if (location.hostname === 'localhost') msg.textContent = 'Running on your own laptop with no mail server? The code is printed in the window where Tallyproof runs.';
+    if (location.hostname === 'localhost') msg.textContent = 'Running on your own laptop with no mail server? The code is printed in the window where Tickfig runs.';
   } catch (err) { msg.className = 'msg error'; msg.textContent = err.message; }
   finally { $('go').disabled = false; }
 });

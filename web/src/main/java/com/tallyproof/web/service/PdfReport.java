@@ -51,7 +51,7 @@ public class PdfReport {
 
     public static byte[] make(CheckJob j, JsonNode figures) throws IOException {
         String when = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm 'UTC'").format(j.createdAt.atOffset(ZoneOffset.UTC));
-        PdfReport p = new PdfReport("Tallyproof check of " + j.reportName + ", " + when);
+        PdfReport p = new PdfReport("Tickfig check of " + j.reportName + ", " + when);
         try {
             p.build(j, figures, when);
             ByteArrayOutputStream out = new ByteArrayOutputStream();

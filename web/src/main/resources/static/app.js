@@ -2,7 +2,7 @@
 let current = null, poll = null, listPoll = null, tick = null;
 let check = null, selected = null, figFilter = 'all', listFilter = 'all', paneTab = 'result';
 let tablesCache = {}, rowsCache = {}, picked = [], openEditor = false;
-const isDemo = () => location.hash === '#sample';
+const isDemo = () => location.pathname === '/sample' || location.hash === '#sample';
 
 const STAGE_NAMES = [['wait', 'Waiting in line'], ['read', 'Reading your files'], ['find', 'Finding where each number comes from'], ['check', 'Checking each figure']];
 const VERDICT_APP = { MATCHED: 'Matches', WRONG: 'Wrong', NOT_CHECKED: "Can't tell yet" };
@@ -306,7 +306,7 @@ function verdictLine(f) {
   if (f.setAside) return el('p', { class: 'say na' }, 'You set this number aside: it isn\'t a figure to check, so it isn\'t counted.');
   if (f.verdict === 'WRONG') return el('p', { class: 'say bad' }, 'The report says ', el('b', { text: f.figure }), f.sourceValue ? ', but the sheets give ' : '.', f.sourceValue ? el('b', { text: inStyle(f, f.sourceValue) }) : '', f.sourceValue ? '.' : '');
   if (f.verdict === 'MATCHED') return el('p', { class: 'say ok' }, 'The sheets give ', el('b', { text: inStyle(f, f.sourceValue) }), ', which agrees with ', el('b', { text: f.figure }), '.');
-  return el('p', { class: 'say na' }, 'Tallyproof can\'t tell yet where this number comes from' + (f.note ? ' (' + f.note + ')' : '') + '.');
+  return el('p', { class: 'say na' }, 'Tickfig can\'t tell yet where this number comes from' + (f.note ? ' (' + f.note + ')' : '') + '.');
 }
 
 function toast(where, text, error) { const m = el('p', { class: 'msg' + (error ? ' error' : ''), text }); where.append(m); setTimeout(() => m.remove(), 6000); return m; }
@@ -331,7 +331,7 @@ function reviewBox(f) {
   return box;
 }
 
-// what to do with a figure Tallyproof can't tell about: confirm a guess, pick the cells, or set it aside
+// what to do with a figure Tickfig can't tell about: confirm a guess, pick the cells, or set it aside
 function nextSteps(f, tbl) {
   const box = el('div', { class: 'nextsteps' });
   const fail = (e) => toast(box, e.message, !e.demo);
@@ -413,7 +413,7 @@ async function drawPane() {
   const H = bodies.how;
   H.append(recipeSteps(f.recipe, tbl));
   if (f.verdict === 'MATCHED' && f.sourceValue) H.append(el('p', { class: 'hint', text: 'Exact value in the sheets: ' + f.sourceValue }));
-  const ed = el('details', { class: 'editbox' }, el('summary', { text: f.recipe ? 'Change how it\'s worked out' : 'Tell Tallyproof where this number comes from' }));
+  const ed = el('details', { class: 'editbox' }, el('summary', { text: f.recipe ? 'Change how it\'s worked out' : 'Tell Tickfig where this number comes from' }));
   if (openEditor) { ed.open = true; openEditor = false; }
   H.append(ed);
 
@@ -422,7 +422,7 @@ async function drawPane() {
   if (!check.filesKept) {
     rowsBox.append(el('p', { class: 'hint', text: 'Your files were deleted, so only the cells listed here are left.' }));
     for (const c of (f.cells || [])) rowsBox.append(el('div', { class: 'detail mono', text: c }));
-  } else if (!f.recipe) rowsBox.append(el('p', { class: 'hint', text: 'No rows yet, because Tallyproof doesn\'t know where this number comes from. Use "What to do" to pick the cells.' }));
+  } else if (!f.recipe) rowsBox.append(el('p', { class: 'hint', text: 'No rows yet, because Tickfig doesn\'t know where this number comes from. Use "What to do" to pick the cells.' }));
   else {
     rowsBox.append(el('p', { class: 'hint' }, el('span', { class: 'spinner' }), 'Opening the rows…'));
     const key = id + ':' + n + ':' + JSON.stringify(f.recipe);

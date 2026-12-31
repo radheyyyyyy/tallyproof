@@ -15,7 +15,7 @@ import java.util.*;
 
 public class Main {
     static final String HELP = """
-Tallyproof checking engine (Phase 0)
+Tickfig checking engine (Phase 0)
 
   java -jar tallyproof.jar check <report> <sheet> [<sheet>...] [--writer rules|llm|file:<recipes.json>] [--json <out.json>]
         Check one report (.txt .md .docx .pdf) against spreadsheets (.xlsx .csv).
@@ -26,7 +26,7 @@ Tallyproof checking engine (Phase 0)
   java -jar tallyproof.jar test <testDir> [--writer rules|llm|files:<folder of caseNN.json>]
         Run the pass-or-stop test and print the score.
   java -jar tallyproof.jar verify <proof.json> [--key <server public key, base64>]
-        Check the signature on a downloaded Tallyproof proof.
+        Check the signature on a downloaded Tickfig proof.
   java -jar tallyproof.jar packs <testDir> <outFolder>
         Write one prompt file per test case, for an AI that you run some other way.
 """;

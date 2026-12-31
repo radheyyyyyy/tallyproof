@@ -1,6 +1,11 @@
-# Tallyproof checking engine (Phase 0)
+# Tickfig (code name tallyproof)
 
-Tallyproof checks the figures in a report (PDF, Word or text) against the spreadsheet they came from (Excel or CSV).
+Tickfig checks the figures in a report (PDF, Word or text) against the spreadsheet they came from (Excel or CSV).
+
+Renamed from Tallyproof to Tickfig on 31 Dec 2026, because the Tallyproof name was taken. Code names (Java packages, the
+`tallyproof` repository, `TALLYPROOF_*` settings, the `X-Tallyproof` header) stay as they are; only what people see changed.
+To move to your own domain, see [DOMAIN.md](DOMAIN.md).
+
 An AI only finds each figure and writes a small **recipe** (which cells, which calculation). Plain Java code runs the
 recipe on the real cells with exact decimals (DuckDB), then marks each figure **MATCHED**, **WRONG** (with the number the
 source gives) or **NOT CHECKED**. When a figure is wrong, the code tries nearby recipes by itself (another quarter,

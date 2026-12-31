@@ -71,7 +71,7 @@ public class Api {
         if (!limiter.allow("code-ip:" + req.getAttribute("tp.ip"), 20, 600_000) || !limiter.allow("code-mail:" + email, 10, 600_000))
             return err(HttpStatus.TOO_MANY_REQUESTS, "Too many tries. Please wait 10 minutes, or use the link in the email.");
         Optional<String> sid = auth.useCode(email, body.get("code"));
-        if (sid.isEmpty()) return err(HttpStatus.BAD_REQUEST, "That code didn't work. Check the newest email from Tallyproof, or ask for a new code.");
+        if (sid.isEmpty()) return err(HttpStatus.BAD_REQUEST, "That code didn't work. Check the newest email from Tickfig, or ask for a new code.");
         ResponseCookie c = ResponseCookie.from(Guard.COOKIE, sid.get()).httpOnly(true).secure(props.secureCookies())
                 .sameSite("Lax").path("/").maxAge(AuthService.SESSION_LIFE).build();
         res.addHeader(HttpHeaders.SET_COOKIE, c.toString());
