@@ -396,6 +396,13 @@ async function drawPane() {
     R.append(el('div', { class: 'fixbox' }, el('div', { class: 'fieldlabel', text: 'Suggested fix, using the number the sheets give' }), el('p', { class: 'fixed', text: fixText })));
     actions.append(btn);
   }
+  // the closer-match rule found a wider reading: one press makes it this figure's working-out
+  if (f.widerRecipe && f.verdict === 'WRONG') {
+    actions.append(el('button', { type: 'button', class: 'quiet small', text: 'Use the wider reading', title: f.widerWords || '', onclick: async (e) => {
+      e.target.disabled = true;
+      try { await capi('/api/checks/' + check.id + '/figures/' + f.n + '/fix', { method: 'POST', json: { recipe: f.widerRecipe } }); await openCheck(check.id, true); }
+      catch (err) { e.target.disabled = false; toast(R, err.message, true); } } }));
+  }
   const needs = (check.figures || []).filter(x => x.verdict !== 'MATCHED' && !x.setAside && x.n !== f.n);
   if (needs.length) actions.append(el('button', { type: 'button', class: 'quiet small', text: 'Next figure to look at', onclick: () => { const order = visibleFigs().map(x => x.n); const after = needs.find(x => order.indexOf(x.n) > order.indexOf(f.n)) || needs[0]; pick(after.n); } }));
   if (actions.children.length) R.append(actions);

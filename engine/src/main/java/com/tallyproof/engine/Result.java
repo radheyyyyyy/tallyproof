@@ -18,4 +18,7 @@ public class Result {
     public List<String> cells = new ArrayList<>();
     public String cause;          // for a wrong figure: the likely reason, in plain words
     public String suggestion;     // for a wrong figure: the number the sheets give, written like the figure
+    /** for a wrong figure whose filter looks too narrow: what the sheets give without it, and that working-out */
+    public BigDecimal wider;
+    public JsonNode widerRecipe;
 }

@@ -94,7 +94,45 @@ public class Checker {
         r.note = near == null ? null : "the written number matches if " + near.what();
         r.cause = near != null ? near.why() : Causes.arithmetic(r.figure, r.computed, r.recipe);
         r.suggestion = Corrector.suggest(r.figure, r.computed, r.recipe);
+        if (near == null) wider(r);
     }
+
+    /**
+     * The closer-match rule. When the AI adds a filter the report didn't mean ("Search spend", read as Search in Q2 only),
+     * the sheets' number is far from the figure and the fix would be wrong too. If dropping one filter lands within 3% of
+     * the figure, and at least four times closer than before, that wider reading is the likely meaning: the cause says so,
+     * and the fix uses the wider number. The verdict stays wrong, because even then the figure doesn't agree.
+     */
+    private void wider(Result r) {
+        BigDecimal stated = r.figure.value.abs();
+        if (stated.signum() == 0 || r.computed == null) return;
+        BigDecimal gapNow = r.computed.abs().subtract(stated).abs().divide(stated, java.math.MathContext.DECIMAL64);
+        List<Variant> vs = new ArrayList<>();
+        variants(r.recipe, r.recipe, vs);
+        Variant best = null; BigDecimal bestX = null, bestGap = null;
+        for (Variant v : vs) {
+            if (!v.what().startsWith("the filter on ")) continue;
+            try {
+                BigDecimal x = new RecipeRunner(store).run(v.recipe());
+                BigDecimal gap = x.abs().subtract(stated).abs().divide(stated, java.math.MathContext.DECIMAL64);
+                if (gap.compareTo(WIDER_CLOSE) <= 0 && gap.multiply(BigDecimal.valueOf(4)).compareTo(gapNow) < 0 && (bestGap == null || gap.compareTo(bestGap) < 0)) {
+                    best = v; bestX = x; bestGap = gap;
+                }
+            } catch (RecipeError ignored) { }
+        }
+        if (best == null) return;
+        r.wider = bestX; r.widerRecipe = best.recipe();
+        String[] d = dropInfo.get(best.recipe());
+        String fix = Corrector.suggest(r.figure, bestX, best.recipe());
+        r.cause = (d == null ? "the figure seems to cover more rows than the working-out uses"
+                             : "the figure seems to be for every " + d[0] + ", not only " + d[0] + " " + d[1])
+                + ". Counted that way the sheets give " + fix + ", so it is still a little off";
+        r.suggestion = Corrector.suggest(r.figure, bestX, best.recipe());
+    }
+
+    private static final BigDecimal WIDER_CLOSE = new BigDecimal("0.03");
+    /** for a variant made by dropping a filter: the column's name and the value that was filtered on */
+    private final Map<JsonNode, String[]> dropInfo = new IdentityHashMap<>();
 
     public static boolean isChange(JsonNode recipe) {
         String op = recipe.path("op").asText();
@@ -174,7 +212,9 @@ public class Checker {
                     }
                     ObjectNode drop = node.deepCopy();
                     ((ObjectNode) drop.get("where")).remove(key);
-                    out.add(new Variant(replace(root, node, drop), "the filter on " + key + " is dropped",
+                    JsonNode dropped = replace(root, node, drop);
+                    dropInfo.put(dropped, new String[]{header(t, key), w.get(key).asText()});
+                    out.add(new Variant(dropped, "the filter on " + key + " is dropped",
                             "the number fits every row, not only " + header(t, key) + " " + w.get(key).asText() + ", so a filter was likely missed"));
                 }
             }

@@ -178,6 +178,28 @@ public class SelfTest {
         }
         CheckServiceLikeCleanup.delete(tdir);
 
+        // ---- the closer-match rule: a filter the report didn't mean (found on a live check: Search spend read as Q2 only)
+        {
+            Path wd = Files.createTempDirectory("tp-wider");
+            com.tallyproof.io.SheetStore sw = new com.tallyproof.io.SheetStore();
+            Path wc = wd.resolve("campaigns.csv");
+            Files.writeString(wc, "Channel,Quarter,Spend\nSearch,Q1,12439.5\nSearch,Q2,13980.5\nEmail,Q1,4100\nEmail,Q2,5000\n");
+            sw.load(wc);
+            Report wr = new Report("r", "Search spend was $26.5k.");
+            List<Result> ws = new Checker(sw).check(wr, List.of(new Planned(0, "$26.5k", "x",
+                    RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"campaigns\",\"column\":\"spend\",\"where\":{\"channel\":\"Search\",\"quarter\":\"Q2\"}}"), null)));
+            Result w0 = ws.stream().filter(x -> "$26.5k".equals(x.figure.text)).findFirst().orElseThrow();
+            ok(w0.verdict == Result.Verdict.WRONG, "closer match: still wrong (26,420 is not 26.5k)");
+            ok(w0.wider != null && w0.wider.compareTo(new BigDecimal("26420")) == 0 && !w0.widerRecipe.path("where").has("quarter"), "closer match: the wider reading without the quarter filter is found");
+            ok(String.valueOf(w0.cause).contains("every Quarter, not only Quarter Q2") && "$26.4k".equals(w0.suggestion), "closer match: the cause names the filter and the fix uses the wider number (" + w0.cause + " / " + w0.suggestion + ")");
+            Report far = new Report("r", "Search spend was $40k.");
+            Result f0 = new Checker(sw).check(far, List.of(new Planned(0, "$40k", "x",
+                    RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"campaigns\",\"column\":\"spend\",\"where\":{\"channel\":\"Search\",\"quarter\":\"Q2\"}}"), null)))
+                    .stream().filter(x -> "$40k".equals(x.figure.text)).findFirst().orElseThrow();
+            ok(f0.wider == null, "closer match: not offered when the wider number isn't close either");
+            CheckServiceLikeCleanup.delete(wd);
+        }
+
         // ---- Markdown reports read as people read them (found checking a .md report on the live site)
         {
             String plain = com.tallyproof.io.Markdown.toPlain("# Q2 review\n\n- Search spend was **$26.5k**.\n- Net result was $10,520.\n\n| Channel | Spend |\n|---|---|\n| Search | $26.4k |\n");

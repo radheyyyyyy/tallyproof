@@ -684,6 +684,7 @@ public class CheckService {
             if (x.label != null) o.put("label", x.label);
             if (x.recipe != null) { o.set("recipe", x.recipe); o.put("recipeWords", RecipeWords.say(x.recipe)); }
             if (x.cause != null) o.put("cause", x.cause);
+            if (x.wider != null && x.widerRecipe != null) { o.put("widerValue", show(x.wider)); o.set("widerRecipe", x.widerRecipe); o.put("widerWords", RecipeWords.say(x.widerRecipe)); }
             BigDecimal off = offBy(x);
             if (off != null) o.put("offBy", off.doubleValue());
             if (x.suggestion != null) {
