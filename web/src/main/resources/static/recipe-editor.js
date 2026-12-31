@@ -204,7 +204,9 @@ function rowsView(parts, tables) {
     const tbl = el('table', { class: 'rows' });
     const tr = el('tr'); p.headers.forEach((h, i) => tr.append(el('th', { class: i === used ? 'used' : null, text: h }))); tbl.append(el('thead', {}, tr));
     const tb = el('tbody');
-    for (const r of p.rows) { const row = el('tr'); r.forEach((v, i) => row.append(el('td', { class: i === used ? 'used' : null, text: v }))); tb.append(row); }
+    // plain numbers get thousands separators, every digit kept
+    const show = v => /^-?\d+(\.\d+)?$/.test(v) ? Number(v).toLocaleString('en-US', { maximumFractionDigits: 10 }) : v;
+    for (const r of p.rows) { const row = el('tr'); r.forEach((v, i) => row.append(el('td', { class: i === used ? 'used' : null, text: show(v) }))); tb.append(row); }
     tbl.append(tb);
     wrap.append(el('div', { class: 'tablewrap' }, tbl));
     if (p.total > p.rows.length) wrap.append(el('p', { class: 'hint', text: 'Showing the first ' + p.rows.length + ' of ' + p.total + ' rows.' }));

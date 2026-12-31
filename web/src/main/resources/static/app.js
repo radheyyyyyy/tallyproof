@@ -198,8 +198,11 @@ async function drawPane() {
   const sent = el('div', { class: 'quote ' + f.verdict }); sent.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end)); pane.append(sent);
 
   let tbl = null;
+  const wait = el('p', { class: 'hint' }, el('span', { class: 'spinner' }), 'Opening your spreadsheets…');
+  if (check.filesKept) pane.append(wait);
   try { tbl = await tables(); } catch (e) { tbl = null; }
   if (stale()) return;
+  wait.remove();
 
   pane.append(el('h3', { class: 'panehead', text: 'How it was checked' }), recipeSteps(f.recipe, tbl));
   if (f.verdict === 'MATCHED' && f.sourceValue) pane.append(el('p', { class: 'hint', text: 'Exact value in the sheets: ' + f.sourceValue }));
