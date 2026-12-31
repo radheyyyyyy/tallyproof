@@ -12,20 +12,21 @@
   --tick: #0e9f6e; --tick-wash: #e4f5ee; --pencil: #d92d3a; --pencil-wash: #fbe9ea; --unsure: #7b8a9e; --unsure-wash: #eef1f5;
   --seal: #14325e; --focus: #2b6cff;
   /* colours the 3D scene reads */
-  --paper-3d: #ffffff; --band-3d: #dfe6ee; --cell-3d: #eef2f6; --trace-3d: #cfe0ff; --seal-3d: #14325e; --seal-ring-3d: #c9d6e8;
+  --paper-3d: #ffffff; --band-3d: #dfe6ee; --cell-3d: #eef2f6; --trace-3d: #cfe0ff; --seal-3d: #14325e; --seal-ring-3d: #c9d6e8; --trace-line: #2b6cff;
   --ok: var(--tick); --bad: var(--pencil);
   --display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --text: "Plex", "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
-:root[data-font="mona"] { --display: "Mona Sans", -apple-system, "Segoe UI", sans-serif; --text: "Mona Sans", -apple-system, "Segoe UI", sans-serif; }
-:root[data-font="mona"] h1, :root[data-font="mona"] h3 { font-weight: 700; letter-spacing: -.035em; }
+:root:not([data-font="serif"]) { --display: "Mona Sans", -apple-system, "Segoe UI", sans-serif; --text: "Mona Sans", -apple-system, "Segoe UI", sans-serif; }
+:root:not([data-font="serif"]) h1, :root:not([data-font="serif"]) h3 { font-weight: 700; letter-spacing: -.035em; }
+:root:not([data-font="serif"]) .page p, :root:not([data-font="serif"]) .fig .sentence, :root:not([data-font="serif"]) .trace .what { font-family: "Fraunces", Georgia, serif; }
 :root[data-theme="dark"] {
   --mist: #0a1422; --paper: #0f1c2e; --ink: #eaf0f7; --slate: #a3b3c7; --quiet: #73859c; --rule: #22344b; --rule-soft: #1a2a40;
   --tick: #34c38f; --tick-wash: rgba(52,195,143,.14); --pencil: #ff5c66; --pencil-wash: rgba(255,92,102,.14); --unsure: #8ea0b6; --unsure-wash: rgba(255,255,255,.06);
   --seal: #c9d6e8; --focus: #7aa2ff;
-  --paper-3d: #1a2a40; --band-3d: #24385a; --cell-3d: #22354f; --trace-3d: #2e4e80; --seal-3d: #c9d6e8; --seal-ring-3d: #5c7aa3;
+  --paper-3d: #1a2a40; --band-3d: #24385a; --cell-3d: #3a5170; --trace-3d: #2e4e80; --seal-3d: #c9d6e8; --seal-ring-3d: #5c7aa3; --trace-line: #7aa2ff;
   color-scheme: dark;
 }
 

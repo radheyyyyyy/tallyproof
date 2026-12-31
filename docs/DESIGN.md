@@ -1,25 +1,33 @@
-# Tallyproof design direction (Dec 2026)
+# Tallyproof design direction, second pass (31 Dec 2026)
 
-Looked at: Linear, Vercel, Raycast, GitHub, Render, and 2026 landing-page trend roundups (saasframe, webflow).
-What the best product sites share right now: dark-first with a real light mode, near-black (not pure black)
-backgrounds, hairline borders instead of shadows, one bright accent used rarely, huge tight headlines, mono type
-for labels and numbers, pill buttons, bento grids, a real product preview in the first screen, and small motion
-that shows what the product does (not decoration).
+Made with Anthropic's frontend-design skill (anthropics/skills, skills/frontend-design) after studying 19 product
+sites in a browser: Linear, Stripe, Vercel, Raycast, Framer, Spline, Resend, Clerk, Supabase, Render, Ramp, Mercury,
+DataSnipper, GitHub, Arc, Attio, Cursor, PostHog, Pitch.
 
-**Idea:** "receipts for your numbers". The page itself looks like a report being checked: figures get a green tick
-or a red strike, and the proof gets a signed stamp.
+What the best of them share: lots of space, one hero object that does the talking (Stripe's ribbon, Render's 3D
+landscape, Mercury's scene), a quiet nav with one clear action, and finance products (Stripe, Ramp, Mercury, Clerk)
+mostly on light backgrounds, which reads as trustworthy.
 
-- **Colour:** near-black `#08090a`, surfaces `#0f1012` / `#16171a`, hairlines at 8% white. One accent: electric lime
-  `#c6f34f` (the "proven" colour), with a soft violet glow `#8b7cff` behind the hero. Matches mint `#4ade80`,
-  wrong coral `#ff6b5e`, couldn't check grey. Light mode: warm off-white `#fafaf9`, the same accent as a fill.
-  Follows the device setting, with a toggle in the header.
-- **Type:** Inter / Geist if installed, else the system font; headlines 56 to 76px, weight 650, letter spacing
-  -0.045em. Mono (Geist Mono / JetBrains Mono / system mono) for eyebrows, figures, hashes and commands.
-- **Layout:** sticky blurred top bar; hero with an inline email form and a live-looking check card; bento grid of 6
-  features; 3 numbered steps; one closing call to action. App: stat cards, drop zones for files, figure cards
-  sorted wrong first. Proof page: a big verdict with a match ring and a signed stamp.
-- **Shape:** 14px cards, 999px pills, 10px inputs, 1px borders, no drop shadows in dark mode.
-- **Motion:** content rises in on load (staggered), a scan line passes over the hero card, buttons lift 1px on
-  hover. All motion stops when the device asks for reduced motion.
-- **Rules kept:** no outside fonts, scripts or images (the security policy allows only this site's own files), no
-  inline styles or scripts, all text added as text (never HTML), works without the AI.
+The first pass was dark with a neon-lime accent, mono labels and ALL-CAPS eyebrows: the skill names exactly these as
+the commonest "generated" look, so this pass starts from the subject instead.
+
+**Subject:** checking the figures in a report against the spreadsheet. **Audience:** analysts, finance teams,
+consultants who send numbers to other people. **Job:** catch wrong figures before the reader does, then prove it.
+
+**Idea: the auditor's sheet.** Auditors mark up a report with tick marks in the margin and a red pencil. The page
+uses that vernacular: paper, ink, ticks, crosses, a red margin line, a stamped seal.
+
+- **Colour:** mist `#F4F7FA` page, paper `#FFFFFF`, ink navy `#0B1F3A`, slate `#4A5B72`, tick green `#0E9F6E`,
+  pencil red `#D92D3A`, seal navy `#14325E`. Green and red only ever mean "agrees" and "doesn't". Dark mode: navy
+  night `#0A1422`, same meanings.
+- **Type:** Fraunces (a soft serif, headlines and the sample report text) and IBM Plex Sans (interface and figures,
+  tabular numbers). Option: Mona Sans (GitHub's font) throughout, previewable with `?font=mona`. All open licence,
+  served from this site.
+- **Layout:** left-aligned. First screen: the headline is the product's own example ("Your report says 46.1%. The
+  spreadsheet says 41.8%.") beside a 3D ledger. Then one marked-up report page with a legend, a four-step trace of
+  who does the maths, the proof card, privacy, and a dark closing block.
+- **The one bold thing:** a 3D sheet of cells traced one by one (each lifts, gets a tick or a red cross) under a
+  turning proof seal. three.js, bundled and minified, loaded after the page has drawn, paused when off screen, still
+  when the device asks for less motion, and a flat picture when there's no WebGL.
+- **Kept out on purpose:** mono labels, ALL-CAPS eyebrows, middle-dot strings, arrows on buttons, gradient washes,
+  identical card grids, fade-up on every section (one entrance in the first screen only).

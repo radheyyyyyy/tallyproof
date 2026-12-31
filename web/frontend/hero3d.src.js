@@ -1,170 +1,163 @@
-// The 3D ledger in the landing page's first screen. A sheet of cells is traced one by one: each cell lifts,
-// gets an auditor's tick (or a red cross), and a proof seal turns above it. Built with three.js, bundled and
-// minified into static/hero3d.js by web/frontend/build.sh. Stays still for reduced motion; falls back to an image.
+// The 3D scene in the landing page's first screen: "a figure, traced to its cells".
+// A glass card holds a figure from a report. A line draws itself from the card down into a field of glossy cells,
+// the cells it came from light up, and the card turns to what the sheet really says. Then it settles and repeats.
+// Built with three.js (MIT) following the Three.js Skills guides (materials, lighting, performance), bundled and
+// minified into static/hero3d.js by web/frontend/build.sh. Still frame for reduced motion; picture if no WebGL.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Group, BoxGeometry, MeshStandardMaterial, InstancedMesh, Object3D, Color,
-  HemisphereLight, DirectionalLight, Shape, ExtrudeGeometry, Mesh, LatheGeometry, Vector2, PlaneGeometry,
-  MeshBasicMaterial, CanvasTexture, SRGBColorSpace, CylinderGeometry
+  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, InstancedMesh, Object3D, Color, PMREMGenerator,
+  MeshPhysicalMaterial, MeshBasicMaterial, PlaneGeometry, CanvasTexture, SRGBColorSpace, NeutralToneMapping,
+  CatmullRomCurve3, TubeGeometry, Vector3, DirectionalLight, AmbientLight
 } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const host = document.getElementById('hero3d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const span = (t, a, b) => ease((t - a) / (b - a));
 
 function start() {
   let renderer;
   try { renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); }
-  catch (e) { return; }                         // no WebGL: the picture underneath stays
+  catch (e) { return; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = NeutralToneMapping;
   host.appendChild(renderer.domElement);
-  host.classList.add('live');
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(0, 0.6, 15.5);
+  const pmrem = new PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  scene.add(new AmbientLight(0xffffff, 0.35));
+  const key = new DirectionalLight(0xffffff, 1.4); key.position.set(-3, 6, 5); scene.add(key);
 
-  scene.add(new HemisphereLight(0xffffff, 0x8899aa, 1.6));
-  const sun = new DirectionalLight(0xffffff, 2.2); sun.position.set(-4, 7, 9); scene.add(sun);
-  const rim = new DirectionalLight(0xbfd4ff, 0.9); rim.position.set(6, -2, 4); scene.add(rim);
-
+  const camera = new PerspectiveCamera(30, 1, 0.1, 100);
+  camera.position.set(0, 3.2, 13);
+  camera.lookAt(0, -0.2, 0);
   const world = new Group(); scene.add(world);
-  const sheet = new Group(); world.add(sheet);
-  sheet.rotation.set(-0.62, 0.42, 0.12);
 
-  const COLS = 9, ROWS = 7, CW = 0.78, CH = 0.56, GAP = 0.1;
-  const W = COLS * (CW + GAP) + 0.5, H = ROWS * (CH + GAP) + 0.9;
+  // the field of cells: one instanced mesh, one draw call
+  const COLS = 7, ROWS = 5, S = 0.86, GAP = 0.16, P = S + GAP;
+  const field = new Group(); world.add(field);
+  field.position.set(0, -1.55, 0);
+  field.rotation.set(-1.02, 0, -0.5);
+  const cellMat = new MeshPhysicalMaterial({ roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18 });
+  const cells = new InstancedMesh(new RoundedBoxGeometry(S, S, 0.34, 4, 0.12), cellMat, COLS * ROWS);
+  field.add(cells);
+  const at = [];
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) at.push(new Vector3((c - (COLS - 1) / 2) * P, ((ROWS - 1) / 2 - r) * P, 0));
+  const SOURCES = [1 * COLS + 4, 3 * COLS + 2];          // the two cells the figure came from
+  const dummy = new Object3D(), tint = new Color(), base = new Color(), glow = new Color();
 
-  // the paper
-  const paperMat = new MeshStandardMaterial({ roughness: 0.9, metalness: 0 });
-  const paper = new Mesh(new BoxGeometry(W, H, 0.09), paperMat);
-  sheet.add(paper);
-  // header band (the column titles of a sheet)
-  const bandMat = new MeshStandardMaterial({ roughness: 0.8 });
-  const band = new Mesh(new BoxGeometry(W - 0.5, 0.36, 0.03), bandMat);
-  band.position.set(0, H / 2 - 0.42, 0.06); sheet.add(band);
+  // the glass card with the figure on it
+  const card = new Group(); world.add(card);
+  card.position.set(0.15, 1.55, 1.4);
+  const glass = new Mesh(new RoundedBoxGeometry(3.7, 2.05, 0.16, 5, 0.18), new MeshPhysicalMaterial({
+    roughness: 0.12, transmission: 1, thickness: 0.6, ior: 1.45, clearcoat: 1, clearcoatRoughness: 0.08
+  }));
+  card.add(glass);
+  const cvs = document.createElement('canvas'); cvs.width = 740; cvs.height = 410;
+  const tex = new CanvasTexture(cvs); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+  const face = new Mesh(new PlaneGeometry(3.7, 2.05), new MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
+  face.position.z = 0.09; card.add(face);
 
-  // the cells
-  const cellGeo = new BoxGeometry(CW, CH, 0.07);
-  const cellMat = new MeshStandardMaterial({ roughness: 0.55, metalness: 0.02 });
-  const cells = new InstancedMesh(cellGeo, cellMat, COLS * ROWS);
-  sheet.add(cells);
-  const dummy = new Object3D();
-  const base = [], lift = new Float32Array(COLS * ROWS), state = new Int8Array(COLS * ROWS), tintAt = new Float32Array(COLS * ROWS);
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-    const i = r * COLS + c;
-    base[i] = new Vector2(-W / 2 + 0.25 + CW / 2 + c * (CW + GAP), H / 2 - 0.85 - CH / 2 - r * (CH + GAP));
+  // the trace lines from the card into the two cells
+  field.updateMatrixWorld(true);
+  const lineMat = new MeshBasicMaterial({ toneMapped: false, transparent: true });
+  const traces = SOURCES.map((i, k) => {
+    const end = field.localToWorld(at[i].clone().setZ(0.2));
+    const startP = new Vector3(card.position.x + (k ? -0.55 : 0.55), card.position.y - 1.0, card.position.z);
+    const mid = startP.clone().lerp(end, 0.5).add(new Vector3(k ? -0.9 : 0.9, 0.35, 0.6));
+    const m = new Mesh(new TubeGeometry(new CatmullRomCurve3([startP, mid, end]), 80, 0.028, 8, false), lineMat);
+    world.add(m);
+    return m;
+  });
+
+  let colors = {}, lastPhase = -1;
+  function readColors() {
+    colors = {
+      cell: css('--cell-3d') || '#eef2f6', ok: css('--tick') || '#0e9f6e', bad: css('--pencil') || '#d92d3a',
+      ink: css('--ink') || '#0b1f3a', slate: css('--slate') || '#4a5b72', trace: css('--trace-line') || '#2b6cff'
+    };
+    base.set(colors.cell); glow.set(colors.ok); lineMat.color.set(colors.trace);
+    lastPhase = -1;
   }
-  const WRONG = new Set([2 * COLS + 5, 4 * COLS + 2, 6 * COLS + 7]);
-
-  // tick and cross marks, a small pool reused as cells are traced
-  const tick = new Shape();
-  tick.moveTo(-0.2, 0.02); tick.lineTo(-0.06, -0.14); tick.lineTo(0.22, 0.17); tick.lineTo(0.16, 0.22);
-  tick.lineTo(-0.06, -0.02); tick.lineTo(-0.14, 0.08); tick.closePath();
-  const ex = { depth: 0.05, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2 };
-  const tickGeo = new ExtrudeGeometry(tick, ex);
-  const crossGeo = new BoxGeometry(0.42, 0.075, 0.06);
-  const okMat = new MeshStandardMaterial({ roughness: 0.35, metalness: 0.1 });
-  const badMat = new MeshStandardMaterial({ roughness: 0.35, metalness: 0.1 });
-  const marks = [];
-  for (let i = 0; i < COLS * ROWS; i++) {
-    let m;
-    if (WRONG.has(i)) { m = new Group(); const a = new Mesh(crossGeo, badMat), b = new Mesh(crossGeo, badMat); a.rotation.z = 0.785; b.rotation.z = -0.785; m.add(a, b); }
-    else m = new Mesh(tickGeo, okMat);
-    m.visible = false; m.position.set(base[i].x, base[i].y, 0.12); sheet.add(m); marks.push(m);
+  function drawCard(phase) {                              // 0 = the report's figure, 1 = checked against the sheet
+    if (phase === lastPhase) return; lastPhase = phase;
+    const g = cvs.getContext('2d'); g.clearRect(0, 0, cvs.width, cvs.height);
+    const sans = '"Mona Sans", "Plex", -apple-system, "Segoe UI", sans-serif';
+    g.fillStyle = colors.slate; g.font = `500 34px ${sans}`;
+    g.fillText(phase ? 'Gross margin, from the sheet' : 'Gross margin, from the report', 44, 76);
+    g.font = `700 150px ${sans}`;
+    if (!phase) { g.fillStyle = colors.ink; g.fillText('46.1%', 40, 250); }
+    else {
+      g.fillStyle = colors.bad; g.fillText('41.8%', 40, 250);
+      g.font = `600 34px ${sans}`; g.fillStyle = colors.slate;
+      const label = 'The report says 46.1%'; g.fillText(label, 46, 330);
+      const w = g.measureText(label).width, w2 = g.measureText('The report says ').width;
+      g.strokeStyle = colors.bad; g.lineWidth = 4; g.beginPath(); g.moveTo(46 + w2, 318); g.lineTo(46 + w, 318); g.stroke();
+    }
+    tex.needsUpdate = true;
   }
 
-  // the proof seal: a coin with a raised tick, floating above the sheet
-  const seal = new Group();
-  const profile = [];
-  const R = 1.05, T = 0.16;
-  profile.push(new Vector2(0, -T));
-  for (let k = 0; k <= 8; k++) { const a = -Math.PI / 2 + (k / 8) * Math.PI; profile.push(new Vector2(R + Math.cos(a) * T * 0.9, Math.sin(a) * T)); }
-  profile.push(new Vector2(0, T));
-  const sealMat = new MeshStandardMaterial({ roughness: 0.28, metalness: 0.75 });
-  const coin = new Mesh(new LatheGeometry(profile, 64), sealMat);
-  coin.rotation.x = Math.PI / 2; seal.add(coin);
-  const ring = new Mesh(new CylinderGeometry(R * 0.8, R * 0.8, 0.02, 64, 1, true), new MeshStandardMaterial({ roughness: 0.4, metalness: 0.6 }));
-  ring.rotation.x = Math.PI / 2; ring.position.z = T * 0.9; seal.add(ring);
-  const sealTick = new Mesh(new ExtrudeGeometry(tick, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 3 }), okMat);
-  sealTick.scale.set(2.6, 2.6, 1); sealTick.position.z = T * 0.6; seal.add(sealTick);
-  const sealBack = sealTick.clone(); sealBack.rotation.y = Math.PI; sealBack.position.z = -T * 0.6; seal.add(sealBack);
-  seal.position.set(W / 2 - 0.4, H / 2 + 0.1, 1.9);
-  sheet.add(seal);
+  // motion
+  const LOOP = 9;
+  let px = 0, py = 0, tx = 0, ty = 0;
+  host.addEventListener('pointermove', (e) => {
+    const r = host.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+  });
+  host.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
 
-  // a soft shadow under the sheet (a painted texture, cheaper than real shadows)
-  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-  const g = cv.getContext('2d'); const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  grd.addColorStop(0, 'rgba(10,25,50,0.35)'); grd.addColorStop(1, 'rgba(10,25,50,0)'); g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
-  const shadow = new Mesh(new PlaneGeometry(W * 1.5, H * 1.1), new MeshBasicMaterial({ map: new CanvasTexture(cv), transparent: true, depthWrite: false }));
-  shadow.position.set(0.4, -0.25, -0.9); sheet.add(shadow);
-
-  const cOk = new Color(), cBad = new Color(), cCell = new Color(), cTrace = new Color(), tmp = new Color();
-  function palette() {
-    paperMat.color.set(css('--paper-3d') || '#ffffff');
-    bandMat.color.set(css('--band-3d') || '#dfe6ee');
-    cCell.set(css('--cell-3d') || '#eef2f6'); cTrace.set(css('--trace-3d') || '#cfe0ff');
-    cOk.set(css('--ok') || '#0e9f6e'); cBad.set(css('--bad') || '#d92d3a');
-    okMat.color.copy(cOk); badMat.color.copy(cBad);
-    sealMat.color.set(css('--seal-3d') || '#14325e');
-    ring.material.color.set(css('--seal-ring-3d') || '#c9d6e8');
-  }
-  palette();
-  new MutationObserver(palette).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', palette);
-
-  function size() {
-    const w = host.clientWidth, h = host.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.position.z = w < 560 ? 19 : 15.5;
-    camera.updateProjectionMatrix();
-  }
-  size(); new ResizeObserver(size).observe(host);
-
-  const target = new Vector2(), now = new Vector2();
-  window.addEventListener('pointermove', (e) => { target.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5); }, { passive: true });
-
-  const N = COLS * ROWS, STEP = 0.09;       // seconds between traced cells
-  let t0 = performance.now(), visible = true, raf = 0;
-
-  function frame(ms) {
-    const t = reduce ? N * STEP + 1 : ((ms - t0) / 1000) % (N * STEP + 3.2);
-    const traced = Math.min(N, Math.floor(t / STEP));
-    for (let i = 0; i < N; i++) {
-      const age = t - i * STEP;
-      const on = i < traced;
-      const up = on ? Math.max(0, 1 - Math.abs(age - 0.18) / 0.35) : 0;   // a quick lift as it is traced
-      lift[i] = up;
-      dummy.position.set(base[i].x, base[i].y, 0.08 + up * 0.28);
+  function frame(time) {
+    const t = time % LOOP;
+    const draw = span(t, 1.2, 3.0) * (1 - span(t, 7.6, 8.6));
+    const light = span(t, 2.7, 3.3) * (1 - span(t, 7.4, 8.4));
+    traces.forEach((m) => m.geometry.setDrawRange(0, Math.floor(m.geometry.index.count * draw / 6) * 6));
+    lineMat.opacity = 0.3 + 0.7 * draw;
+    drawCard(t > 3.4 && t < 8.1 ? 1 : 0);
+    for (let i = 0; i < at.length; i++) {
+      const src = SOURCES.includes(i);
+      const wave = reduce ? 0 : Math.sin(time * 1.2 + at[i].x * 0.9 + at[i].y * 0.6) * 0.05;
+      dummy.position.set(at[i].x, at[i].y, wave + (src ? 0.32 * light : 0));
       dummy.updateMatrix(); cells.setMatrixAt(i, dummy.matrix);
-      if (!on) tmp.copy(cCell);
-      else if (up > 0.05) tmp.copy(cTrace);
-      else tmp.copy(cCell).lerp(WRONG.has(i) ? cBad : cOk, 0.16);
-      cells.setColorAt(i, tmp);
-      const m = marks[i];
-      m.visible = on && age > 0.12;
-      if (m.visible) { const s = Math.min(1, (age - 0.12) / 0.18); m.scale.setScalar(0.6 + 0.4 * s); m.position.z = 0.13 + up * 0.28; }
+      tint.copy(base); if (src) tint.lerp(glow, light);
+      cells.setColorAt(i, tint);
     }
     cells.instanceMatrix.needsUpdate = true; cells.instanceColor.needsUpdate = true;
-    const done = traced >= N ? Math.min(1, (t - N * STEP) / 0.6) : 0;
-    seal.rotation.y = (reduce ? 0.5 : ms / 1000 * 0.6);
-    seal.position.z = 1.9 + Math.sin(ms / 900) * (reduce ? 0 : 0.12) + done * 0.25;
-    seal.scale.setScalar(0.85 + done * 0.15);
-    now.lerp(target, 0.05);
-    world.rotation.y = now.x * 0.35; world.rotation.x = now.y * 0.18;
+    px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+    card.position.y = 1.55 + (reduce ? 0 : Math.sin(time * 0.9) * 0.08);
+    card.rotation.set(-0.08 + py * 0.12, -0.18 + px * 0.3, 0.02);
+    world.rotation.set(py * 0.06, px * 0.12, 0);
     renderer.render(scene, camera);
-    if (!reduce && visible) raf = requestAnimationFrame(frame);
   }
+
+  function size() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.position.z = w / h < 1 ? 15.5 : 13;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(host); size();
+  readColors();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastPhase = -1; });
+
+  if (reduce) {
+    const still = () => { readColors(); frame(4.6); };
+    still(); host.classList.add('live');
+    new MutationObserver(still).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return;
+  }
+  new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  let running = false; const t0 = performance.now();
+  const loop = (now) => frame((now - t0) / 1000);
   new IntersectionObserver(([e]) => {
-    const was = visible; visible = e.isIntersecting;
-    if (visible && !was && !reduce) raf = requestAnimationFrame(frame);
-    if (!visible) cancelAnimationFrame(raf);
+    if (e.isIntersecting && !running) { running = true; renderer.setAnimationLoop(loop); }
+    else if (!e.isIntersecting && running) { running = false; renderer.setAnimationLoop(null); }
   }).observe(host);
-  raf = requestAnimationFrame(frame);
+  frame(0); host.classList.add('live');
 }
 
-if (host) {
-  // start after the page has drawn, so the 3D never slows the first paint
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 300);
-}
+if (host) (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(start);
