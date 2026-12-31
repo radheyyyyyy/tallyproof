@@ -8,7 +8,7 @@ import { run, canvasTex, SANS, rrect, span } from './kit.js';
 run((ctx) => {
   const { scene, camera, renderer, pointer, reduce } = ctx;
   if ('transmissionResolutionScale' in renderer) renderer.transmissionResolutionScale = ctx.phone ? 0.5 : 0.75;
-  camera.position.set(0, 0, 14);
+  camera.position.set(0, 0, 16.5);
   scene.add(new AmbientLight(0xffffff, 0.25));
   const key = new DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 6); scene.add(key);
   const rim = new DirectionalLight(0x9fc0ff, 1.4); rim.position.set(5, -2, -4); scene.add(rim);
@@ -29,11 +29,14 @@ run((ctx) => {
       if ((r === 5 && k === 4) || (r === 9 && k === 6)) { g.globalAlpha = 0.16; g.fillRect(x + 2, y + 2, cw - 4, rh - 4); g.globalAlpha = 1; }
       g.fillText(Number(v) ? Number(v).toLocaleString('en-US') : v, x + cw - 22, y + rh / 2);
     }
-    const fade = g.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, w * 0.62);
-    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, c.bg);
+    // fade the grid out well inside the edges, so it never shows a hard border against the page
+    const fade = g.createRadialGradient(w / 2, h / 2, h * 0.12, w / 2, h / 2, h * 0.58);
+    const bgT = c.bg.length === 7 ? c.bg + '00' : 'rgba(0,0,0,0)';
+    fade.addColorStop(0, bgT); fade.addColorStop(0.55, c.bg + 'b0'); fade.addColorStop(1, c.bg);
+    g.fillStyle = fade; g.fillRect(0, 0, w, h);
     g.fillStyle = fade; g.fillRect(0, 0, w, h);
   });
-  const back = new Mesh(new PlaneGeometry(24, 15), new MeshBasicMaterial({ map: sheet.tex, toneMapped: false }));
+  const back = new Mesh(new PlaneGeometry(30, 18.75), new MeshBasicMaterial({ map: sheet.tex, toneMapped: false }));
   back.position.set(0, 0, -4.5); back.rotation.x = -0.12; scene.add(back);
 
   // the mark, from the logo's own path (256-unit box): stem, curve, foot, and the cross bar
@@ -88,10 +91,10 @@ run((ctx) => {
     const it = { grp, slab, faces, pos: pos.clone(), phase: Math.random() * 6, flips: !!flipText };
     chips.push(it); return it;
   }
-  chip('46.1%', 'Gross margin', 'bad', new Vector3(-4.6, 2.3, 1.2), '41.8%');
-  chip('$4.82M', 'Revenue', 'ok', new Vector3(4.5, 2.7, -0.6));
-  chip('12.4%', 'Growth', 'ok', new Vector3(4.2, -2.4, 1.4));
-  chip('318', 'New accounts', 'ok', new Vector3(-4.2, -2.6, -0.4));
+  chip('46.1%', 'Gross margin', 'bad', new Vector3(-3.7, 2.6, 1.6), '41.8%');
+  chip('$4.82M', 'Revenue', 'ok', new Vector3(3.8, 2.9, -0.4));
+  chip('12.4%', 'Growth', 'ok', new Vector3(3.6, -2.6, 1.6));
+  chip('318', 'New accounts', 'ok', new Vector3(-3.7, -2.9, -0.2));
 
   const theme = (c) => {
     sheet.paint(c); for (const ch of chips) { ch.slab.material.color.set(c.paper); ch.faces.forEach((f) => f.paint(c)); }
@@ -101,7 +104,7 @@ run((ctx) => {
 
   return {
     stillAt: 2.2, theme,
-    resize(w, h) { const narrow = w / h < 1; camera.position.z = narrow ? 18 : 14; for (const ch of chips) ch.grp.visible = !narrow || ch.flips || ch.pos.y < 0; },
+    resize(w, h) { const narrow = w / h < 1; camera.position.z = narrow ? 20 : 16.5; for (const ch of chips) ch.grp.visible = !narrow || ch.flips || ch.pos.y < 0; },
     frame(t) {
       const sp = reduce ? 0 : 1;
       mark.rotation.y = Math.sin(t * 0.35) * 0.45 * sp + pointer.sx * 0.5 + ctx.scroll * 1.2;

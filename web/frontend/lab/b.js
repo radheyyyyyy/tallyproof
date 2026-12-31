@@ -99,13 +99,13 @@ run((ctx) => {
   }
   const white = new MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 1 });
   const badges = FIGS.map((f) => {
-    const g = new Group(), size = 0.62;
+    const g = new Group(), size = 0.48;
     const mat = new MeshPhysicalMaterial({ roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
     g.add(new Mesh(badgeGeo(size), mat));
     const pts = f.ok ? [[-0.15, 0.0], [-0.04, -0.11], [0.17, 0.12]] : [[-0.12, 0.12], [0.12, -0.12]];
     const glyph = (a) => new Mesh(new TubeGeometry(new CatmullRomCurve3(a.map(([x, y]) => new Vector3(x, y, size * 0.27)), false, 'catmullrom', 0), 32, 0.035, 10, false), white);
     g.add(glyph(pts)); if (!f.ok) g.add(glyph([[0.12, 0.12], [-0.12, -0.12]]));
-    const at = L(f.x + f.w + 70, f.y - 18); g.position.set(at.x, at.y, 0.25); g.scale.setScalar(0.001);
+    const at = L(f.x + f.w + 60, f.y - 12); g.position.set(at.x, at.y, 0.25); g.scale.setScalar(0.001);
     stack.add(g); return { g, mat, f, y: f.y / CH };
   });
   // the line from the wrong figure down to the cell that disagrees
@@ -136,7 +136,7 @@ run((ctx) => {
       const fan = ctx.scroll;
       const gap = 0.55 + fan * 1.4;
       pR.position.z = gap; pA.position.z = gap * 0.45; pB.position.z = 0;
-      pA.position.x = -0.35 - fan * 0.8; pA.rotation.z = 0.05 + fan * 0.05; pB.position.x = -0.7 - fan * 1.6; pB.rotation.z = 0.1 + fan * 0.1;
+      pA.position.x = -0.55 - fan * 0.8; pA.position.y = 0.18; pA.rotation.z = 0.05 + fan * 0.05; pB.position.x = -1.1 - fan * 1.6; pB.position.y = 0.36; pB.rotation.z = 0.1 + fan * 0.1;
       if (Math.abs(gap - lastGap) > 0.01) { buildTrace(gap); lastGap = gap; }
       const scan = span(c, 0.6, 4.6);                       // 0 to 1 down the page
       const out = span(c, 7.4, 8.3);
