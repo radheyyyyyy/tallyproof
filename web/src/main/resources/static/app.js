@@ -282,8 +282,9 @@ function reviewBox(f) {
   };
   cb.addEventListener('change', save);
   note.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!cb.checked) cb.checked = true; save(); } });
-  box.append(el('label', { class: 'checkline', for: 'rv' + f.n }, cb, ' I\'ve reviewed this figure'), note,
-    f.reviewedAt ? el('div', { class: 'hint', text: 'Reviewed ' + when(f.reviewedAt) }) : null, m);
+  box.append(el('label', { class: 'checkline', for: 'rv' + f.n }, cb, ' I\'ve reviewed this figure'), note);
+  if (f.reviewedAt) box.append(el('div', { class: 'hint', text: 'Reviewed ' + when(f.reviewedAt) }));
+  box.append(m);
   return box;
 }
 
@@ -407,7 +408,7 @@ $('logout').addEventListener('click', async () => { await api('/api/auth/logout'
 function route() {
   clearTimeout(poll); clearTimeout(listPoll); clearInterval(tick);
   const id = location.hash.slice(1);
-  if (id) openCheck(id).catch(e => { if (e.status === 401) location.href = '/'; });
+  if (id) { loadMe(); openCheck(id).catch(e => { if (e.status === 401) location.href = '/'; }); }
   else { $('one').classList.add('hidden'); $('home').classList.remove('hidden'); current = null; check = null; loadMe(); loadList(); }
 }
 window.addEventListener('hashchange', route);

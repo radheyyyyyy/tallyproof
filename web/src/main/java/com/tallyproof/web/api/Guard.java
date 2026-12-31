@@ -64,7 +64,8 @@ public class Guard implements Filter {
         res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
         if (props.secureCookies()) res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
         String path = req.getRequestURI();
-        if (!path.startsWith("/api/")) { chain.doFilter(q, s); return; }
+        // pages and scripts are checked with the server on every load, so a new version never meets an old page
+        if (!path.startsWith("/api/")) { if (!path.startsWith("/fonts/")) res.setHeader("Cache-Control", "no-cache"); chain.doFilter(q, s); return; }
         res.setHeader("Cache-Control", "no-store");
         if (path.equals("/api/health")) { res.setContentType("application/json"); res.getWriter().write("{\"ok\":true}"); return; }
         String ip = clientIp(req, props.behindProxy());
