@@ -1,4 +1,4 @@
-# Tallyproof design direction, second pass (31 Dec 2026)
+# Tallyproof design direction, second pass (31 Dec 2026, updated after Radhey's review)
 
 Made with Anthropic's frontend-design skill (anthropics/skills, skills/frontend-design) after studying 19 product
 sites in a browser: Linear, Stripe, Vercel, Raycast, Framer, Spline, Resend, Clerk, Supabase, Render, Ramp, Mercury,
@@ -20,14 +20,16 @@ uses that vernacular: paper, ink, ticks, crosses, a red margin line, a stamped s
 - **Colour:** mist `#F4F7FA` page, paper `#FFFFFF`, ink navy `#0B1F3A`, slate `#4A5B72`, tick green `#0E9F6E`,
   pencil red `#D92D3A`, seal navy `#14325E`. Green and red only ever mean "agrees" and "doesn't". Dark mode: navy
   night `#0A1422`, same meanings.
-- **Type:** Fraunces (a soft serif, headlines and the sample report text) and IBM Plex Sans (interface and figures,
-  tabular numbers). Option: Mona Sans (GitHub's font) throughout, previewable with `?font=mona`. All open licence,
-  served from this site.
+- **Type:** Mona Sans (GitHub's open-licence font) for the interface and headlines; Fraunces only for report text
+  being checked, so it reads like a document. Both served from this site.
+- **Logo:** "the traced t", a small t whose tail runs on to the cell the figure came from (ink stroke, green cell).
+  Drawn with the logo-design skill (kaankiziltug/logo-design-skill, MIT) and tested at 16 px and in one colour.
 - **Layout:** left-aligned. First screen: the headline is the product's own example ("Your report says 46.1%. The
   spreadsheet says 41.8%.") beside a 3D ledger. Then one marked-up report page with a legend, a four-step trace of
   who does the maths, the proof card, privacy, and a dark closing block.
-- **The one bold thing:** a 3D sheet of cells traced one by one (each lifts, gets a tick or a red cross) under a
-  turning proof seal. three.js, bundled and minified, loaded after the page has drawn, paused when off screen, still
+- **The one bold thing:** a 3D scene of a report figure on a card, a line tracing down into glossy cells, the source
+  cells lighting up and the card turning to what the sheet says. Made with the Three.js Skills guides
+  (CloudAI-X/threejs-skills, MIT): physical materials, studio reflections, one instanced draw for the cells. three.js, bundled and minified, loaded after the page has drawn, paused when off screen, still
   when the device asks for less motion, and a flat picture when there's no WebGL.
 - **Kept out on purpose:** mono labels, ALL-CAPS eyebrows, middle-dot strings, arrows on buttons, gradient washes,
   identical card grids, fade-up on every section (one entrance in the first screen only).

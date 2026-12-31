@@ -4,7 +4,7 @@ async function loadMe() {
   try {
     const me = await api('/api/me');
     $('who').textContent = me.email;
-    $('usage').textContent = 'Free plan: ' + me.used + ' of ' + me.limit + ' checks used this month.' + (me.ai ? '' : ' Recipes are written by the built-in rules (no AI set up).');
+    $('usage').textContent = 'Free plan: ' + me.used + ' of ' + me.limit + ' checks used this month.' + (me.ai ? '' : ' Cells are found by built-in rules for now (no AI set up).');
     $('meterbar').style.width = Math.min(100, Math.round(100 * me.used / Math.max(1, me.limit))) + '%';
   } catch (e) { if (e.status === 401) location.href = '/'; }
 }
@@ -28,11 +28,11 @@ function figureBlock(f) {
   d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }),
     f.fixed ? el('span', { class: 'hint', text: '(recipe fixed by you)' }) : null));
   d.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end));
-  if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail src', text: 'The source gives ' + f.sourceValue + '.' }));
+  if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail src', text: 'The sheet gives ' + nice(f.sourceValue) + '.' }));
   if (f.note) d.append(el('div', { class: 'detail', text: f.verdict === 'NOT_CHECKED' ? 'Why not: ' + f.note : 'Hint: ' + f.note + '.' }));
   const how = el('details', {}, el('summary', { text: 'How it was checked, and fix it' }));
   if (f.recipeWords) how.append(el('div', { class: 'detail', text: 'Recipe: ' + f.recipeWords }));
-  if (f.verdict === 'MATCHED' && f.sourceValue) how.append(el('div', { class: 'detail', text: 'Source value: ' + f.sourceValue }));
+  if (f.verdict === 'MATCHED' && f.sourceValue) how.append(el('div', { class: 'detail', text: 'Exact value in the sheet: ' + f.sourceValue }));
   for (const c of (f.cells || [])) how.append(el('div', { class: 'detail mono', text: c }));
   const ta = el('textarea', { 'aria-label': 'Recipe' });
   ta.value = JSON.stringify(f.recipe || { op: 'sum', table: '', column: '', where: {} }, null, 2);

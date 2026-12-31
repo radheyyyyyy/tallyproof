@@ -1,4 +1,9 @@
 // small helpers shared by every page
+// a sheet value for people: 20.6312 -> "20.63", 4539 -> "4,539"; anything else as it is
+function nice(v) {
+  const n = Number(v); if (v === null || v === '' || !isFinite(n)) return String(v);
+  return n.toLocaleString('en-US', { maximumFractionDigits: Math.abs(n) < 1 ? 4 : 2 });
+}
 async function api(path, opts = {}) {
   const o = Object.assign({ credentials: 'same-origin', headers: {} }, opts);
   if (o.method && o.method !== 'GET') o.headers['X-Tallyproof'] = '1';

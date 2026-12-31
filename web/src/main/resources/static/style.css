@@ -201,6 +201,9 @@ footer a { color: var(--slate); }
 .counts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 #counts.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0 8px; }
 #counts .hint, #counts .badline { grid-column: 1 / -1; }
+.verdict ~ #counts.counts { display: flex; margin: 18px 0 0; }
+.apphead { align-items: flex-start; flex-direction: column; gap: 14px; }
+.apphead .usage { align-items: flex-start; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 99px; font-weight: 500; font-size: 13.5px; background: var(--unsure-wash); color: var(--slate); }
 .chip.ok { background: var(--tick-wash); color: var(--tick); }
 .chip.bad { background: var(--pencil-wash); color: var(--pencil); }

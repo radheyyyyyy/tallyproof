@@ -20,7 +20,7 @@ async function load() {
     const d = el('div', { class: 'fig ' + f.verdict });
     d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }), f.recipeFixedByOwner ? el('span', { class: 'hint', text: '(recipe set by the owner)' }) : null));
     d.append(sentenceWithFigure(f.sentence, f.figure, -1, -1));
-    if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail src', text: 'The source gives ' + f.sourceValue + '.' }));
+    if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail src', text: 'The sheet gives ' + nice(f.sourceValue) + '.' }));
     if (f.howChecked) d.append(el('div', { class: 'detail', text: 'Checked as: ' + f.howChecked }));
     if (f.note && f.verdict !== 'MATCHED') d.append(el('div', { class: 'detail', text: f.note }));
     $('figs').append(d);
