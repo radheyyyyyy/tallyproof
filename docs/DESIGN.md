@@ -50,3 +50,16 @@ finished pages. Its suggested dark look and Fira fonts were not used, to keep th
   (the used column picked out), and a drop-down editor to change it, with JSON kept as an advanced option.
 - **Email when ready:** holds only the file name, the counts and a link into the signed-in app, at most one per check
   and at most 40 a day in all, so sign-in emails keep most of Brevo's free 300.
+
+## Batch 2 (31 Dec 2026)
+
+- **Suggested fix:** each wrong figure gets the sheets' number written in the figure's own style (₹ and lakh,
+  commas, decimals, %), inside its sentence, with a copy button; the whole corrected report downloads as text.
+- **Likely cause:** a nearby recipe that gives the written number (wrong row, missing filter, average for total,
+  points for percent, Total row counted twice), or a slip in the digits (swapped, one wrong, a factor of 1,000, a
+  lakh or 100, the sign, rounding).
+- **Review and history:** tick each figure as reviewed with a note; every change to a check is logged.
+- **Strictness:** exact to the digits written (default), within 0.5% or within 2%, at upload or afterwards.
+- **Downloads:** marked-up PDF (DejaVu Sans bundled, so ₹ prints), Excel with Figures and Summary sheets, CSV with
+  formula-looking cells made plain text.
+- **New version:** upload a newer report against the same spreadsheets; the page shows fixed, still wrong and new.

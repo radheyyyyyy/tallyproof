@@ -134,6 +134,48 @@ public class SelfTest {
         String cut = "```json\n[{\"sentence\":1,\"text\":\"5%\",\"recipe\":null},{\"sentence\":2,\"text\":\"$4";
         ok(RecipeRunner.JSON.readTree(LlmWriter.extractJson(cut)).size() == 1, "a cut-off AI answer is salvaged");
 
+        // ---- batch 2: the corrected number, written like the figure it replaces
+        ok("₹52,138".equals(Corrector.suggest(one("South missed by ₹67,138.", "₹67,138"), new BigDecimal("52138"), null)), "fix keeps the rupee sign and commas");
+        ok("₹41.8 lakh".equals(Corrector.suggest(one("That is about ₹42.6 lakh.", "₹42.6 lakh"), new BigDecimal("4180000"), null)), "fix stays in lakh with one decimal");
+        ok("₹17,41,002".equals(Corrector.suggest(one("North made ₹17,00,000.", "₹17,00,000"), new BigDecimal("1741002"), null)), "fix keeps Indian grouping");
+        ok("$4,912,300".equals(Corrector.suggest(one("Revenue was $4,830,000.", "$4,830,000"), new BigDecimal("4912300"), null)), "fix keeps western grouping");
+        ok("14.3%".equals(Corrector.suggest(one("Costs rose 12.0% this year.", "12.0%"), new BigDecimal("14.29"), RecipeRunner.JSON.readTree("{\"op\":\"pct_change\"}"))), "fix keeps a percent and its decimals");
+        ok("9%".equals(Corrector.suggest(one("Sales fell 7% in May.", "7%"), new BigDecimal("-9.2"), RecipeRunner.JSON.readTree("{\"op\":\"pct_change\"}"))), "a fall keeps its direction word, so no minus is added");
+        ok("€6.81M".equals(Corrector.suggest(one("Revenue was €6.80M.", "€6.80M"), new BigDecimal("6812000"), null)), "fix stays in millions");
+        Figure fx = one("South missed its target by Rs. 67,138.", "Rs. 67,138");
+        ok("South missed its target by Rs. 52,138.".equals(Corrector.inSentence("South missed its target by Rs. 67,138.", fx, Corrector.suggest(fx, new BigDecimal("52138"), null))), "the corrected sentence reads right");
+        Report rb = new Report("r", "First line here. Second one.\n\nNew paragraph.");
+        ok(rb.rebuild(Map.of(1, "Second fixed.")).equals("First line here. Second fixed.\n\nNew paragraph.\n"), "a corrected report keeps its paragraphs");
+
+        // ---- batch 2: likely causes in plain words
+        ok(String.valueOf(Causes.arithmetic(one("Units were 4,358.", "4,358"), new BigDecimal("4538"), null)).startsWith("two digits look swapped"), "cause: swapped digits");
+        ok(String.valueOf(Causes.arithmetic(one("Units were 4,338.", "4,338"), new BigDecimal("4538"), null)).startsWith("one digit is different"), "cause: one digit");
+        ok(String.valueOf(Causes.arithmetic(one("Revenue was $4,830.", "$4,830"), new BigDecimal("4830000"), null)).contains("1,000 times smaller"), "cause: thousands and units mixed up");
+        ok(String.valueOf(Causes.arithmetic(one("Margin was 41.8%.", "41.8%"), new BigDecimal("0.418"), null)).contains("100 times"), "cause: share written as a percent");
+        ok(String.valueOf(Causes.arithmetic(one("Revenue was $1,240.", "$1,240"), new BigDecimal("-1240"), null)).contains("fall"), "cause: the sign is the other way");
+        ok(String.valueOf(Causes.arithmetic(one("Average was 12.4.", "12.4"), new BigDecimal("12.46"), null)).contains("rounded"), "cause: rounded the wrong way");
+        ok(String.valueOf(Causes.arithmetic(one("Revenue was $5,000.", "$5,000"), new BigDecimal("4000"), null)).contains("25.0% higher"), "cause: otherwise says how far off it is");
+
+        // ---- batch 2: strictness
+        Figure st = one("Revenue was $4,830,000.", "$4,830,000");
+        ok(!Checker.matches(st, new BigDecimal("4845000"), sum, Checker.slackFor("exact")), "strict: 0.3% off is wrong");
+        ok(Checker.matches(st, new BigDecimal("4845000"), sum, Checker.slackFor("half")), "within 0.5%: 0.3% off agrees");
+        ok(!Checker.matches(st, new BigDecimal("4900000"), sum, Checker.slackFor("half")) && Checker.matches(st, new BigDecimal("4900000"), sum, Checker.slackFor("two")), "within 2%: 1.4% off agrees, but not within 0.5%");
+
+        // ---- batch 2: a Total row counted twice is named as the cause
+        Path tdir = Files.createTempDirectory("tp-selftest2");
+        try (SheetStore st2 = new SheetStore()) {
+            Path tc = tdir.resolve("t.csv");
+            Files.writeString(tc, "Region,Sales\nNorth,100\nSouth,50\nTotal,150\n");
+            st2.load(tc);
+            Report rr = new Report("r", "Sales were 300 in all.");
+            List<Result> rs = new Checker(st2).check(rr, List.of(new Planned(0, "300", "x", RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"t\",\"column\":\"sales\"}"), null)));
+            Result r0 = rs.stream().filter(x -> "300".equals(x.figure.text)).findFirst().orElseThrow();
+            ok(r0.verdict == Result.Verdict.WRONG && String.valueOf(r0.cause).contains("Total"), "cause: a Total row added in is named");
+            ok("150".equals(r0.suggestion), "and the fix gives the sheets' number");
+        }
+        CheckServiceLikeCleanup.delete(tdir);
+
         System.out.println("self-test: " + pass + " passed, " + fail + " failed");
         return fail;
     }

@@ -386,6 +386,29 @@ select:focus, input[type=text]:focus, input[type=number]:focus { outline: 0; bor
 .editbox .row { margin-top: 14px; }
 .preview { margin-top: 10px; }
 .lower { margin-top: 18px; }
+/* batch 2 */
+.reviewed-line { grid-column: 1 / -1; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+.toolbar .msg { width: 100%; margin: 0; }
+.strictrow select { width: auto; height: 36px; }
+label.inline { margin: 0; font-size: 14px; color: var(--slate); font-weight: 400; }
+.compare .counts { margin: 6px 0 10px; }
+.cmplist { margin: 0; padding-left: 18px; color: var(--slate); font-size: 15px; }
+.cmplist li { padding: 3px 0; }
+#newver .drop { flex-direction: row; min-height: 0; padding: 16px 18px; margin-bottom: 10px; }
+.cause { margin: 4px 0 8px; font-size: 15px; color: var(--slate); }
+.cause b { color: var(--ink); font-weight: 600; }
+.fixbox { margin: 14px 0 4px; padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--tick); background: var(--tick-wash); }
+.fixbox .fieldlabel { margin: 0 0 4px; }
+.fixbox p.fixed { margin: 0 0 10px; font: 400 16px/1.7 "Fraunces", Georgia, serif; color: var(--ink); }
+.reviewbox { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; display: grid; gap: 8px; }
+.reviewbox .checkline { margin: 0; color: var(--ink); font-weight: 500; }
+.tickmark { font-size: 12.5px; font-weight: 600; color: var(--tick); }
+.history { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; }
+.history li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule-soft); font-size: 14.5px; }
+.history li:first-child { border-top: 0; }
+.history .when { color: var(--quiet); font-size: 13.5px; }
+@media (max-width: 600px) { .history li { grid-template-columns: 1fr; gap: 0; } }
 .lower .card { margin: 0; }
 
 /* ---------- motion: one entrance for the first screen only ---------- */

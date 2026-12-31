@@ -58,6 +58,11 @@ ok(d.querySelectorAll('#figfilter .tab').length === 4 && d.querySelector('#figs 
 ok(d.querySelectorAll('#pane .rsteps li').length >= 1, 'the chosen figure shows how it was checked as plain steps');
 ok(d.querySelectorAll('#pane table.rows tbody tr').length >= 1, 'the chosen figure shows the rows it used');
 ok(d.querySelectorAll('#pane .recipeed select').length >= 3, 'the recipe editor offers drop-downs');
+ok(check.wrong === 0 || d.querySelector('#pane .fixbox p.fixed') !== null, 'a wrong figure shows its suggested fix');
+ok(check.wrong === 0 || /Likely cause/.test(d.querySelector('#pane').textContent), 'a wrong figure shows its likely cause');
+ok(d.querySelector('#pane .reviewbox input[type=checkbox]') !== null, 'the review tick is there');
+ok(!d.querySelector('#tools').classList.contains('hidden') && d.querySelector('#dlpdf').getAttribute('href').endsWith('/report.pdf'), 'the toolbar offers the PDF, Excel and CSV downloads');
+ok(d.querySelectorAll('#history li').length >= 2, 'the history lists what happened');
 const firstFig = [...d.querySelectorAll('#figs .fig')].find(x => !x.classList.contains('on'));
 if (firstFig) { firstFig.click(); await sleep(1500); }
 ok(!firstFig || firstFig.ownerDocument.querySelector('#figs .fig.on').dataset.n === firstFig.dataset.n, 'clicking another figure opens it on the right');

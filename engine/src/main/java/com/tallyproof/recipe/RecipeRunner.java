@@ -28,6 +28,8 @@ public class RecipeRunner {
     public static final ObjectMapper JSON = new ObjectMapper();
 
     private final SheetStore store;
+    /** for the likely-cause search only: count the rows labelled Total as well */
+    public boolean keepTotals = false;
     /** cells used by the last run, for the proof record */
     public final List<String> trail = new ArrayList<>();
 
@@ -110,7 +112,7 @@ public class RecipeRunner {
         String where = whereSql(t, r.get("where"), params);
         // rows labelled "Total" repeat the rows above them: leave them out of sums and averages,
         // unless the recipe asks for that row by name
-        if (t.totalRows > 0 && !op.equals("value") && !namesTotal(r.get("where"))) {
+        if (t.totalRows > 0 && !keepTotals && !op.equals("value") && !namesTotal(r.get("where"))) {
             where = (where.isEmpty() ? " WHERE " : where + " AND ") + "NOT \"" + SheetStore.TOTAL_COL + "\"";
         }
         String c = col == null ? null : "\"" + col.name + "\"";

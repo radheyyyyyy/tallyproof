@@ -46,6 +46,8 @@
             <span class="droptext"><b>2. Its spreadsheets</b><span class="types">Excel or CSV, 1 to 5 files</span><span class="picked" id="sheetsname"></span></span>
             <input type="file" id="sheets" accept=".xlsx,.csv" multiple required>
           </label>
+          <label class="field" for="strictness"><span>How close must a number be?</span>
+            <select id="strictness"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select></label>
           <label class="checkline" for="notifyme"><input type="checkbox" id="notifyme"> Email me when it's ready</label>
           <button type="submit" id="send" class="accent wide-btn">Check the figures</button>
           <p class="hint small-note">Each sheet becomes a table, and its first row should hold the column names. Files are kept encrypted for 24 hours, then deleted.</p>
@@ -83,6 +85,40 @@
 
     <div class="counts" id="counts"></div>
 
+    <section class="card compare hidden" id="compare" aria-label="Compared with the earlier version"></section>
+
+    <div class="toolbar hidden" id="tools">
+      <div class="row">
+        <a class="button quiet small" id="dlpdf">Marked-up PDF</a>
+        <a class="button quiet small" id="dlxlsx">Excel</a>
+        <a class="button quiet small" id="dlcsv">CSV</a>
+        <a class="button quiet small" id="dlfixed">Corrected report</a>
+        <button type="button" class="quiet small" id="newverbtn" aria-expanded="false" aria-controls="newver">Check a new version</button>
+      </div>
+      <div class="row strictrow">
+        <label for="strict" class="inline">Strictness</label>
+        <select id="strict"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select>
+        <button type="button" class="quiet small" id="recheck">Check again</button>
+      </div>
+      <div class="msg" id="tmsg"></div>
+    </div>
+
+    <section class="card hidden" id="newver" aria-labelledby="newverh">
+      <div class="cardhead"><h2 id="newverh">Check a new version</h2><span class="hint">Shows what got fixed and what's still wrong</span></div>
+      <form id="newverform">
+        <label class="drop" id="dropnv" for="nvreport">
+          <span class="droptext"><b>The new version of the report</b><span class="types">PDF, Word, text or Markdown</span><span class="picked" id="nvreportname"></span></span>
+          <input type="file" id="nvreport" accept=".pdf,.docx,.txt,.md" required>
+        </label>
+        <label class="drop" id="dropnvs" for="nvsheets">
+          <span class="droptext"><b>New spreadsheets (optional)</b><span class="types" id="nvsheetshint">Leave empty to use the same spreadsheets</span><span class="picked" id="nvsheetsname"></span></span>
+          <input type="file" id="nvsheets" accept=".xlsx,.csv" multiple>
+        </label>
+        <button type="submit" class="accent" id="nvsend">Check the new version</button>
+        <div class="msg" id="nvmsg"></div>
+      </form>
+    </section>
+
     <div class="workspace hidden" id="workspace">
       <section class="figlist" aria-label="Figures">
         <div class="tabs" id="figfilter" role="group" aria-label="Show"></div>
@@ -106,6 +142,10 @@
         <button class="danger small" id="delfiles">Delete my files now</button>
       </section>
     </div>
+    <section class="card" id="historybox">
+      <div class="cardhead"><h2>History</h2><span class="hint">Every change to this check, newest first</span></div>
+      <ol class="history" id="history"></ol>
+    </section>
   </div>
 </main>
 <script src="/common.js"></script>

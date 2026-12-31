@@ -9,6 +9,7 @@ import com.tallyproof.io.ReportReader;
 import com.tallyproof.io.SheetStore;
 import com.tallyproof.recipe.RecipeRunner;
 import com.tallyproof.recipe.RecipeWords;
+import com.tallyproof.engine.Corrector;
 import com.tallyproof.web.AppProps;
 import com.tallyproof.web.model.*;
 import com.tallyproof.writer.LlmWriter;
@@ -172,9 +173,22 @@ public class CheckService {
         return checks.countUsedSince(user, since);
     }
 
-    public synchronized CheckJob submit(UUID user, Upload report, List<Upload> sheets) throws IOException { return submit(user, report, sheets, false); }
+    public synchronized CheckJob submit(UUID user, Upload report, List<Upload> sheets) throws IOException { return submit(user, report, sheets, false, null, null); }
 
-    public synchronized CheckJob submit(UUID user, Upload report, List<Upload> sheets, boolean notify) throws IOException {
+    public static final Set<String> STRICTNESS = Set.of("exact", "half", "two");
+
+    /**
+     * A new check. previous, when given, is an earlier check of the same person that this report replaces;
+     * with no sheets uploaded, its spreadsheets are used again (while they are still kept).
+     */
+    public synchronized CheckJob submit(UUID user, Upload report, List<Upload> sheets, boolean notify, String strictness, CheckJob previous) throws IOException {
+        if (previous != null && !previous.userId.equals(user)) throw new IllegalArgumentException("no such check");
+        List<StoredFile> reused = List.of();
+        if (sheets.isEmpty()) {
+            if (previous == null) throw new IllegalArgumentException("Add 1 to " + MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
+            reused = files.findSheetsOf(previous.id);
+            if (reused.isEmpty()) throw new IllegalArgumentException("The earlier check's spreadsheets were deleted, so add them again.");
+        }
         if (usedThisMonth(user) >= props.freeChecksPerMonth())
             throw new QuotaException("You've used your " + props.freeChecksPerMonth() + " free checks this month.");
         if (checks.countWaiting(user) >= 2) throw new BusyException("You already have 2 checks waiting. Try again when they finish.");
@@ -192,9 +206,17 @@ public class CheckService {
                 // keep the sheet's own name (it names the table) but in a folder of its own
                 stored.add(stored(j.id, "s" + (i++) + "/" + safeName(s.name()), s.data()));
             }
+            for (StoredFile old : reused) {   // the same sealed bytes, filed under the new check
+                StoredFile f = new StoredFile(); f.checkId = j.id; f.path = old.path; f.sealed = old.sealed; stored.add(f);
+            }
+            if (!reused.isEmpty()) sh = (ArrayNode) json.readTree(previous.sheetsJson);
         } catch (Exception e) { throw new IOException("could not store the files", e); }
         j.sheetsJson = sh.toString();
         j.notify = notify;
+        j.strictness = strictness != null && STRICTNESS.contains(strictness) ? strictness : "exact";
+        if (previous != null) j.previousId = previous.id;
+        event(j, previous == null ? "Uploaded " + j.reportName : "Uploaded " + j.reportName + " as a new version of " + previous.reportName
+                + (reused.isEmpty() ? "" : ", with the same spreadsheets"));
         checks.save(j);
         files.saveAll(stored);
         try { pool.execute(() -> run(j.id)); }
@@ -261,17 +283,19 @@ public class CheckService {
                 }
             } else { plans = new RuleWriter().write(r, store); writer = "rules (no AI)"; }
             stage(j, "check");
-            List<Result> res = new Checker(store).check(r, plans);
+            List<Result> res = new Checker(store, Checker.slackFor(j.strictness)).check(r, plans);
             j.writer = writer;
             j.resultsJson = toJson(res).toString();
             j.matched = (int) res.stream().filter(x -> x.verdict == Result.Verdict.MATCHED).count();
             j.wrong = (int) res.stream().filter(x -> x.verdict == Result.Verdict.WRONG).count();
             j.notChecked = res.size() - j.matched - j.wrong;
             j.status = CheckJob.Status.DONE;
+            event(j, "Checked: " + j.matched + " match, " + j.wrong + " wrong, " + j.notChecked + " couldn't be checked");
         } catch (Exception e) {
             log.warn("check {} failed", id, e);
             j.status = CheckJob.Status.FAILED;
             j.error = friendly(e);
+            event(j, "Couldn't run: " + j.error);
         } finally {
             if (o != null) deleteTree(o.dir);
             if (j.status == CheckJob.Status.FAILED) files.deleteForCheck(id);
@@ -283,7 +307,7 @@ public class CheckService {
             keepNotify(j);
             checks.save(j);
             notifyOwner(j);
-            if (j.notifiedAt != null) checks.save(j);
+            if (j.notifiedAt != null) { event(j, "Emailed you that it was ready"); checks.save(j); }
         }
     }
 
@@ -314,19 +338,151 @@ public class CheckService {
             for (Path s : o.sheets) store.load(s);
             Report r = new Report(j.reportName, ReportReader.read(o.report));
             Planned p = new Planned(fig.get("sentence").asInt(), fig.get("figure").asText(), "fixed by you", recipe, null);
-            Result res = new Checker(store).check(r, List.of(p)).stream()
+            Result res = new Checker(store, Checker.slackFor(j.strictness)).check(r, List.of(p)).stream()
                     .filter(x -> x.figure.sentence == p.sentence && p.text.equals(x.figure.text) && x.label != null).findFirst()
                     .orElseThrow(() -> new IllegalArgumentException("figure not found"));
             ObjectNode upd = (ObjectNode) toJson(List.of(res)).get(0);
             upd.put("n", n);
             upd.put("fixed", true);
             all.set(n, upd);
+            event(j, "Changed how " + fig.path("figure").asText() + " is checked (" + word(fig.path("verdict").asText()) + " before, "
+                    + word(upd.path("verdict").asText()) + " now) to: " + upd.path("recipeWords").asText());
         } finally { deleteTree(o.dir); }
         j.resultsJson = all.toString();
         j.matched = 0; j.wrong = 0; j.notChecked = 0;
         for (JsonNode x : all) switch (x.get("verdict").asText()) { case "MATCHED" -> j.matched++; case "WRONG" -> j.wrong++; default -> j.notChecked++; }
         checks.save(j);
         return all.get(n);
+    }
+
+    // ------------------------------------------------------------------ history, review, strictness (batch 2)
+    static String word(String verdict) { return switch (verdict) { case "MATCHED" -> "matched"; case "WRONG" -> "wrong"; default -> "not checked"; }; }
+
+    /** adds a line to the check's history; at most 300 lines are kept */
+    void event(CheckJob j, String what) {
+        try {
+            ArrayNode h = j.historyJson == null ? json.createArrayNode() : (ArrayNode) json.readTree(j.historyJson);
+            h.addObject().put("at", Instant.now().toString()).put("what", what.length() > 400 ? what.substring(0, 400) : what);
+            while (h.size() > 300) h.remove(0);
+            j.historyJson = h.toString();
+        } catch (Exception e) { log.warn("history: {}", e.getMessage()); }
+    }
+
+    public void logEvent(CheckJob j, String what) { event(j, what); checks.save(j); }
+
+    public JsonNode history(CheckJob j) {
+        try { return j.historyJson == null ? json.createArrayNode() : json.readTree(j.historyJson); } catch (Exception e) { return json.createArrayNode(); }
+    }
+
+    /** the owner ticks a figure as looked over, with an optional note; changing the recipe later clears the tick */
+    public synchronized JsonNode review(CheckJob j, int n, boolean reviewed, String note) {
+        ArrayNode all = (ArrayNode) results(j);
+        if (n < 0 || n >= all.size()) throw new IllegalArgumentException("no such figure");
+        ObjectNode f = (ObjectNode) all.get(n);
+        String clean = note == null ? "" : note.replaceAll("[\\p{Cntrl}&&[^\n]]", "").trim();
+        if (clean.length() > 300) clean = clean.substring(0, 300);
+        f.put("reviewed", reviewed);
+        if (reviewed) { f.put("reviewedAt", Instant.now().toString()); if (!clean.isEmpty()) f.put("reviewNote", clean); else f.remove("reviewNote"); }
+        else { f.remove("reviewedAt"); f.remove("reviewNote"); }
+        j.resultsJson = all.toString();
+        event(j, (reviewed ? "Marked " : "Unmarked ") + f.path("figure").asText() + " as reviewed" + (reviewed && !clean.isEmpty() ? ": " + clean : ""));
+        checks.save(j);
+        return f;
+    }
+
+    /** checks every figure again with another strictness, keeping recipes, review ticks and notes */
+    public synchronized void recheck(CheckJob j, String level) throws Exception {
+        if (!STRICTNESS.contains(level)) throw new IllegalArgumentException("unknown strictness");
+        ArrayNode before = (ArrayNode) results(j);
+        int m0 = j.matched, w0 = j.wrong;
+        List<Result> res = withSheets(j, store -> {
+            try {
+                Opened o = open(j.id);
+                try {
+                    Report r = new Report(j.reportName, ReportReader.read(o.report));
+                    List<Planned> plans = new ArrayList<>();
+                    for (JsonNode f : before) if (f.hasNonNull("recipe") && f.get("recipe").isObject())
+                        plans.add(new Planned(f.get("sentence").asInt(), f.get("figure").asText(), f.path("label").asText(null), f.get("recipe"), null));
+                    return new Checker(store, Checker.slackFor(level)).check(r, plans);
+                } finally { deleteTree(o.dir); }
+            } catch (Exception e) { throw new IllegalStateException(e); }
+        });
+        Map<String, JsonNode> old = new HashMap<>();
+        for (JsonNode f : before) old.put(f.get("sentence").asInt() + "|" + f.get("start").asInt() + "|" + f.get("figure").asText(), f);
+        ArrayNode now = toJson(res);
+        for (JsonNode x : now) {
+            JsonNode o = old.get(x.get("sentence").asInt() + "|" + x.get("start").asInt() + "|" + x.get("figure").asText());
+            if (o == null) continue;
+            for (String k : List.of("fixed", "reviewed", "reviewedAt", "reviewNote")) if (o.has(k)) ((ObjectNode) x).set(k, o.get(k));
+            if (o.has("label") && !x.has("label")) ((ObjectNode) x).set("label", o.get("label"));
+        }
+        j.resultsJson = now.toString();
+        j.matched = 0; j.wrong = 0; j.notChecked = 0;
+        for (JsonNode x : now) switch (x.get("verdict").asText()) { case "MATCHED" -> j.matched++; case "WRONG" -> j.wrong++; default -> j.notChecked++; }
+        String name = switch (level) { case "half" -> "within 0.5%"; case "two" -> "within 2%"; default -> "exact to the digits written"; };
+        event(j, "Checked again, " + name + ": " + m0 + " match and " + w0 + " wrong before, " + j.matched + " and " + j.wrong + " now");
+        j.strictness = level;
+        checks.save(j);
+    }
+
+    /** the report as text with every wrong figure swapped for the number the sheets give */
+    public String corrected(CheckJob j) throws Exception {
+        Opened o = open(j.id);
+        try {
+            Report r = new Report(j.reportName, ReportReader.read(o.report));
+            Map<Integer, List<JsonNode>> bySentence = new TreeMap<>();
+            for (JsonNode f : results(j)) if ("WRONG".equals(f.path("verdict").asText()) && f.hasNonNull("suggestion"))
+                bySentence.computeIfAbsent(f.get("sentence").asInt(), k -> new ArrayList<>()).add(f);
+            Map<Integer, String> replaced = new HashMap<>();
+            for (var e : bySentence.entrySet()) {
+                if (e.getKey() < 0 || e.getKey() >= r.sentences.size()) continue;
+                String s = r.sentences.get(e.getKey());
+                List<JsonNode> fs = e.getValue();
+                fs.sort(Comparator.comparingInt((JsonNode f) -> f.get("start").asInt()).reversed());
+                for (JsonNode f : fs) {
+                    int a = f.get("start").asInt(), b = f.get("end").asInt();
+                    if (a >= 0 && b <= s.length() && a < b && s.substring(a, b).trim().equals(f.get("figure").asText()))
+                        s = s.substring(0, a) + f.get("suggestion").asText() + s.substring(b);
+                }
+                replaced.put(e.getKey(), s);
+            }
+            return r.rebuild(replaced);
+        } finally { deleteTree(o.dir); }
+    }
+
+    /** what changed against the earlier version: fixed, still wrong, newly wrong (figures matched by their sentence) */
+    public JsonNode compare(CheckJob j, CheckJob prev) {
+        ObjectNode out = json.createObjectNode();
+        out.putObject("previous").put("id", prev.id.toString()).put("report", prev.reportName).put("createdAt", prev.createdAt.toString())
+                .put("matched", prev.matched).put("wrong", prev.wrong).put("notChecked", prev.notChecked);
+        Map<String, Deque<JsonNode>> old = new HashMap<>();
+        for (JsonNode f : results(prev)) old.computeIfAbsent(key(f), k -> new ArrayDeque<>()).add(f);
+        ArrayNode fixed = out.putArray("fixed"), still = out.putArray("stillWrong"), fresh = out.putArray("newWrong");
+        int same = 0, added = 0;
+        for (JsonNode f : results(j)) {
+            Deque<JsonNode> q = old.get(key(f));
+            JsonNode was = q == null ? null : q.poll();
+            String now = f.path("verdict").asText();
+            ObjectNode row = json.createObjectNode().put("n", f.get("n").asInt()).put("figure", f.path("figure").asText());
+            if (was == null) { added++; if (now.equals("WRONG")) fresh.add(row.put("why", "new in this version")); continue; }
+            row.put("before", was.path("figure").asText());
+            String then = was.path("verdict").asText();
+            if (then.equals("WRONG") && now.equals("MATCHED")) fixed.add(row);
+            else if (then.equals("WRONG") && now.equals("WRONG")) still.add(row);
+            else if (!then.equals("WRONG") && now.equals("WRONG")) fresh.add(row.put("why", "was " + word(then) + " before"));
+            else same++;
+        }
+        int gone = 0; for (Deque<JsonNode> q : old.values()) gone += q.size();
+        out.put("unchanged", same).put("added", added).put("removed", gone);
+        return out;
+    }
+
+    /** a figure's place in the report, ignoring the numbers themselves, so "rose 12%" and "rose 14%" are the same place */
+    static String key(JsonNode f) {
+        String s = f.path("sentenceText").asText();
+        int a = f.path("start").asInt(-1);
+        String before = a >= 0 && a <= s.length() ? s.substring(0, a) : s;
+        return before.toLowerCase(Locale.ROOT).replaceAll("[\\d.,%$€£₹-]+", "#").replaceAll("\\s+", " ").trim();
     }
 
     /** opening the files means loading them into memory, so only a few such looks run at once on the small server */
@@ -404,6 +560,12 @@ public class CheckService {
             if (x.note != null) o.put("note", x.note);
             if (x.label != null) o.put("label", x.label);
             if (x.recipe != null) { o.set("recipe", x.recipe); o.put("recipeWords", RecipeWords.say(x.recipe)); }
+            if (x.cause != null) o.put("cause", x.cause);
+            if (x.suggestion != null) {
+                o.put("suggestion", x.suggestion);
+                String fixed = Corrector.inSentence(x.sentenceText, x.figure, x.suggestion);
+                if (fixed != null) o.put("suggestedSentence", fixed);
+            }
             ArrayNode c = o.putArray("cells"); x.cells.forEach(c::add);
         }
         return a;

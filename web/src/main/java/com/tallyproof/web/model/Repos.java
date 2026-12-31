@@ -38,6 +38,8 @@ public interface Repos {
     }
     interface Files extends JpaRepository<StoredFile, UUID> {
         List<StoredFile> findByCheckId(UUID checkId);
+        @Query("select f from StoredFile f where f.checkId = ?1 and f.path like 's%'")
+        List<StoredFile> findSheetsOf(UUID checkId);
         boolean existsByCheckId(UUID checkId);
         @org.springframework.data.jpa.repository.Modifying
         @org.springframework.transaction.annotation.Transactional

@@ -16,4 +16,6 @@ public class Result {
     public BigDecimal computed;   // what the source says, from the recipe
     public String note;           // reason for not checking, or what a nearby recipe matched
     public List<String> cells = new ArrayList<>();
+    public String cause;          // for a wrong figure: the likely reason, in plain words
+    public String suggestion;     // for a wrong figure: the number the sheets give, written like the figure
 }

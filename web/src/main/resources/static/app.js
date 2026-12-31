@@ -111,6 +111,7 @@ $('upload').addEventListener('submit', async (e) => {
   fd.append('report', $('report').files[0]);
   for (const f of $('sheets').files) fd.append('sheets', f);
   if ($('notifyme').checked) fd.append('notify', 'true');
+  fd.append('strictness', $('strictness').value);
   $('send').disabled = true;
   try {
     const r = await api('/api/checks', { method: 'POST', body: fd });
@@ -149,7 +150,10 @@ $('notifyrun').addEventListener('change', async () => {
 
 function figRow(f) {
   const d = el('div', { class: 'fig ' + f.verdict + (selected === f.n ? ' on' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(selected === f.n), 'data-n': String(f.n) });
+  const cmp = check.compare ? (check.compare.fixed.some(x => x.n === f.n) ? 'fixed since the last version' : check.compare.newWrong.some(x => x.n === f.n) ? 'new problem' : null) : null;
   d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }),
+    f.reviewed ? el('span', { class: 'tickmark', title: 'Reviewed', text: '✓ reviewed' }) : null,
+    cmp ? el('span', { class: 'chip ' + (cmp === 'new problem' ? 'bad' : 'ok'), text: cmp }) : null,
     f.fixed ? el('span', { class: 'hint', text: 'recipe fixed by you' }) : null));
   d.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end));
   const pick = () => { selected = f.n; drawFigs(); drawPane(); if (window.innerWidth < 900) $('pane').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -194,8 +198,15 @@ async function drawPane() {
   const stale = () => selected !== n || !check || check.id !== id;
   pane.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('h2', { class: 'panefig', text: f.figure })));
   pane.append(verdictLine(f));
-  if (f.note && f.verdict !== 'NOT_CHECKED') pane.append(el('p', { class: 'hint', text: 'Hint: ' + f.note + '.' }));
+  if (f.cause) pane.append(el('p', { class: 'cause' }, el('b', { text: 'Likely cause: ' }), f.cause + '.'));
   const sent = el('div', { class: 'quote ' + f.verdict }); sent.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end)); pane.append(sent);
+  if (f.suggestedSentence || f.suggestion) {
+    const fixText = f.suggestedSentence || f.suggestion;
+    const btn = el('button', { type: 'button', class: 'quiet small', text: 'Copy the corrected sentence' });
+    btn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(fixText); btn.textContent = 'Copied ✓'; } catch (e) { btn.textContent = 'Select the text to copy it'; } setTimeout(() => { btn.textContent = 'Copy the corrected sentence'; }, 1800); });
+    pane.append(el('div', { class: 'fixbox' }, el('div', { class: 'fieldlabel', text: 'Suggested fix, using the number the sheets give' }), el('p', { class: 'fixed', text: fixText }), btn));
+  }
+  pane.append(reviewBox(f));
 
   let tbl = null;
   const wait = el('p', { class: 'hint' }, el('span', { class: 'spinner' }), 'Opening your spreadsheets…');
@@ -257,6 +268,91 @@ async function drawPane() {
       catch (e) { m.className = 'msg error'; m.textContent = e.message; } } })), m, preview);
 }
 
+// the owner's tick that a figure was looked over, with a short note
+function reviewBox(f) {
+  const box = el('div', { class: 'reviewbox' });
+  const cb = el('input', { type: 'checkbox', id: 'rv' + f.n }); cb.checked = !!f.reviewed;
+  const note = el('input', { type: 'text', 'aria-label': 'Review note', maxlength: '300', autocomplete: 'off', placeholder: 'Note for yourself or a colleague, like "asked Priya to fix"…' });
+  note.value = f.reviewNote || '';
+  const m = el('span', { class: 'hint' });
+  const save = async () => {
+    m.textContent = 'Saving…';
+    try { await api('/api/checks/' + check.id + '/figures/' + f.n + '/review', { method: 'POST', json: { reviewed: cb.checked, note: note.value } }); m.textContent = cb.checked ? 'Saved' : 'Unmarked'; await openCheck(check.id, true); }
+    catch (e) { m.className = 'msg error'; m.textContent = e.message; }
+  };
+  cb.addEventListener('change', save);
+  note.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!cb.checked) cb.checked = true; save(); } });
+  box.append(el('label', { class: 'checkline', for: 'rv' + f.n }, cb, ' I\'ve reviewed this figure'), note,
+    f.reviewedAt ? el('div', { class: 'hint', text: 'Reviewed ' + when(f.reviewedAt) }) : null, m);
+  return box;
+}
+
+function drawCompare(c) {
+  const box = $('compare'); box.replaceChildren();
+  const k = c.compare; box.classList.toggle('hidden', !k);
+  if (!k) return;
+  const p = k.previous;
+  box.append(el('div', { class: 'cardhead' }, el('h2', { text: 'Compared with the earlier version' }),
+    el('a', { href: '#' + p.id, class: 'hint', text: p.report + ', ' + when(p.createdAt) })));
+  box.append(el('div', { class: 'counts' },
+    el('span', { class: 'chip ok', text: k.fixed.length + ' fixed' }), el('span', { class: 'chip bad', text: k.stillWrong.length + ' still wrong' }),
+    el('span', { class: 'chip bad', text: k.newWrong.length + ' new problems' }), el('span', { class: 'chip na', text: k.unchanged + ' unchanged' })));
+  const ul = el('ul', { class: 'cmplist' });
+  for (const x of k.fixed) ul.append(el('li', {}, el('b', { class: 'okline', text: 'Fixed: ' }), x.before + ' is now ' + x.figure));
+  for (const x of k.stillWrong) ul.append(el('li', {}, el('b', { class: 'badline', text: 'Still wrong: ' }), x.figure));
+  for (const x of k.newWrong) ul.append(el('li', {}, el('b', { class: 'badline', text: 'New problem: ' }), x.figure + ' (' + x.why + ')'));
+  if (ul.children.length) box.append(ul);
+}
+
+function drawHistory(c) {
+  const ol = $('history'); ol.replaceChildren();
+  const h = [...(c.history || [])].reverse();
+  if (!h.length) ol.append(el('li', { class: 'hint', text: 'Nothing yet.' }));
+  for (const e of h) ol.append(el('li', {}, el('span', { class: 'when', text: when(e.at) }), el('span', { text: e.what })));
+}
+
+function drawTools(c) {
+  const done = c.status === 'DONE';
+  $('tools').classList.toggle('hidden', !done);
+  if (!done) { $('newver').classList.add('hidden'); return; }
+  const base = '/api/checks/' + c.id;
+  $('dlpdf').href = base + '/report.pdf'; $('dlxlsx').href = base + '/export.xlsx'; $('dlcsv').href = base + '/export.csv'; $('dlfixed').href = base + '/corrected.txt';
+  for (const a of ['dlpdf', 'dlxlsx', 'dlcsv', 'dlfixed']) $(a).setAttribute('download', '');
+  $('dlfixed').classList.toggle('hidden', !c.filesKept || !c.wrong);
+  $('strict').value = c.strictness || 'exact';
+  $('strict').disabled = !c.filesKept; $('recheck').disabled = !c.filesKept;
+  $('recheck').title = c.filesKept ? '' : 'Your files were deleted, so the figures can\'t be checked again.';
+  $('nvsheetshint').textContent = c.filesKept ? 'Leave empty to use the same spreadsheets' : 'Add them again: the earlier ones were deleted';
+  $('nvsheets').required = !c.filesKept;
+}
+
+$('recheck').addEventListener('click', async () => {
+  const m = $('tmsg'); m.className = 'msg'; m.textContent = 'Checking every figure again…'; $('recheck').disabled = true;
+  try { const r = await api('/api/checks/' + current + '/strictness', { method: 'POST', json: { level: $('strict').value } }); m.textContent = 'Done: ' + r.matched + ' match, ' + r.wrong + ' wrong.'; await openCheck(current, true); }
+  catch (e) { m.className = 'msg error'; m.textContent = e.message; }
+  finally { $('recheck').disabled = false; }
+});
+$('newverbtn').addEventListener('click', () => {
+  const open = $('newver').classList.toggle('hidden') === false; $('newverbtn').setAttribute('aria-expanded', String(open));
+  if (open) $('newver').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+for (const [inp, box, out] of [['nvreport', 'dropnv', 'nvreportname'], ['nvsheets', 'dropnvs', 'nvsheetsname']]) {
+  const i = $(inp), b = $(box);
+  i.addEventListener('change', () => { const n = [...i.files].map(f => f.name); $(out).textContent = n.join(', '); b.classList.toggle('has', n.length > 0); });
+}
+$('newverform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('nvmsg'); m.className = 'msg'; m.textContent = '';
+  const fd = new FormData();
+  fd.append('report', $('nvreport').files[0]);
+  for (const f of $('nvsheets').files) fd.append('sheets', f);
+  fd.append('previous', current);
+  $('nvsend').disabled = true;
+  try { const r = await api('/api/checks', { method: 'POST', body: fd }); $('newverform').reset(); $('newver').classList.add('hidden'); location.hash = r.id; }
+  catch (err) { m.className = 'msg error'; m.textContent = err.message; }
+  finally { $('nvsend').disabled = false; }
+});
+
 async function openCheck(id, keepSelection) {
   current = id;
   $('home').classList.add('hidden'); $('one').classList.remove('hidden');
@@ -269,10 +365,12 @@ async function openCheck(id, keepSelection) {
   $('meta').textContent = 'Checked ' + when(c.createdAt) + (c.writer ? '. Cells found by ' + c.writer : '');
   drawProgress(c);
   const counts = $('counts'); counts.replaceChildren();
-  if (c.status === 'DONE') counts.append(stat('ok', c.matched, ' match the source'), stat('bad', c.wrong, ' wrong'), stat('na', c.notChecked, " couldn't check"));
+  if (c.status === 'DONE') counts.append(stat('ok', c.matched, ' match the source'), stat('bad', c.wrong, ' wrong'), stat('na', c.notChecked, " couldn't check"),
+    el('div', { class: 'reviewed-line hint', text: 'Reviewed ' + (c.reviewed || 0) + ' of ' + (c.figures || []).length + ' figures' + ((c.strictness && c.strictness !== 'exact') ? '. Strictness: ' + (c.strictness === 'half' ? 'within 0.5%' : 'within 2%') : '') }));
   else if (c.status === 'FAILED') counts.append(el('span', { class: 'badline', text: c.error || 'This check failed.' }));
   else { clearTimeout(poll); poll = setTimeout(() => openCheck(id, true), 2000); }
   const done = c.status === 'DONE';
+  drawCompare(c); drawTools(c); drawHistory(c);
   $('workspace').classList.toggle('hidden', !done);
   $('proofs').classList.toggle('hidden', !done);
   if (done) {

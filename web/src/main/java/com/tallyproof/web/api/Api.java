@@ -89,13 +89,27 @@ public class Api {
     // ------------------------------------------------------------------ checks
 
     @PostMapping(value = "/api/checks", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<?> upload(@RequestParam("report") MultipartFile report, @RequestParam("sheets") List<MultipartFile> sheets,
+    public ResponseEntity<?> upload(@RequestParam("report") MultipartFile report,
+                                    @RequestParam(value = "sheets", required = false) List<MultipartFile> sheets,
                                     @RequestParam(value = "notify", required = false) String notify,
+                                    @RequestParam(value = "strictness", required = false) String strictness,
+                                    @RequestParam(value = "previous", required = false) String previous,
                                     HttpServletRequest req) throws Exception {
         if (report.isEmpty() || !CheckService.REPORT_TYPES.contains(CheckService.ext(report.getOriginalFilename())))
             return err(HttpStatus.BAD_REQUEST, "The report must be a .pdf, .docx, .txt or .md file.");
-        List<MultipartFile> real = sheets.stream().filter(f -> !f.isEmpty()).toList();
-        if (real.isEmpty() || real.size() > CheckService.MAX_SHEETS) return err(HttpStatus.BAD_REQUEST, "Add 1 to " + CheckService.MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
+        if (strictness != null && !strictness.isBlank() && !CheckService.STRICTNESS.contains(strictness))
+            return err(HttpStatus.BAD_REQUEST, "Pick how close the numbers must be: exact, within 0.5% or within 2%.");
+        CheckJob prev = null;
+        if (previous != null && !previous.isBlank()) {
+            UUID pid;
+            try { pid = UUID.fromString(previous.trim()); } catch (IllegalArgumentException e) { return err(HttpStatus.BAD_REQUEST, "That earlier check doesn't exist."); }
+            Optional<CheckJob> p = mine(pid, req);
+            if (p.isEmpty()) return err(HttpStatus.NOT_FOUND, "That earlier check doesn't exist.");
+            prev = p.get();
+            if (strictness == null || strictness.isBlank()) strictness = prev.strictness;
+        }
+        List<MultipartFile> real = sheets == null ? List.of() : sheets.stream().filter(f -> !f.isEmpty()).toList();
+        if ((real.isEmpty() && prev == null) || real.size() > CheckService.MAX_SHEETS) return err(HttpStatus.BAD_REQUEST, "Add 1 to " + CheckService.MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
         for (MultipartFile f : real) if (!CheckService.SHEET_TYPES.contains(CheckService.ext(f.getOriginalFilename())))
             return err(HttpStatus.BAD_REQUEST, "Spreadsheets must be .xlsx or .csv files: " + CheckService.safeName(f.getOriginalFilename()));
         byte[] reportBytes = report.getBytes();
@@ -109,10 +123,11 @@ public class Api {
             sh.add(new CheckService.Upload(f.getOriginalFilename(), b));
         }
         try {
-            CheckJob j = checks.submit(user(req), new CheckService.Upload(report.getOriginalFilename(), reportBytes), sh, "true".equals(notify));
+            CheckJob j = checks.submit(user(req), new CheckService.Upload(report.getOriginalFilename(), reportBytes), sh, "true".equals(notify), strictness, prev);
             return ResponseEntity.ok(Map.of("id", j.id.toString()));
         } catch (CheckService.QuotaException e) { return err(HttpStatus.PAYMENT_REQUIRED, e.getMessage()); }
         catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
+        catch (IllegalArgumentException e) { return err(HttpStatus.BAD_REQUEST, e.getMessage()); }
     }
 
     private ObjectNode summary(CheckJob j) {
@@ -121,6 +136,8 @@ public class Api {
                 .put("createdAt", j.createdAt.toString()).put("matched", j.matched).put("wrong", j.wrong).put("notChecked", j.notChecked);
         if (j.error != null) o.put("error", j.error);
         o.put("notify", Boolean.TRUE.equals(j.notify));
+        o.put("strictness", j.strictness == null ? "exact" : j.strictness);
+        if (j.previousId != null) o.put("previousId", j.previousId.toString());
         if (j.notifiedAt != null) o.put("notifiedAt", j.notifiedAt.toString());
         checks.progress(j).ifPresent(p -> o.putObject("progress").put("stage", p.stage()).put("step", p.step()).put("steps", p.steps())
                 .put("secondsLeft", p.secondsLeft()).put("ahead", p.ahead()));
@@ -150,7 +167,14 @@ public class Api {
         boolean kept = checks.filesKept(j);
         s.put("filesKept", kept);
         if (kept) s.put("filesDeletedBy", j.createdAt.plus(CheckService.KEEP_FILES).toString());
-        s.set("figures", checks.results(j));
+        JsonNode figs = checks.results(j);
+        s.set("figures", figs);
+        int reviewed = 0; for (JsonNode f : figs) if (f.path("reviewed").asBoolean(false)) reviewed++;
+        s.put("reviewed", reviewed);
+        s.set("history", checks.history(j));
+        if (j.previousId != null && j.status == CheckJob.Status.DONE)
+            checkRepo.findById(j.previousId).filter(p -> p.userId.equals(j.userId) && p.status == CheckJob.Status.DONE)
+                    .ifPresent(p -> s.set("compare", checks.compare(j, p)));
         ArrayNode links = s.putArray("proofLinks");
         for (ProofLink p : proofRepo.findByCheckIdOrderByCreatedAtDesc(j.id))
             links.addObject().put("token", p.token).put("url", props.baseUrl().replaceAll("/$", "") + "/p/" + p.token)
@@ -190,7 +214,7 @@ public class Api {
         if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
         if (o.get().status != CheckJob.Status.DONE) return err(HttpStatus.CONFLICT, "This check hasn't finished.");
         if (!limiter.allow("look:" + user(req), 60, 60_000)) return err(HttpStatus.TOO_MANY_REQUESTS, "Too many looks at once. Please wait a minute.");
-        if (!checks.filesKept(o.get())) return err(HttpStatus.GONE, "The files were deleted, so the rows can't be shown. Upload them again.");
+        if (!checks.filesKept(o.get())) return err(HttpStatus.GONE, "The files were deleted, so this needs them uploaded again.");
         return null;
     }
 
@@ -232,6 +256,71 @@ public class Api {
         catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't read those rows."); }
     }
 
+    // ------------------------------------------------------------------ batch 2: review, strictness, downloads, compare
+
+    @PostMapping("/api/checks/{id}/figures/{n}/review")
+    public ResponseEntity<?> review(@PathVariable UUID id, @PathVariable int n, @RequestBody Map<String, Object> body, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
+        if (o.get().status != CheckJob.Status.DONE) return err(HttpStatus.CONFLICT, "This check hasn't finished.");
+        Object note = body.get("note");
+        if (note != null && !(note instanceof String)) return err(HttpStatus.BAD_REQUEST, "The note must be text.");
+        try { return ResponseEntity.ok(checks.review(o.get(), n, Boolean.TRUE.equals(body.get("reviewed")), (String) note)); }
+        catch (IllegalArgumentException e) { return err(HttpStatus.NOT_FOUND, "No such figure."); }
+    }
+
+    @PostMapping("/api/checks/{id}/strictness")
+    public ResponseEntity<?> strictness(@PathVariable UUID id, @RequestBody Map<String, Object> body, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        ResponseEntity<?> stop = needFiles(o, req); if (stop != null) return stop;
+        Object level = body.get("level");
+        if (!(level instanceof String l) || !CheckService.STRICTNESS.contains(l)) return err(HttpStatus.BAD_REQUEST, "Pick exact, within 0.5% or within 2%.");
+        try { checks.recheck(o.get(), l); return ResponseEntity.ok(Map.of("matched", o.get().matched, "wrong", o.get().wrong, "notChecked", o.get().notChecked)); }
+        catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
+        catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't check the figures again. Try again in a minute."); }
+    }
+
+    /** a file to download, named after the report, never cached */
+    private ResponseEntity<byte[]> download(byte[] data, String type, CheckJob j, String suffix) {
+        String base = CheckService.safeName(j.reportName).replaceAll("\\.[A-Za-z0-9]+$", "").replace(' ', '-');
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_TYPE, type)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(base + "-" + suffix).build().toString())
+                .header(HttpHeaders.CACHE_CONTROL, "no-store").header("X-Content-Type-Options", "nosniff").body(data);
+    }
+
+    private ResponseEntity<?> finished(Optional<CheckJob> o) {
+        if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
+        if (o.get().status != CheckJob.Status.DONE) return err(HttpStatus.CONFLICT, "This check hasn't finished.");
+        return null;
+    }
+
+    @GetMapping("/api/checks/{id}/export.csv")
+    public ResponseEntity<?> exportCsv(@PathVariable UUID id, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req); ResponseEntity<?> stop = finished(o); if (stop != null) return stop;
+        return download(Exports.csv(checks.results(o.get())), "text/csv; charset=utf-8", o.get(), "tallyproof.csv");
+    }
+
+    @GetMapping("/api/checks/{id}/export.xlsx")
+    public ResponseEntity<?> exportXlsx(@PathVariable UUID id, HttpServletRequest req) throws Exception {
+        Optional<CheckJob> o = mine(id, req); ResponseEntity<?> stop = finished(o); if (stop != null) return stop;
+        return download(Exports.xlsx(o.get(), checks.results(o.get())), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", o.get(), "tallyproof.xlsx");
+    }
+
+    @GetMapping("/api/checks/{id}/report.pdf")
+    public ResponseEntity<?> pdf(@PathVariable UUID id, HttpServletRequest req) throws Exception {
+        Optional<CheckJob> o = mine(id, req); ResponseEntity<?> stop = finished(o); if (stop != null) return stop;
+        if (!limiter.allow("pdf:" + user(req), 20, 600_000)) return err(HttpStatus.TOO_MANY_REQUESTS, "Too many PDFs at once. Please wait a few minutes.");
+        return download(PdfReport.make(o.get(), checks.results(o.get())), "application/pdf", o.get(), "marked-up.pdf");
+    }
+
+    @GetMapping("/api/checks/{id}/corrected.txt")
+    public ResponseEntity<?> corrected(@PathVariable UUID id, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        ResponseEntity<?> stop = needFiles(o, req); if (stop != null) return stop;
+        try { return download(checks.corrected(o.get()).getBytes(java.nio.charset.StandardCharsets.UTF_8), "text/plain; charset=utf-8", o.get(), "corrected.txt"); }
+        catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't read the report to correct it."); }
+    }
+
     @PostMapping("/api/checks/{id}/delete-files")
     public ResponseEntity<?> deleteFiles(@PathVariable UUID id, HttpServletRequest req) {
         Optional<CheckJob> o = mine(id, req);
@@ -239,6 +328,7 @@ public class Api {
         if (o.get().status == CheckJob.Status.QUEUED || o.get().status == CheckJob.Status.RUNNING)
             return err(HttpStatus.CONFLICT, "The files are still being checked. You can delete them once the check finishes.");
         checks.deleteFiles(o.get());
+        checks.logEvent(o.get(), "Deleted the uploaded files");
         return ResponseEntity.ok(Map.of("ok", true));
     }
 
@@ -250,6 +340,7 @@ public class Api {
         if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
         if (o.get().status != CheckJob.Status.DONE) return err(HttpStatus.CONFLICT, "This check hasn't finished.");
         ProofLink p = proofs.create(o.get(), checks.results(o.get()), Boolean.TRUE.equals(body.get("showNumbers")));
+        checks.logEvent(o.get(), "Made a proof link" + (p.showNumbers ? " with the numbers shown" : " with the numbers hidden"));
         return ResponseEntity.ok(Map.of("token", p.token, "url", props.baseUrl().replaceAll("/$", "") + "/p/" + p.token));
     }
 
@@ -259,6 +350,7 @@ public class Api {
         if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Link not found.");
         o.get().active = false;
         proofRepo.save(o.get());
+        checkRepo.findById(o.get().checkId).ifPresent(j -> checks.logEvent(j, "Turned off a proof link"));
         return ResponseEntity.ok(Map.of("ok", true));
     }
 

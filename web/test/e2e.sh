@@ -6,6 +6,7 @@ C="curl -s --noproxy localhost"
 pass=0; fail=0
 ok() { if [ "$1" = "$2" ]; then pass=$((pass+1)); echo "PASS $3"; else fail=$((fail+1)); echo "FAIL $3 (got '$1', want '$2')"; fi; }
 code() { $C -o /dev/null -w "%{http_code}" "$@"; }
+dl() { f=$1; shift; $C -o "$f" -w "%{http_code}" "$@"; }   # download to a file, print the status
 H='-H X-Tallyproof:1'
 
 lastlink() { grep -a -A1 "SIGN-IN LINK for $1" $LOG | tail -1 | sed 's/.*#//' | tr -d ' \r'; }
@@ -166,6 +167,55 @@ ok "$(code -b $J/c $B/api/checks/$d2/columns) $(code -b $J/c $B/api/checks/$d2/f
 for k in $(seq 1 3); do $C -b $J/c $B/api/checks/$d1/figures/$fn/rows -o /dev/null & done; wait
 ok "$(code -b $J/c $B/api/checks/$d1/figures/$fn/rows)" 200 "several looks at once still work"
 ok "$(find $DATA/uploads -type f 2>/dev/null | wc -l)" 0 "looking at rows leaves no opened files on disk"
+
+# ---- batch 2: fixes, likely causes, review, strictness, exports, PDF, new versions (bob has a free allowance left)
+b1=$($C -b $J/b $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $b1)" DONE "batch 2 check runs"
+$C -b $J/b $B/api/checks/$b1 > $J/b1.json
+ok "$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); w=[f for f in d["figures"] if f["verdict"]=="WRONG"]; print(len(w)>0 and all(f.get("suggestion") and f["suggestion"] in f.get("suggestedSentence","") for f in w if f.get("sourceValue")))')" True "every wrong figure has a suggested fix, written into its sentence"
+ok "$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); w=[f for f in d["figures"] if f["verdict"]=="WRONG"]; print(all(f.get("cause") for f in w))')" True "every wrong figure has a likely cause in plain words"
+ok "$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); print(d["strictness"], d["history"][0]["what"].startswith("Uploaded"), any(h["what"].startswith("Checked:") for h in d["history"]))')" "exact True True" "the check starts exact and its history records the upload and the result"
+ok "$(code -b $J/b $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx -F strictness=loose $B/api/checks)" 400 "an unknown strictness is refused"
+wn=$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); print([f["n"] for f in d["figures"] if f["verdict"]=="WRONG"][0])')
+ok "$($C -b $J/b $H -H 'Content-Type: application/json' -d '{"reviewed":true,"note":"asked Priya to fix"}' $B/api/checks/$b1/figures/$wn/review | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["reviewed"], d["reviewNote"])')" "True asked Priya to fix" "a figure can be marked reviewed with a note"
+ok "$($C -b $J/b $B/api/checks/$b1 | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["reviewed"], any("Marked" in h["what"] and "Priya" in h["what"] for h in d["history"]))')" "1 True" "the review count and the history show it"
+ok "$($C -b $J/b $H -H 'Content-Type: application/json' -d "{\"reviewed\":true,\"note\":\"$(python3 -c 'print("x"*900)')\"}" $B/api/checks/$b1/figures/$wn/review | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["reviewNote"]))')" 300 "a long note is cut to 300 characters"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"reviewed":true,"note":{"a":1}}' $B/api/checks/$b1/figures/$wn/review)" 400 "a note that isn't text is refused"
+ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d '{"reviewed":true}' $B/api/checks/$b1/figures/$wn/review)" 404 "another person can't review someone else's figure"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"reviewed":true}' $B/api/checks/$b1/figures/999/review)" 404 "a figure that doesn't exist can't be reviewed"
+# downloads
+ok "$(dl $J/b1.csv -b $J/b $B/api/checks/$b1/export.csv) $(python3 -c 'print(open("'$J'/b1.csv","rb").read(3).hex())') $(python3 -c 'import csv,json; r=list(csv.reader(open("'$J'/b1.csv",encoding="utf-8-sig"))); d=json.load(open("'$J'/b1.json")); print(len(r)-1==len(d["figures"]), r[0][2])')" "200 efbbbf True Figure in the report" "CSV export: one row per figure, readable by Excel (UTF-8 mark)"
+ok "$(dl $J/b1.xlsx -b $J/b $B/api/checks/$b1/export.xlsx) $(python3 -c 'import openpyxl,json; wb=openpyxl.load_workbook("'$J'/b1.xlsx"); d=json.load(open("'$J'/b1.json")); ws=wb["Figures"]; print(ws.max_row-1==len(d["figures"]), wb["Summary"]["B4"].value==str(d["wrong"]))')" "200 True True" "Excel export: a Figures sheet and a Summary sheet"
+ok "$(dl $J/b1.pdf -b $J/b $B/api/checks/$b1/report.pdf) $(head -c 4 $J/b1.pdf)" "200 %PDF" "marked-up PDF downloads"
+pdftotext $J/b1.pdf $J/b1pdf.txt 2>/dev/null
+ok "$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); import unicodedata; t=unicodedata.normalize("NFKC", open("'$J'/b1pdf.txt").read()); print(all(f["figure"] in t for f in d["figures"]), "Suggested fix" in t, "Likely cause" in t)')" "True True True" "the PDF lists every figure with its fix and likely cause"
+ok "$(code -b $J/c $B/api/checks/$b1/export.csv) $(code -b $J/c $B/api/checks/$b1/report.pdf)" "404 404" "another person can't download someone else's results"
+ok "$($C -b $J/b -D - -o /dev/null $B/api/checks/$b1/export.csv | grep -ci '^content-disposition: attachment')" 1 "downloads come as files, not pages"
+ok "$(dl $J/b1fixed.txt -b $J/b $B/api/checks/$b1/corrected.txt) $(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); t=open("'$J'/b1fixed.txt").read(); w=[f for f in d["figures"] if f["verdict"]=="WRONG" and f.get("suggestedSentence")]; print(all(f["suggestedSentence"] in t for f in w))')" "200 True" "the corrected report has every suggested fix in place"
+# a new version: the corrected report, with the same spreadsheets reused
+b2=$($C -b $J/b $H -F report=@$J/b1fixed.txt -F previous=$b1 $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $b2)" DONE "a new version runs with the same spreadsheets, without uploading them again"
+$C -b $J/b $B/api/checks/$b2 > $J/b2.json
+ok "$(python3 -c 'import json; a=json.load(open("'$J'/b1.json")); b=json.load(open("'$J'/b2.json")); k=b["compare"]; fixable=sum(1 for f in a["figures"] if f["verdict"]=="WRONG" and f.get("suggestedSentence")); print(len(k["fixed"])==fixable, len(k["newWrong"]), b["previousId"]==a["id"], any("same spreadsheets" in h["what"] for h in b["history"]))')" "True 0 True True" "the comparison shows every suggested fix as fixed and no new problems"
+ok "$(code -b $J/c $H -F report=@$J/b1fixed.txt -F previous=$b1 $B/api/checks)" 404 "another person can't build on someone else's check"
+ok "$(code -b $J/b $H -F report=@$J/b1fixed.txt -F previous=not-an-id $B/api/checks)" 400 "a bad earlier-check id is refused"
+# strictness: looser can only turn wrong figures right, never the other way
+ok "$($C -b $J/b $H -H 'Content-Type: application/json' -d '{"level":"two"}' $B/api/checks/$b1/strictness | python3 -c 'import json,sys; d=json.load(sys.stdin); a=json.load(open("'$J'/b1.json")); print(d["wrong"] <= a["wrong"] and d["matched"] >= a["matched"])')" True "checking again within 2% can only turn wrong figures into matches"
+ok "$($C -b $J/b $B/api/checks/$b1 | python3 -c 'import json,sys; d=json.load(sys.stdin); f=[x for x in d["figures"] if x["n"]=='$wn'][0]; print(d["strictness"], f.get("reviewed"), any(h["what"].startswith("Checked again") for h in d["history"]))')" "two True True" "the new strictness is kept, review ticks survive, and the history says so"
+ok "$($C -b $J/b $H -H 'Content-Type: application/json' -d '{"level":"exact"}' $B/api/checks/$b1/strictness | python3 -c 'import json,sys; d=json.load(sys.stdin); a=json.load(open("'$J'/b1.json")); print(d["wrong"]==a["wrong"])')" True "back to exact gives the first result again"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"level":"99"}' $B/api/checks/$b1/strictness) $(code -b $J/c $H -H 'Content-Type: application/json' -d '{"level":"two"}' $B/api/checks/$b1/strictness)" "400 404" "a bad level is refused, and only the owner can change it"
+# changing a recipe clears that figure's review tick
+rb=$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); f=[x for x in d["figures"] if x["n"]=='$wn'][0]; print(json.dumps({"recipe": f.get("recipe") or {"op":"count","table":"x"}}))')
+$C -b $J/b $H -H 'Content-Type: application/json' -d "$rb" $B/api/checks/$b1/figures/$wn/fix > /dev/null
+ok "$($C -b $J/b $B/api/checks/$b1 | python3 -c 'import json,sys; d=json.load(sys.stdin); f=[x for x in d["figures"] if x["n"]=='$wn'][0]; print(f.get("reviewed", False), any(h["what"].startswith("Changed how") for h in d["history"]))')" "False True" "changing how a figure is checked clears its review tick and is logged"
+# a sentence that starts like a spreadsheet formula can't run as one in the CSV
+printf 'Region,Revenue\nNorth,100\n' > $J/inj.csv
+printf '=HYPERLINK("http://example.com","x") said revenue was 100 in North.\n' > $J/inj.txt
+b3=$($C -b $J/b $H -F report=@$J/inj.txt -F sheets=@$J/inj.csv $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $b3)" DONE "a report whose sentence starts with = runs"
+$C -b $J/b $B/api/checks/$b3/export.csv -o $J/inj-out.csv
+ok "$(python3 -c 'import csv; r=list(csv.reader(open("'$J'/inj-out.csv",encoding="utf-8-sig"))); print(all(not c.startswith(("=","+","-","@")) for row in r for c in row), any(c.startswith("'"'"'=") for row in r for c in row))')" "True True" "CSV cells that look like formulas get an apostrophe, so they can't run"
+ok "$(code -b $J/b $H -X POST $B/api/checks/$b2/delete-files) $(code -b $J/b $H -F report=@$J/b1fixed.txt -F previous=$b2 $B/api/checks)" "200 400" "a new version needs spreadsheets again once the earlier ones are deleted"
 
 # free tier: 10 a month
 for i in $(seq 3 10); do
