@@ -57,7 +57,7 @@ async function loadMe() {
     $('k-wrong').textContent = String(m.wrong);
     $('k-rate').textContent = (m.matched + m.wrong) ? Math.round(100 * m.matched / (m.matched + m.wrong)) + '%' : '–';
     return me;
-  } catch (e) { if (e.status === 401 && !isDemo()) location.href = '/'; return null; }
+  } catch (e) { if (e.status === 401 && !isDemo()) location.replace('/#signin'); return null; }
 }
 
 function miniBar(c) {
@@ -615,17 +615,18 @@ async function route() {
   const id = location.hash.slice(1);
   if (isDemo()) {
     const signedIn = await loadMe();
-    $('logout').classList.toggle('hidden', !signedIn); $('signup').classList.toggle('hidden', !!signedIn);
+    $('logout').classList.toggle('hidden', !signedIn); $('signup').classList.toggle('hidden', !!signedIn); $('signinlink').classList.toggle('hidden', !!signedIn);
+    $('brandlink').href = signedIn ? '/app.html' : '/';
     const cta = document.querySelector('#demobar a'); cta.href = signedIn ? '/app.html' : '/#signin'; cta.textContent = signedIn ? 'Check one of my reports' : 'Check my own report';
     openCheck('sample');
     return;
   }
-  $('logout').classList.remove('hidden'); $('signup').classList.add('hidden');
+  $('logout').classList.remove('hidden'); $('signup').classList.add('hidden'); $('signinlink').classList.add('hidden');
   if (id) {
     const [cid, extra] = id.split(':');
     loadMe(); loadClients();
     openCheck(cid).then(() => { if (extra === 'next' && check && check.status === 'DONE') { $('newver').classList.remove('hidden'); $('newverbtn').setAttribute('aria-expanded', 'true'); $('newver').scrollIntoView({ block: 'start' }); } })
-      .catch(e => { if (e.status === 401) location.href = '/'; });
+      .catch(e => { if (e.status === 401) location.replace('/#signin'); });
   }
   else { $('one').classList.add('hidden'); $('home').classList.remove('hidden'); current = null; check = null; loadMe(); loadClients(); loadList(); }
 }

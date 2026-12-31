@@ -37,4 +37,16 @@ $('resend').addEventListener('click', async () => {
 });
 $('otheremail').addEventListener('click', () => { $('codeform').classList.add('hidden'); $('form').classList.remove('hidden'); $('signupnote').classList.remove('hidden'); $('email').focus(); });
 api('/api/me').then(() => { location.href = '/app.html'; }).catch(() => {});
-$('ctatop').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0 }); setTimeout(() => $('email').focus(), 300); });
+// "Sign in" in the header and footer, and the bottom button, all come to the email box at the top and put the cursor in it
+function toSignin(e) {
+  if (e) e.preventDefault();
+  if (location.hash !== '#signin') history.replaceState(null, '', '/#signin');
+  const box = $('codeform').classList.contains('hidden') ? $('email') : $('code');
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ($('signin').scrollIntoView) $('signin').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  box.focus({ preventScroll: true });
+  $('signin').classList.remove('flash'); void $('signin').offsetWidth; $('signin').classList.add('flash');
+}
+for (const id of ['ctatop', 'navsignin', 'footsignin']) $(id).addEventListener('click', toSignin);
+window.addEventListener('hashchange', () => { if (location.hash === '#signin') toSignin(); });
+if (location.hash === '#signin') toSignin();

@@ -99,6 +99,18 @@ ok(!d.querySelector('#demobar').classList.contains('hidden') && d.querySelectorA
 ok(d.querySelector('#signup') && !d.querySelector('#signup').classList.contains('hidden') && d.querySelector('#logout').classList.contains('hidden'), 'the sample offers "Check my own report" instead of Sign out');
 ok(/two digits look swapped/.test(d.querySelector('#pane').textContent) || /Likely cause/.test(d.querySelector('#pane').textContent), 'the sample opens on a wrong figure with its likely cause');
 { const s2 = await page('/sample'); ok(!s2.querySelector('#demobar').classList.contains('hidden') && s2.querySelectorAll('#figs .fig').length === 11, 'the sample also opens at its own address, /sample'); }
+ok(d.querySelector('#signinlink') && !d.querySelector('#signinlink').classList.contains('hidden') && d.querySelector('#brandlink').getAttribute('href') === '/', 'signed out, the sample header offers Sign in and the logo goes home');
+{ // signed out, every Sign in link on the home page leads to the email box and puts the cursor in it
+  const h = await page('/');
+  const links = ['#navsignin', '#footsignin', '#ctatop'].map(q => h.querySelector(q));
+  ok(links.every(a => a && a.getAttribute('href') === '/#signin'), 'header, footer and bottom Sign in links point at the email box, not at the app page');
+  for (const a of links) { h.querySelector('#trysample').focus(); a.click(); ok(h.activeElement === h.querySelector('#email'), 'pressing ' + a.textContent.trim() + ' puts the cursor in the email box'); }
+  const h2 = await page('/#signin'); ok(h2.activeElement === h2.querySelector('#email'), 'arriving at /#signin (from an ended session) puts the cursor in the email box');
+}
+{ // signed out, the app page sends you to the email box instead of the top of the home page
+  const r = await fetch(B + '/app.html'); const html = await r.text(); ok(r.status === 200 && html.includes('id="signinlink"'), 'app page loads signed out');
+  const js = await (await fetch(B + '/app.js')).text(); ok(js.includes("location.replace('/#signin')") && !/401[^;]*location.href = '\/'/.test(js), 'an ended or missing session lands on the email box');
+}
 const unsure = d.querySelector('#figs .fig.NOT_CHECKED'); unsure.click(); await sleep(1500);
 const btns = [...d.querySelectorAll('#pane .nextsteps button')].map(b => b.textContent);
 ok(btns.includes('Pick the cells myself') && btns.includes('Not a figure to check'), "a can't-tell figure offers next steps");

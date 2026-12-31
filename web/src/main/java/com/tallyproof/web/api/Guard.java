@@ -92,8 +92,11 @@ public class Guard implements Filter {
             if (to != null) { res.setStatus(301); res.setHeader("Location", to); return; }
             if (!path.startsWith("/fonts/")) res.setHeader("Cache-Control", "no-cache");
             // private pages and proof links stay out of search results
-            if (path.startsWith("/p/") || path.equals("/app.html") || path.equals("/signin.html") || path.equals("/proof.html"))
+            if (path.startsWith("/p/") || path.startsWith("/lab/") || path.equals("/app.html") || path.equals("/signin.html") || path.equals("/proof.html"))
                 res.setHeader("X-Robots-Tag", "noindex, nofollow");
+            // /lab holds design previews (the emails as they look in a mail app, 3D ideas); the email previews need their inline styles
+            if (path.startsWith("/lab/"))
+                res.setHeader("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
             chain.doFilter(q, s); return;
         }
         res.setHeader("X-Robots-Tag", "noindex");

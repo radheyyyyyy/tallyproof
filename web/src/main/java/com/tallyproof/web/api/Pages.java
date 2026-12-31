@@ -55,14 +55,21 @@ public class Pages {
                 .replace("<title>My checks | Tickfig</title>",
                         "<title>Sample check: every figure in a report traced to its spreadsheet | Tickfig</title>\n"
                                 + "<meta name=\"description\" content=\"See a finished Tickfig check of a made-up sales report: which figures match the spreadsheet, which are wrong, by how much, and the fix for each.\">\n"
-                                + "<link rel=\"canonical\" href=\"" + attr(base()) + "/sample\">");
+                                + "<link rel=\"canonical\" href=\"" + attr(base()) + "/sample\">\n"
+                                + "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Tickfig\">\n"
+                                + "<meta property=\"og:title\" content=\"A sample Tickfig check: every figure traced to its spreadsheet\">\n"
+                                + "<meta property=\"og:description\" content=\"Which figures match the spreadsheet, which are wrong, by how much, and the fix for each.\">\n"
+                                + "<meta property=\"og:url\" content=\"" + attr(base()) + "/sample\">\n"
+                                + "<meta property=\"og:image\" content=\"" + attr(base()) + "/brand/og.png\">\n"
+                                + "<meta property=\"og:image:alt\" content=\"Tickfig: a report figure marked wrong, with what the spreadsheet says\">\n"
+                                + "<meta name=\"twitter:card\" content=\"summary_large_image\">");
         return html(page);
     }
 
     @GetMapping(value = "/robots.txt", produces = "text/plain;charset=UTF-8")
     @ResponseBody
     public String robots() {
-        return "User-agent: *\nAllow: /\nAllow: /sample\nDisallow: /api/\nDisallow: /app.html\nDisallow: /signin.html\nDisallow: /p/\n\nSitemap: " + base() + "/sitemap.xml\n";
+        return "User-agent: *\nAllow: /\nAllow: /sample\nDisallow: /api/\nDisallow: /app.html\nDisallow: /signin.html\nDisallow: /p/\nDisallow: /lab/\n\nSitemap: " + base() + "/sitemap.xml\n";
     }
 
     @GetMapping(value = "/sitemap.xml", produces = "application/xml;charset=UTF-8")
