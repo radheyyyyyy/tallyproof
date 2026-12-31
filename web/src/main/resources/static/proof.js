@@ -12,12 +12,15 @@ async function load() {
   const c = rec.counts;
   $('summary').textContent = c.matched + ' of ' + c.total + ' figures match the source spreadsheet' + (c.wrong ? ', and ' + c.wrong + ' do not' : '') + '. Checked ' + when(rec.checkedAt) + '.' + (rec.numbersShown ? '' : ' The owner chose to hide the numbers.');
   $('counts').append(el('span', { class: 'chip ok', text: c.matched + ' match' }), el('span', { class: 'chip bad', text: c.wrong + ' wrong' }), el('span', { class: 'chip na', text: c.notChecked + " couldn't check" }));
+  const checked = c.matched + c.wrong, pct = checked ? Math.round(100 * c.matched / checked) : 0;
+  $('ring').style.setProperty('--p', String(pct));
+  $('ringnum').replaceChildren(String(c.matched) + '/' + String(checked), el('small', { text: 'match' }));
   $('sig').replaceChildren(proof.signatureValid ? el('span', { class: 'okline', text: 'Signed by Tallyproof. The record has not been changed since the link was made.' }) : el('span', { class: 'badline', text: 'Warning: the signature does not match this record.' }));
   for (const f of rec.figures) {
     const d = el('div', { class: 'fig ' + f.verdict });
     d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }), f.recipeFixedByOwner ? el('span', { class: 'hint', text: '(recipe set by the owner)' }) : null));
     d.append(sentenceWithFigure(f.sentence, f.figure, -1, -1));
-    if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail', text: 'The source gives ' + f.sourceValue + '.' }));
+    if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail src', text: 'The source gives ' + f.sourceValue + '.' }));
     if (f.howChecked) d.append(el('div', { class: 'detail', text: 'Checked as: ' + f.howChecked }));
     if (f.note && f.verdict !== 'MATCHED') d.append(el('div', { class: 'detail', text: f.note }));
     $('figs').append(d);

@@ -5,19 +5,20 @@ async function loadMe() {
     const me = await api('/api/me');
     $('who').textContent = me.email;
     $('usage').textContent = 'Free plan: ' + me.used + ' of ' + me.limit + ' checks used this month.' + (me.ai ? '' : ' Recipes are written by the built-in rules (no AI set up).');
+    $('meterbar').style.width = Math.min(100, Math.round(100 * me.used / Math.max(1, me.limit))) + '%';
   } catch (e) { if (e.status === 401) location.href = '/'; }
 }
 
 async function loadList() {
   const ul = $('checks'); ul.replaceChildren();
   const list = await api('/api/checks');
-  if (!list.length) { ul.append(el('li', { class: 'hint', text: 'No checks yet.' })); return; }
+  if (!list.length) { ul.append(el('li', { class: 'hint', text: 'No checks yet. Drop a report and its spreadsheets above to start.' })); return; }
   for (const c of list) {
     let state;
     if (c.status === 'DONE') state = el('span', { class: 'counts' },
       el('span', { class: 'chip ok', text: c.matched + ' match' }), el('span', { class: 'chip bad', text: c.wrong + ' wrong' }), el('span', { class: 'chip na', text: c.notChecked + ' not checked' }));
     else if (c.status === 'FAILED') state = el('span', { class: 'badline', text: 'Failed: ' + (c.error || '') });
-    else state = el('span', { class: 'hint', text: 'Checking…' });
+    else state = el('span', { class: 'hint' }, el('span', { class: 'spinner' }), 'Checking…');
     ul.append(el('li', {}, el('span', {}, el('a', { href: '#' + c.id, text: c.report }), el('div', { class: 'hint', text: when(c.createdAt) })), state));
   }
 }
@@ -27,7 +28,7 @@ function figureBlock(f) {
   d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: VERDICT[f.verdict] }), el('b', { text: f.figure }),
     f.fixed ? el('span', { class: 'hint', text: '(recipe fixed by you)' }) : null));
   d.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end));
-  if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail', text: 'The source gives ' + f.sourceValue + '.' }));
+  if (f.verdict === 'WRONG' && f.sourceValue) d.append(el('div', { class: 'detail src', text: 'The source gives ' + f.sourceValue + '.' }));
   if (f.note) d.append(el('div', { class: 'detail', text: f.verdict === 'NOT_CHECKED' ? 'Why not: ' + f.note : 'Hint: ' + f.note + '.' }));
   const how = el('details', {}, el('summary', { text: 'How it was checked, and fix it' }));
   if (f.recipeWords) how.append(el('div', { class: 'detail', text: 'Recipe: ' + f.recipeWords }));
@@ -36,7 +37,7 @@ function figureBlock(f) {
   const ta = el('textarea', { 'aria-label': 'Recipe' });
   ta.value = JSON.stringify(f.recipe || { op: 'sum', table: '', column: '', where: {} }, null, 2);
   const m = el('div', { class: 'msg' });
-  const btn = el('button', { class: 'quiet', text: 'Re-check with this recipe', onclick: async () => {
+  const btn = el('button', { class: 'quiet small', text: 'Re-check with this recipe', onclick: async () => {
     m.className = 'msg'; m.textContent = '';
     let recipe; try { recipe = JSON.parse(ta.value); } catch (e) { m.className = 'msg error'; m.textContent = 'That isn\'t valid JSON.'; return; }
     try { await api('/api/checks/' + current + '/figures/' + f.n + '/fix', { method: 'POST', json: { recipe } }); openCheck(current); }
@@ -47,6 +48,18 @@ function figureBlock(f) {
   return d;
 }
 
+// a big-number card; the label keeps its leading space so the card's text reads "7 match the source"
+function stat(kind, n, label) { return el('div', { class: 'stat ' + kind }, el('b', { text: String(n) }), el('span', { text: label })); }
+
+// file pickers: show what was picked, and light up while a file is dragged over
+for (const [inp, box, out] of [['report', 'dropreport', 'reportname'], ['sheets', 'dropsheets', 'sheetsname']]) {
+  const i = $(inp), b = $(box);
+  const show = () => { const names = [...i.files].map(f => f.name); $(out).textContent = names.join(', '); b.classList.toggle('has', names.length > 0); };
+  i.addEventListener('change', show);
+  i.addEventListener('dragenter', () => b.classList.add('over'));
+  for (const ev of ['dragleave', 'drop']) i.addEventListener(ev, () => b.classList.remove('over'));
+}
+
 async function openCheck(id) {
   current = id;
   $('home').classList.add('hidden'); $('one').classList.remove('hidden');
@@ -55,9 +68,9 @@ async function openCheck(id) {
   $('meta').textContent = 'Checked ' + when(c.createdAt) + (c.writer ? ' · recipes by ' + c.writer : '');
   const counts = $('counts'); counts.replaceChildren();
   if (c.status === 'DONE') {
-    counts.append(el('span', { class: 'chip ok', text: c.matched + ' match the source' }), el('span', { class: 'chip bad', text: c.wrong + ' wrong' }), el('span', { class: 'chip na', text: c.notChecked + " couldn't check" }));
+    counts.append(stat('ok', c.matched, ' match the source'), stat('bad', c.wrong, ' wrong'), stat('na', c.notChecked, " couldn't check"));
   } else if (c.status === 'FAILED') counts.append(el('span', { class: 'badline', text: c.error || 'This check failed.' }));
-  else { counts.append(el('span', { class: 'hint', text: 'Checking… this page updates by itself.' })); clearTimeout(poll); poll = setTimeout(() => openCheck(id), 1500); }
+  else { counts.append(el('span', { class: 'hint' }, el('span', { class: 'spinner' }), 'Checking… this page updates by itself.')); clearTimeout(poll); poll = setTimeout(() => openCheck(id), 1500); }
   $('proofs').classList.toggle('hidden', c.status !== 'DONE');
   const figs = $('figs'); figs.replaceChildren();
   const order = { WRONG: 0, NOT_CHECKED: 1, MATCHED: 2 };
@@ -68,8 +81,8 @@ async function openCheck(id) {
     links.append(el('li', {},
       el('span', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.url }), el('div', { class: 'hint', text: (l.showNumbers ? 'Numbers shown' : 'Numbers hidden') + ' · ' + (l.active ? 'expires ' + when(l.expires) : 'turned off or expired') })),
       l.active ? el('span', { class: 'row' },
-        el('button', { class: 'quiet', text: 'Copy', onclick: () => navigator.clipboard.writeText(l.url) }),
-        el('button', { class: 'danger', text: 'Turn off', onclick: async () => { await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
+        el('button', { class: 'quiet small', text: 'Copy', onclick: (e) => { navigator.clipboard.writeText(l.url); e.target.textContent = 'Copied ✓'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1500); } }),
+        el('button', { class: 'danger small', text: 'Turn off', onclick: async () => { await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
   }
   $('files').textContent = c.filesKept ? 'Kept encrypted until ' + when(c.filesDeletedBy) + ', so you can fix a recipe. Then deleted.' : 'Deleted. Results keep only the figures and the cells used.';
   $('delfiles').classList.toggle('hidden', !c.filesKept);
@@ -90,7 +103,7 @@ $('upload').addEventListener('submit', async (e) => {
   fd.append('report', $('report').files[0]);
   for (const f of $('sheets').files) fd.append('sheets', f);
   $('send').disabled = true;
-  try { const r = await api('/api/checks', { method: 'POST', body: fd }); location.hash = r.id; }
+  try { const r = await api('/api/checks', { method: 'POST', body: fd }); $('upload').reset(); for (const x of ['reportname', 'sheetsname']) $(x).textContent = ''; for (const x of ['dropreport', 'dropsheets']) $(x).classList.remove('has'); location.hash = r.id; }
   catch (err) { m.className = 'msg error'; m.textContent = err.message; }
   finally { $('send').disabled = false; }
 });

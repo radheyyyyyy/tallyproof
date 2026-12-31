@@ -1,14 +1,20 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in to Tallyproof</title><link rel="stylesheet" href="/style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark light">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<title>Sign in to Tallyproof</title>
+</head>
 <body>
-<header class="top"><a class="brand" href="/">Tally<span>proof</span></a></header>
-<main>
-  <div class="card">
-    <h2>Sign in to Tallyproof</h2>
+<header class="top"><a class="brand" href="/">Tally<span>proof</span></a><nav class="nav"><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button></nav></header>
+<main class="center">
+  <div class="card rise">
+    <div class="seal">✓</div>
+    <h2>Almost in</h2>
     <p>Press the button to finish signing in on this device.</p>
-    <button id="go">Sign in</button>
+    <button id="go" class="accent">Sign in to Tallyproof</button>
     <div class="msg" id="msg"></div>
   </div>
 </main>

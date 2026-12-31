@@ -10,3 +10,4 @@ $('form').addEventListener('submit', async (e) => {
   finally { $('go').disabled = false; }
 });
 api('/api/me').then(() => { location.href = '/app.html'; }).catch(() => {});
+$('ctatop').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0 }); setTimeout(() => $('email').focus(), 300); });

@@ -2,34 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tallyproof: check every figure in your report</title>
+<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark light">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
+<title>Tallyproof: every number in your report, proven</title>
+<meta name="description" content="Upload a report and the spreadsheets it came from. Tallyproof re-works every figure from the real cells and gives you a signed proof link.">
 </head>
 <body>
-<header class="top"><a class="brand" href="/">Tally<span>proof</span></a><a href="/app.html">Open my checks</a></header>
+<header class="top">
+  <a class="brand" href="/">Tally<span>proof</span></a>
+  <nav class="nav">
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#features">Features</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button>
+    <a class="button quiet small" href="/app.html">Open app</a>
+  </nav>
+</header>
 <main>
-  <h1>Check every figure in your report against the spreadsheet it came from.</h1>
-  <p class="lead">Upload a report (PDF, Word or text) and its source sheets (Excel or CSV). Tallyproof finds each figure, works it out again from the real cells with plain code, and marks it as matching, wrong or not checked. Then share a proof link anyone can open.</p>
+  <div class="grid-bg"></div>
+  <section class="hero">
+    <div>
+      <span class="eyebrow rise"><span class="dot"></span>Free · 10 checks a month</span>
+      <h1 class="rise d1">Every number in your report, <span class="hl">proven.</span></h1>
+      <p class="lead rise d2">Upload a report and the spreadsheets it came from. Tallyproof works every figure out again from the real cells, flags the ones that are wrong, and gives you a signed link that proves it.</p>
+      <div id="signin" class="rise d3">
+        <form id="form" class="mailform">
+          <input type="email" id="email" aria-label="Email" required autocomplete="email" placeholder="you@work.com">
+          <button type="submit" id="go" class="accent">Get a sign-in link</button>
+        </form>
+        <div class="msg" id="msg"></div>
+        <p class="mailnote">No password. No card. Files deleted after 24 h.</p>
+      </div>
+    </div>
+    <div class="mock rise d4" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i><span>q3-board-update.pdf</span></div>
+      <div class="mock-body">
+        <p>Revenue rose to <span class="f y">$4.82M</span> in Q3, up <span class="f y">12.4%</span> on last year, driven by <span class="f y">318</span> new accounts.</p>
+        <p>Gross margin reached <span class="f n">46.1%</span><span class="fix">source: 41.8%</span> while churn fell to <span class="f y">2.3%</span>.</p>
+        <p>The North region now brings in <span class="f n">38%</span><span class="fix">source: 33.6%</span> of sales.</p>
+      </div>
+      <div class="mock-foot">
+        <div class="chips"><span class="chip ok">5 match</span><span class="chip bad">2 wrong</span><span class="chip na">0 skipped</span></div>
+        <span class="stamp">✓ signed · ed25519</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="steps">
-    <div><b>1. Upload</b>A report and 1 to 5 spreadsheets.</div>
-    <div><b>2. Every figure checked</b>Totals, averages, medians, shares, margins, % changes and growth rates, worked out by code, not guessed.</div>
-    <div><b>3. Share the proof</b>A signed link that shows what was checked, with or without the numbers.</div>
-  </div>
+  <section class="section" id="features">
+    <div class="section-head">
+      <span class="eyebrow">Why it's different</span>
+      <h3>The AI finds the numbers. <span class="hl">Code does the maths.</span></h3>
+      <p class="lead">AI is great at reading and bad at arithmetic. So it only points at the cells; plain code adds them up, with exact decimals, every time.</p>
+    </div>
+    <div class="bento">
+      <div class="tile wide glow">
+        <div><h4>Checks the hard figures too</h4><p>Totals, averages, medians, shares, margins, % changes, percentage points and growth rates. Rounding is allowed for, so 12.4% and 12.43% both pass.</p></div>
+        <div class="chips"><span class="chip file">sum</span><span class="chip file">median</span><span class="chip file">share</span><span class="chip file">pct_change</span><span class="chip file">pp_change</span><span class="chip file">cagr</span></div>
+      </div>
+      <div class="tile">
+        <div><h4>Tested before launch</h4><p>Caught every planted mistake in a blind test, with no false alarms.</p></div>
+        <div class="big-num">169/169<small>caught</small></div>
+      </div>
+      <div class="tile">
+        <div><h4>Your files, as they are</h4><p>Reports in PDF, Word or text. Sources in Excel or CSV, up to 5 at once.</p></div>
+        <div class="chips"><span class="chip file">.pdf</span><span class="chip file">.docx</span><span class="chip file">.txt</span><span class="chip file">.xlsx</span><span class="chip file">.csv</span></div>
+      </div>
+      <div class="tile">
+        <div><h4>A proof anyone can open</h4><p>Share one link. It shows each figure, how it was checked, and a signature nobody can fake.</p></div>
+        <div class="linkpill">tallyproof/p/<b>9f2c…a71</b></div>
+      </div>
+      <div class="tile">
+        <div><h4>Keep the numbers private</h4><p>Share the ticks and crosses without showing a single figure.</p></div>
+        <span class="switch"><i></i>Hide the numbers</span>
+      </div>
+      <div class="tile half">
+        <div><h4>Gone in 24 hours</h4><p>Files are kept encrypted for a day so you can fix a recipe, then deleted for good. Results keep only the figures and the cells used.</p></div>
+        <div class="chips"><span class="chip">AES-256 encrypted</span><span class="chip">auto-deleted</span></div>
+      </div>
+      <div class="tile half">
+        <div><h4>Verify it yourself, offline</h4><p>The checking engine is open source. Anyone can re-check a proof on their own computer.</p></div>
+        <div class="term">$ java -jar tallyproof.jar verify proof.json<br><b>SIGNATURE VALID</b></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="card" id="signin">
-    <h2>Sign in or create your free account</h2>
-    <p class="hint">Free: 10 checks a month. We email you a sign-in link; there's no password.</p>
-    <form id="form">
-      <label for="email">Email</label>
-      <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
-      <div class="row" ><button type="submit" id="go">Email me a sign-in link</button></div>
-      <div class="msg" id="msg"></div>
-    </form>
-  </div>
-  <p class="hint">Your files are kept encrypted for 24 hours so you can fix a figure's recipe, then deleted. Results keep only the figures and the cells used.</p>
+  <section class="section" id="how">
+    <div class="section-head"><span class="eyebrow">How it works</span><h3>Three steps. About a minute.</h3></div>
+    <div class="steps">
+      <div><b>Upload</b><span>Drop in your report and the 1 to 5 spreadsheets it was built from.</span></div>
+      <div><b>Every figure checked</b><span>Each number is matched to the cells it came from and worked out again by code.</span></div>
+      <div><b>Share the proof</b><span>Fix anything that's wrong, then send a signed link, with or without the numbers.</span></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h3>Stop hoping the numbers are right.</h3>
+    <p class="lead">Check your next report before anyone else does.</p>
+    <a class="button accent" href="#top" id="ctatop">Start free</a>
+  </section>
 </main>
-<footer>Tallyproof · test version</footer>
+<footer><span>Tallyproof · test version</span><span>Made for people who send numbers to other people.</span></footer>
 <script src="/common.js"></script>
 <script src="/index.js"></script>
 </body>

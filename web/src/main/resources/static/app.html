@@ -1,45 +1,66 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My checks · Tallyproof</title><link rel="stylesheet" href="/style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark light">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<title>My checks · Tallyproof</title>
+</head>
 <body>
-<header class="top"><a class="brand" href="/app.html">Tally<span>proof</span></a>
-  <div class="row"><span class="hint" id="who"></span><button class="quiet" id="logout">Sign out</button></div></header>
-<main>
+<header class="top">
+  <a class="brand" href="/app.html">Tally<span>proof</span></a>
+  <nav class="nav"><span class="who" id="who"></span><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button><button class="quiet small" id="logout">Sign out</button></nav>
+</header>
+<main class="narrow">
   <div id="home">
-    <div class="card">
-      <h2>Check a report</h2>
-      <p class="hint" id="usage"></p>
+    <div class="apphead rise">
+      <h1>Check a report</h1>
+      <div class="usage"><span class="hint" id="usage"></span><div class="meter"><i id="meterbar"></i></div></div>
+    </div>
+    <div class="card rise d1">
       <form id="upload">
-        <label for="report">Report (.pdf, .docx, .txt or .md)</label>
-        <input type="file" id="report" accept=".pdf,.docx,.txt,.md" required>
-        <label for="sheets">Source spreadsheets (.xlsx or .csv, 1 to 5)</label>
-        <input type="file" id="sheets" accept=".xlsx,.csv" multiple required>
-        <p class="hint">Each sheet becomes a table. The first row must hold the column names.</p>
-        <button type="submit" id="send">Check figures</button>
+        <div class="drops">
+          <label class="drop" id="dropreport" for="report">
+            <span class="ico">DOC</span>
+            <b>Your report</b>
+            <span class="types">.pdf · .docx · .txt · .md</span>
+            <span class="picked" id="reportname"></span>
+            <input type="file" id="report" accept=".pdf,.docx,.txt,.md" required>
+          </label>
+          <label class="drop" id="dropsheets" for="sheets">
+            <span class="ico">XLS</span>
+            <b>Source spreadsheets</b>
+            <span class="types">.xlsx · .csv · 1 to 5 files</span>
+            <span class="picked" id="sheetsname"></span>
+            <input type="file" id="sheets" accept=".xlsx,.csv" multiple required>
+          </label>
+        </div>
+        <div class="formfoot">
+          <span class="hint">Each sheet becomes a table. The first row must hold the column names.</span>
+          <button type="submit" id="send" class="accent">Check figures →</button>
+        </div>
         <div class="msg" id="umsg"></div>
       </form>
     </div>
-    <div class="card"><h2>My checks</h2><ul class="list" id="checks"></ul></div>
+    <div class="card rise d2"><div class="cardhead"><h2>My checks</h2></div><ul class="list" id="checks"></ul></div>
   </div>
 
   <div id="one" class="hidden">
-    <p><a href="/app.html" id="back">← All checks</a></p>
-    <h1 id="title"></h1>
-    <p class="hint" id="meta"></p>
+    <a href="/app.html" id="back" class="back">← All checks</a>
+    <h1 class="page" id="title"></h1>
+    <p class="meta" id="meta"></p>
     <div class="counts" id="counts"></div>
     <div class="card" id="proofs">
-      <h2>Share a proof link</h2>
-      <p class="hint">Anyone with the link can see which figures match. Links expire after 90 days, and you can turn one off at any time.</p>
-      <div class="row">
-        <label class="row"><input type="checkbox" id="shownums"> Show the numbers (unticked: only the marks and how each was checked)</label>
-      </div>
-      <button id="mkproof">Make a proof link</button>
+      <div class="cardhead"><h2>Share a proof link</h2><span class="hint">Expires after 90 days</span></div>
+      <p class="hint">Anyone with the link sees which figures match and how each was checked. You can turn a link off at any time.</p>
+      <label class="checkline"><input type="checkbox" id="shownums"> Show the numbers (unticked: only the marks and the method)</label>
+      <button id="mkproof" class="accent">Make a proof link</button>
       <div class="msg" id="pmsg"></div>
       <ul class="list" id="links"></ul>
     </div>
-    <div class="card"><h2>Every figure</h2><div id="figs"></div></div>
-    <div class="card" id="filesbox"><h2>Your files</h2><p class="hint" id="files"></p><button class="danger" id="delfiles">Delete my files now</button></div>
+    <div class="card"><div class="cardhead"><h2>Every figure</h2><span class="hint">Wrong ones first</span></div><div id="figs"></div></div>
+    <div class="card" id="filesbox"><div class="cardhead"><h2>Your files</h2><button class="danger small" id="delfiles">Delete my files now</button></div><p class="hint" id="files"></p></div>
   </div>
 </main>
 <script src="/common.js"></script>
