@@ -1,5 +1,5 @@
 # Tallyproof web checker. Render (or any Docker host) builds this on every push.
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY pom.xml .
 COPY engine engine
