@@ -24,11 +24,28 @@ public class Guard implements Filter {
     private final AuthService auth; private final RateLimiter limiter; private final com.tallyproof.web.AppProps props;
     public Guard(AuthService auth, RateLimiter limiter, com.tallyproof.web.AppProps props) { this.auth = auth; this.limiter = limiter; this.props = props; }
 
-    /** the person's address: behind a host's proxy it is the last X-Forwarded-For entry, which the proxy itself adds */
+    /** how many proxies of the host add themselves to X-Forwarded-For after the visitor's address (Render: 3) */
+    static int proxyHops = Integer.parseInt(System.getenv().getOrDefault("TALLYPROOF_PROXY_HOPS", "3"));
+    private static final java.util.concurrent.atomic.AtomicInteger shown = new java.util.concurrent.atomic.AtomicInteger();
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Guard.class);
+
+    /**
+     * The person's address, used for rate limits. Behind a host, the visitor can write anything into
+     * X-Forwarded-For, so we never take its first entry. Render's traffic passes through Cloudflare, which always
+     * replaces CF-Connecting-IP with the real address, so that comes first; otherwise we count proxyHops entries
+     * back from the end, which only the host's own proxies write.
+     */
     public static String clientIp(HttpServletRequest r, boolean behindProxy) {
         if (behindProxy) {
+            if (shown.getAndIncrement() < 10)
+                log.info("address headers seen: remote={} cf-connecting-ip={} x-forwarded-for={}", r.getRemoteAddr(), r.getHeader("CF-Connecting-IP"), r.getHeader("X-Forwarded-For"));
+            String cf = r.getHeader("CF-Connecting-IP");
+            if (cf != null && !cf.isBlank() && cf.length() < 64) return cf.trim();
             String x = r.getHeader("X-Forwarded-For");
-            if (x != null && !x.isBlank()) { String[] parts = x.split(","); return parts[parts.length - 1].trim(); }
+            if (x != null && !x.isBlank()) {
+                String[] parts = x.split(",");
+                return parts[Math.max(0, parts.length - proxyHops)].trim();
+            }
         }
         return r.getRemoteAddr();
     }
