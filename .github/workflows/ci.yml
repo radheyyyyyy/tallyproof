@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # A throwaway test database. Its password is made fresh for each run and never stored anywhere.
       - name: Start a test PostgreSQL with a one-run password
         run: |
