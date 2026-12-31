@@ -12,21 +12,21 @@
   --tick: #0e9f6e; --tick-wash: #e4f5ee; --pencil: #d92d3a; --pencil-wash: #fbe9ea; --unsure: #7b8a9e; --unsure-wash: #eef1f5;
   --seal: #14325e; --focus: #2b6cff;
   /* colours the 3D scene reads */
-  --paper-3d: #ffffff; --band-3d: #dfe6ee; --cell-3d: #12294a; --trace-3d: #cfe0ff; --seal-3d: #14325e; --seal-ring-3d: #c9d6e8; --trace-line: #12b981;
+  --paper-3d: #ffffff; --band-3d: #dfe6ee; --cell-3d: #eef2f6; --trace-3d: #cfe0ff; --seal-3d: #14325e; --seal-ring-3d: #c9d6e8; --trace-line: #2b6cff;
   --ok: var(--tick); --bad: var(--pencil);
   --display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --text: "Plex", "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   color-scheme: light;
 }
-:root:not([data-font="serif"]) { --display: "Mona Sans", -apple-system, "Segoe UI", sans-serif; --text: "Mona Sans", -apple-system, "Segoe UI", sans-serif; }
-:root:not([data-font="serif"]) h1, :root:not([data-font="serif"]) h3 { font-weight: 700; letter-spacing: -.035em; }
-:root:not([data-font="serif"]) .page p, :root:not([data-font="serif"]) .fig .sentence, :root:not([data-font="serif"]) .trace .what { font-family: "Fraunces", Georgia, serif; }
+:root { --display: "Mona Sans", -apple-system, "Segoe UI", sans-serif; --text: "Mona Sans", -apple-system, "Segoe UI", sans-serif; }
+:root h1, :root h3 { font-weight: 700; letter-spacing: -.035em; }
+:root .page p, :root .fig .sentence, :root .trace .what { font-family: "Fraunces", Georgia, serif; }
 :root[data-theme="dark"] {
   --mist: #0a1422; --paper: #0f1c2e; --ink: #eaf0f7; --slate: #a3b3c7; --quiet: #73859c; --rule: #22344b; --rule-soft: #1a2a40;
   --tick: #34c38f; --tick-wash: rgba(52,195,143,.14); --pencil: #ff5c66; --pencil-wash: rgba(255,92,102,.14); --unsure: #8ea0b6; --unsure-wash: rgba(255,255,255,.06);
   --seal: #c9d6e8; --focus: #7aa2ff;
-  --paper-3d: #1a2a40; --band-3d: #24385a; --cell-3d: #2c4a74; --trace-3d: #2e4e80; --seal-3d: #c9d6e8; --seal-ring-3d: #5c7aa3; --trace-line: #34c38f;
+  --paper-3d: #1a2a40; --band-3d: #24385a; --cell-3d: #3a5170; --trace-3d: #2e4e80; --seal-3d: #c9d6e8; --seal-ring-3d: #5c7aa3; --trace-line: #7aa2ff;
   color-scheme: dark;
 }
 
@@ -185,7 +185,8 @@ footer a { color: var(--slate); }
 .drop:hover, .drop.over { border-color: var(--slate); }
 .drop.has { border-style: solid; border-color: var(--tick); background: var(--tick-wash); }
 .drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
-.drop .ico { width: 34px; height: 42px; border-radius: 4px; border: 1.5px solid var(--slate); position: relative; margin-bottom: 6px; display: grid; place-items: end center; padding-bottom: 4px; font-size: 9.5px; font-weight: 600; color: var(--slate); }
+.drop .ico { width: 34px; height: 40px; color: var(--slate); margin-bottom: 8px; }
+.drop.has .ico { color: var(--tick); }
 .drop b { font-size: 16px; font-weight: 600; }
 .drop .types { font-size: 14px; color: var(--quiet); }
 .drop .picked { font-size: 14px; color: var(--tick); font-weight: 500; word-break: break-all; }
@@ -264,16 +265,6 @@ details button { margin-top: 10px; }
 @media (max-width: 760px) { .twocol { grid-template-columns: 1fr; } }
 .term { font-family: var(--mono); font-size: 13px; padding: 12px 14px; border-radius: 10px; background: var(--mist); border: 1px solid var(--rule); color: var(--slate); overflow-x: auto; white-space: nowrap; margin: 12px 0; }
 
-/* logo options page (temporary, while a logo is picked) */
-.logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-.logos .card { text-align: center; margin: 0; }
-.logos .card div { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 26px 0; }
-.logos .card div.dark { background: #0a1422; color: #eaf0f7; border-radius: 12px; }
-.logos .card div.lightbg { color: #0b1f3a; }
-.logos svg { width: 56px; height: 56px; }
-.logos svg.small { width: 18px; height: 18px; }
-.logos .word { font: 600 24px/1 var(--display); }
-@media (max-width: 800px) { .logos { grid-template-columns: 1fr; } }
 
 /* ---------- motion: one entrance for the first screen only ---------- */
 .enter { animation: enter .9s cubic-bezier(.2,.7,.2,1) both; }

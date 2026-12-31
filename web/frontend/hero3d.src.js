@@ -43,7 +43,7 @@ function start() {
   const field = new Group(); world.add(field);
   field.position.set(0, -1.75, 0);
   field.rotation.set(-1.0, 0, -0.55);
-  const cellMat = new MeshPhysicalMaterial({ roughness: 0.28, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
+  const cellMat = new MeshPhysicalMaterial({ roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18 });
   const cells = new InstancedMesh(new RoundedBoxGeometry(S, S, 0.34, 4, 0.12), cellMat, COLS * ROWS);
   field.add(cells);
   const at = [];
@@ -77,7 +77,7 @@ function start() {
   let colors = {}, lastPhase = -1;
   function readColors() {
     colors = {
-      cell: css('--cell-3d') || '#12294a', paper: css('--paper-3d') || '#ffffff', ok: css('--tick') || '#0e9f6e', bad: css('--pencil') || '#d92d3a',
+      cell: css('--cell-3d') || '#eef2f6', paper: css('--paper-3d') || '#ffffff', ok: css('--tick') || '#0e9f6e', bad: css('--pencil') || '#d92d3a',
       ink: css('--ink') || '#0b1f3a', slate: css('--slate') || '#4a5b72', trace: css('--trace-line') || '#2b6cff'
     };
     base.set(colors.cell); glow.set(colors.ok); lineMat.color.set(colors.trace); cardMat.color.set(colors.paper);

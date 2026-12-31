@@ -65,7 +65,7 @@ async function openCheck(id) {
   $('home').classList.add('hidden'); $('one').classList.remove('hidden');
   const c = await api('/api/checks/' + id);
   $('title').textContent = c.report;
-  $('meta').textContent = 'Checked ' + when(c.createdAt) + (c.writer ? ' · recipes by ' + c.writer : '');
+  $('meta').textContent = 'Checked ' + when(c.createdAt) + (c.writer ? '. Cells found by ' + c.writer : '');
   const counts = $('counts'); counts.replaceChildren();
   if (c.status === 'DONE') {
     counts.append(stat('ok', c.matched, ' match the source'), stat('bad', c.wrong, ' wrong'), stat('na', c.notChecked, " couldn't check"));
@@ -79,7 +79,7 @@ async function openCheck(id) {
   const links = $('links'); links.replaceChildren();
   for (const l of c.proofLinks) {
     links.append(el('li', {},
-      el('span', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.url }), el('div', { class: 'hint', text: (l.showNumbers ? 'Numbers shown' : 'Numbers hidden') + ' · ' + (l.active ? 'expires ' + when(l.expires) : 'turned off or expired') })),
+      el('span', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.url }), el('div', { class: 'hint', text: (l.showNumbers ? 'Numbers shown' : 'Numbers hidden') + ', ' + (l.active ? 'ends ' + when(l.expires) : 'turned off or ended') })),
       l.active ? el('span', { class: 'row' },
         el('button', { class: 'quiet small', text: 'Copy', onclick: (e) => { navigator.clipboard.writeText(l.url); e.target.textContent = 'Copied ✓'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1500); } }),
         el('button', { class: 'danger small', text: 'Turn off', onclick: async () => { await api('/api/proofs/' + l.token + '/off', { method: 'POST' }); openCheck(id); } })) : null));
