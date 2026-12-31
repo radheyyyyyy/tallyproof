@@ -26,29 +26,48 @@ public class Mailer {
     public void sendSignInLink(String to, String link) {
         String text = "Open this link to sign in to Tallyproof. It works once and expires in 15 minutes.\n\n" + link
                 + "\n\nIf you didn't ask for it, you can ignore this email.";
-        if (props.brevoKey() != null && !props.brevoKey().isBlank()) { sendBrevo(to, text); return; }
+        send(to, "Your Tallyproof sign-in link", text, "SIGN-IN LINK for " + to + " (no mail server set, so it is shown here):\n  " + link);
+    }
+
+    /**
+     * Tells the owner a check has finished. It holds only the file's name, the counts and a link to the
+     * signed-in app, never the report's sentences or numbers, so a forwarded email gives nothing away.
+     */
+    public void sendCheckReady(String to, String reportName, boolean ok, int matched, int wrong, int notChecked, String link) {
+        String subject = ok ? "Your Tallyproof check is ready: " + matched + " match, " + wrong + " wrong"
+                            : "Your Tallyproof check couldn't run";
+        String body = ok
+                ? "The check of " + reportName + " has finished.\n\n" + matched + " figures match the spreadsheets, " + wrong
+                  + " are wrong and " + notChecked + " couldn't be checked.\n\nSee every figure (you'll need to be signed in):\n" + link
+                : "The check of " + reportName + " couldn't run, and it doesn't count toward your free checks.\n\nSee why (you'll need to be signed in):\n" + link;
+        body += "\n\nYou asked for this email when you sent the check. Each check sends at most one.";
+        send(to, subject, body, "CHECK READY EMAIL for " + to + ": " + subject + "\n  " + link);
+    }
+
+    private void send(String to, String subject, String text, String consoleLine) {
+        if (props.brevoKey() != null && !props.brevoKey().isBlank()) { sendBrevo(to, subject, text); return; }
         String host = env.getProperty("spring.mail.host");
         JavaMailSender s = sender.getIfAvailable();
         if (host == null || host.isBlank() || s == null) {
-            log.info("\n\n  SIGN-IN LINK for {} (no mail server set, so it is shown here):\n  {}\n", to, link);
+            log.info("\n\n  {}\n", consoleLine);
             return;
         }
         SimpleMailMessage m = new SimpleMailMessage();
         m.setFrom(props.mailFrom());
         m.setTo(to);
-        m.setSubject("Your Tallyproof sign-in link");
+        m.setSubject(subject);
         m.setText(text);
         s.send(m);
     }
 
     /** Brevo's email API over HTTPS (https://developers.brevo.com/docs/send-a-transactional-email) */
-    private void sendBrevo(String to, String text) {
+    private void sendBrevo(String to, String subject, String text) {
         try {
             var json = new com.fasterxml.jackson.databind.ObjectMapper();
             var body = json.createObjectNode();
             body.putObject("sender").put("email", props.mailFrom()).put("name", props.mailFromName() == null || props.mailFromName().isBlank() ? "Tallyproof" : props.mailFromName());
             body.putArray("to").addObject().put("email", to);
-            body.put("subject", "Your Tallyproof sign-in link");
+            body.put("subject", subject);
             body.put("textContent", text);
             var req = java.net.http.HttpRequest.newBuilder(java.net.URI.create("https://api.brevo.com/v3/smtp/email"))
                     .timeout(java.time.Duration.ofSeconds(20))
@@ -57,8 +76,8 @@ public class Mailer {
             var res = java.net.http.HttpClient.newHttpClient().send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
             if (res.statusCode() / 100 != 2) throw new IllegalStateException("Brevo answered " + res.statusCode());
         } catch (Exception e) {
-            log.warn("could not send the sign-in email: {}", e.getMessage());
-            throw new IllegalStateException("We couldn't send the sign-in email. Please try again in a minute.");
+            log.warn("could not send an email: {}", e.getMessage());
+            throw new IllegalStateException("We couldn't send the email. Please try again in a minute.");
         }
     }
 }

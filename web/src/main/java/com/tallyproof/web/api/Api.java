@@ -74,14 +74,23 @@ public class Api {
     @GetMapping("/api/me")
     public Map<String, Object> me(HttpServletRequest req) {
         UUID u = user(req);
-        return Map.of("email", users.findById(u).map(x -> x.email).orElse(""), "used", checks.usedThisMonth(u),
-                "limit", props.freeChecksPerMonth(), "ai", props.aiUrl() != null && !props.aiUrl().isBlank());
+        java.time.Instant since = java.time.YearMonth.now(java.time.ZoneOffset.UTC).atDay(1).atStartOfDay().toInstant(java.time.ZoneOffset.UTC);
+        List<Object[]> t = checkRepo.figureTotalsSince(u, since);
+        Object[] row = t.isEmpty() ? new Object[]{0L, 0L, 0L} : t.get(0);
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("email", users.findById(u).map(x -> x.email).orElse(""));
+        m.put("used", checks.usedThisMonth(u));
+        m.put("limit", props.freeChecksPerMonth());
+        m.put("ai", props.aiUrl() != null && !props.aiUrl().isBlank());
+        m.put("month", Map.of("matched", ((Number) row[0]).longValue(), "wrong", ((Number) row[1]).longValue(), "notChecked", ((Number) row[2]).longValue()));
+        return m;
     }
 
     // ------------------------------------------------------------------ checks
 
     @PostMapping(value = "/api/checks", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> upload(@RequestParam("report") MultipartFile report, @RequestParam("sheets") List<MultipartFile> sheets,
+                                    @RequestParam(value = "notify", required = false) String notify,
                                     HttpServletRequest req) throws Exception {
         if (report.isEmpty() || !CheckService.REPORT_TYPES.contains(CheckService.ext(report.getOriginalFilename())))
             return err(HttpStatus.BAD_REQUEST, "The report must be a .pdf, .docx, .txt or .md file.");
@@ -100,7 +109,7 @@ public class Api {
             sh.add(new CheckService.Upload(f.getOriginalFilename(), b));
         }
         try {
-            CheckJob j = checks.submit(user(req), new CheckService.Upload(report.getOriginalFilename(), reportBytes), sh);
+            CheckJob j = checks.submit(user(req), new CheckService.Upload(report.getOriginalFilename(), reportBytes), sh, "true".equals(notify));
             return ResponseEntity.ok(Map.of("id", j.id.toString()));
         } catch (CheckService.QuotaException e) { return err(HttpStatus.PAYMENT_REQUIRED, e.getMessage()); }
         catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
@@ -111,6 +120,10 @@ public class Api {
         o.put("id", j.id.toString()).put("status", j.status.name()).put("report", j.reportName)
                 .put("createdAt", j.createdAt.toString()).put("matched", j.matched).put("wrong", j.wrong).put("notChecked", j.notChecked);
         if (j.error != null) o.put("error", j.error);
+        o.put("notify", Boolean.TRUE.equals(j.notify));
+        if (j.notifiedAt != null) o.put("notifiedAt", j.notifiedAt.toString());
+        checks.progress(j).ifPresent(p -> o.putObject("progress").put("stage", p.stage()).put("step", p.step()).put("steps", p.steps())
+                .put("secondsLeft", p.secondsLeft()).put("ahead", p.ahead()));
         return o;
     }
 
@@ -159,6 +172,64 @@ public class Api {
         catch (com.tallyproof.recipe.RecipeError e) { return err(HttpStatus.BAD_REQUEST, "Couldn't run that recipe: " + clean(e.getMessage())); }
         catch (IllegalArgumentException e) { return err(HttpStatus.BAD_REQUEST, "Couldn't run that recipe: " + clean(e.getMessage())); }
         catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't run that recipe."); }
+    }
+
+    @PostMapping("/api/checks/{id}/notify")
+    public ResponseEntity<?> notify(@PathVariable UUID id, @RequestBody Map<String, Object> body, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
+        CheckJob j = o.get();
+        if (j.status == CheckJob.Status.DONE || j.status == CheckJob.Status.FAILED)
+            return err(HttpStatus.CONFLICT, "This check has already finished, so there's nothing to email.");
+        checks.setNotify(j, Boolean.TRUE.equals(body.get("on")));
+        return ResponseEntity.ok(Map.of("notify", Boolean.TRUE.equals(body.get("on"))));
+    }
+
+    /** checks that the check is the caller's, finished and still has its files; null means go ahead */
+    private ResponseEntity<?> needFiles(Optional<CheckJob> o, HttpServletRequest req) {
+        if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
+        if (o.get().status != CheckJob.Status.DONE) return err(HttpStatus.CONFLICT, "This check hasn't finished.");
+        if (!limiter.allow("look:" + user(req), 60, 60_000)) return err(HttpStatus.TOO_MANY_REQUESTS, "Too many looks at once. Please wait a minute.");
+        if (!checks.filesKept(o.get())) return err(HttpStatus.GONE, "The files were deleted, so the rows can't be shown. Upload them again.");
+        return null;
+    }
+
+    @GetMapping("/api/checks/{id}/columns")
+    public ResponseEntity<?> columns(@PathVariable UUID id, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        ResponseEntity<?> stop = needFiles(o, req); if (stop != null) return stop;
+        try { return ResponseEntity.ok(checks.columns(o.get())); }
+        catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
+        catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't open the spreadsheets."); }
+    }
+
+    /** the rows behind a figure: its own recipe, or (POST) a recipe being edited, before re-checking with it */
+    @GetMapping("/api/checks/{id}/figures/{n}/rows")
+    public ResponseEntity<?> rows(@PathVariable UUID id, @PathVariable int n, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        ResponseEntity<?> stop = needFiles(o, req); if (stop != null) return stop;
+        JsonNode figs = checks.results(o.get());
+        if (n < 0 || n >= figs.size()) return err(HttpStatus.NOT_FOUND, "No such figure.");
+        JsonNode recipe = figs.get(n).get("recipe");
+        if (recipe == null || !recipe.isObject()) return err(HttpStatus.BAD_REQUEST, "This figure has no recipe yet, so no rows were used.");
+        return rowsFor(o.get(), recipe);
+    }
+
+    @PostMapping("/api/checks/{id}/rows")
+    public ResponseEntity<?> rowsForRecipe(@PathVariable UUID id, @RequestBody JsonNode body, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        ResponseEntity<?> stop = needFiles(o, req); if (stop != null) return stop;
+        JsonNode recipe = body.get("recipe");
+        if (recipe == null || !recipe.isObject()) return err(HttpStatus.BAD_REQUEST, "The recipe must be a JSON object.");
+        if (recipe.toString().length() > 20_000) return err(HttpStatus.BAD_REQUEST, "That recipe is too big.");
+        return rowsFor(o.get(), recipe);
+    }
+
+    private ResponseEntity<?> rowsFor(CheckJob j, JsonNode recipe) {
+        try { return ResponseEntity.ok(checks.rowsUsed(j, recipe)); }
+        catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
+        catch (IllegalArgumentException e) { return err(HttpStatus.BAD_REQUEST, "Couldn't read those rows: " + clean(e.getMessage())); }
+        catch (Exception e) { return err(HttpStatus.BAD_REQUEST, "Couldn't read those rows."); }
     }
 
     @PostMapping("/api/checks/{id}/delete-files")

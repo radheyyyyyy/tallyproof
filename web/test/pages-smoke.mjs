@@ -24,7 +24,7 @@ async function page(path) {
       w.fetch = (u, o = {}) => fetch(new URL(u, B + path), { ...o, headers: { ...(o.headers || {}), Cookie: cookie } });
       Object.defineProperty(w, 'crypto', { value: globalThis.crypto });
     } });
-  await sleep(2500);
+  await sleep(3500);
   return dom.window.document;
 }
 let fail = 0;
@@ -47,11 +47,20 @@ let d = await page('/index.html');
 ok(d.querySelector('#email') !== null, 'home page draws the sign-in form');
 d = await page('/app.html');
 ok(d.querySelectorAll('#checks li').length >= 1 && /\d+ of 10 checks/.test(d.querySelector('#usage').textContent), 'my checks list and usage draw');
+ok(d.querySelectorAll('#kpis .kpi').length === 4 && Number(d.querySelector('#k-figs').textContent) >= check.figures.length, 'the month totals draw at the top of the dashboard');
+ok(d.querySelector('#checks .mini') !== null, 'each finished check shows its right/wrong bar');
 d = await page('/app.html#' + id);
 ok(d.querySelectorAll('#figs .fig').length === check.figures.length, 'results screen draws every figure (' + check.figures.length + ')');
 ok(d.querySelectorAll('#figs .fig.WRONG mark').length === check.wrong, 'wrong figures are marked in their sentence');
 ok(d.querySelector('#counts').textContent.includes(check.matched + ' match'), 'counts draw');
 ok(d.querySelectorAll('#links li').length === 1, 'proof link listed with copy and turn-off');
+ok(d.querySelectorAll('#figfilter .tab').length === 4 && d.querySelector('#figs .fig.on') !== null, 'figure filter tabs draw and one figure is chosen');
+ok(d.querySelectorAll('#pane .rsteps li').length >= 1, 'the chosen figure shows how it was checked as plain steps');
+ok(d.querySelectorAll('#pane table.rows tbody tr').length >= 1, 'the chosen figure shows the rows it used');
+ok(d.querySelectorAll('#pane .recipeed select').length >= 3, 'the recipe editor offers drop-downs');
+const firstFig = [...d.querySelectorAll('#figs .fig')].find(x => !x.classList.contains('on'));
+if (firstFig) { firstFig.click(); await sleep(1500); }
+ok(!firstFig || firstFig.ownerDocument.querySelector('#figs .fig.on').dataset.n === firstFig.dataset.n, 'clicking another figure opens it on the right');
 d = await page('/p/' + pt);
 ok(d.querySelector('#sig').textContent.startsWith('Signed by Tallyproof'), 'public proof page shows the signature check');
 ok(d.querySelectorAll('#figs .fig').length === check.figures.length, 'public proof page draws every figure');

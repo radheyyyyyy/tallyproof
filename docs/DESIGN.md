@@ -33,3 +33,20 @@ uses that vernacular: paper, ink, ticks, crosses, a red margin line, a stamped s
   when the device asks for less motion, and a flat picture when there's no WebGL.
 - **Kept out on purpose:** mono labels, ALL-CAPS eyebrows, middle-dot strings, arrows on buttons, gradient washes,
   identical card grids, fade-up on every section (one entrance in the first screen only).
+
+## The signed-in app (batch 1, 31 Dec 2026)
+
+Studied the dashboards of Linear, Vercel, Stripe, Mercury, Ramp, PostHog, Supabase and Attio, and used two skills
+(both MIT, read before installing): UI/UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill) suggested the shape "app
+shell with a status strip, a list and a detail panel"; Vercel's Web Interface Guidelines were the checklist for the
+finished pages. Its suggested dark look and Fira fonts were not used, to keep the approved auditor's-sheet design.
+
+- **Dashboard:** this month's totals in one ruled strip (checks run, figures checked, wrong found, match rate), then
+  the new-check box beside the recent checks. Running checks show their step, a bar and seconds left; finished ones
+  a small green/red/grey bar. Filters: all, has wrong figures, running. An empty list teaches the three steps.
+- **One check:** live steps while it runs (waiting, reading, finding, checking) with seconds left and "email me when
+  it's ready". Then the figure list on the left (wrong first, filter tabs) and the chosen figure on the right: what
+  the report says against what the sheets give, the sentence, how it was checked as lettered steps, the rows it used
+  (the used column picked out), and a drop-down editor to change it, with JSON kept as an advanced option.
+- **Email when ready:** holds only the file name, the counts and a link into the signed-in app, at most one per check
+  and at most 40 a day in all, so sign-in emails keep most of Brevo's free 300.

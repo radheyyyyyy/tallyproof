@@ -153,6 +153,116 @@ public class RecipeRunner {
         }
     }
 
+    /** The rows one part of a recipe reads, for the "rows used" view. */
+    public static class Part {
+        public String role;            // where this part sits in the recipe, in plain words ("" for a single part)
+        public String words;           // the part in plain words
+        public String table, column;   // the column summed, averaged or read (null for a row count)
+        public List<String> headers = new ArrayList<>();
+        public List<List<String>> rows = new ArrayList<>();
+        public int total;              // how many rows match, even when only the first few are listed
+        public int leftOutTotals;      // rows labelled Total that were left out
+        public List<String> shownColumns = new ArrayList<>(); // recipe names of the columns listed, in order
+        public int hiddenColumns;      // columns of a wide sheet that were not listed
+    }
+
+    private static final Map<String, String[]> ROLES = Map.of(
+            "ratio", new String[]{"of", "Top of the division", "to", "Divided by"},
+            "share", new String[]{"part", "The part", "whole", "The whole"},
+            "pct_change", new String[]{"from", "Before", "to", "After"},
+            "pp_change", new String[]{"from", "Before", "to", "After"},
+            "cagr", new String[]{"from", "Start", "to", "End"},
+            "diff", new String[]{"a", "First amount", "b", "Taken away"});
+
+    /** the rows view stays small enough for a free server: at most this many parts, columns and cells per part */
+    public static final int MAX_PARTS = 8, MAX_SHOWN_COLUMNS = 40, MAX_CELLS_PER_PART = 3000;
+
+    /** Every leaf of a recipe with the rows it reads, at most {@code limit} rows each. */
+    public List<Part> rowsUsed(JsonNode r, int limit) throws RecipeError {
+        int[] nodes = {0};
+        check(r, 0, nodes);
+        List<Part> out = new ArrayList<>();
+        collect(r, "", out, limit);
+        return out;
+    }
+
+    private void collect(JsonNode r, String role, List<Part> out, int limit) throws RecipeError {
+        if (r == null || !r.isObject()) throw new RecipeError("no recipe");
+        if (out.size() >= MAX_PARTS) return;
+        String op = text(r, "op");
+        if (LEAF.contains(op)) { Part p = leafRows(op, r, limit); p.role = role; out.add(p); return; }
+        if ("add".equals(op)) {
+            int i = 1;
+            for (JsonNode it : r.path("items")) collect(it, join(role, "Item " + (i++)), out, limit);
+            return;
+        }
+        String[] roles = ROLES.get(op);
+        if (roles == null) throw new RecipeError("operation not allowed: " + op);
+        collect(r.get(roles[0]), join(role, roles[1]), out, limit);
+        collect(r.get(roles[2]), join(role, roles[3]), out, limit);
+    }
+
+    private static String join(String a, String b) { return a.isEmpty() ? b : a + ", " + b; }
+
+    private Part leafRows(String op, JsonNode r, int limit) throws RecipeError {
+        String tn = text(r, "table");
+        SheetStore.Table t = store.tables.get(tn == null ? "" : tn.toLowerCase(Locale.ROOT));
+        if (t == null) throw new RecipeError("no table named " + tn);
+        Part p = new Part();
+        p.table = t.name;
+        p.words = RecipeWords.say(r);
+        if (!op.equals("count")) {
+            SheetStore.Column col = t.column(text(r, "column") == null ? "" : text(r, "column"));
+            if (col == null) throw new RecipeError("no column " + text(r, "column") + " in " + t.name);
+            p.column = col.name;
+        }
+        List<Object> params = new ArrayList<>();
+        String where = whereSql(t, r.get("where"), params);
+        boolean dropTotals = t.totalRows > 0 && !op.equals("value") && !namesTotal(r.get("where"));
+        // a wide sheet shows its first columns, always with the column used and the ones the filters read
+        List<SheetStore.Column> shown = new ArrayList<>();
+        Set<String> must = new HashSet<>();
+        if (p.column != null) must.add(p.column.toLowerCase(Locale.ROOT));
+        JsonNode w = r.get("where");
+        if (w != null && w.isObject()) w.fieldNames().forEachRemaining(k -> must.add(k.toLowerCase(Locale.ROOT)));
+        for (SheetStore.Column c : t.columns) if (must.contains(c.name.toLowerCase(Locale.ROOT))) shown.add(c);
+        for (SheetStore.Column c : t.columns) if (shown.size() < MAX_SHOWN_COLUMNS && !shown.contains(c)) shown.add(c);
+        shown.sort(Comparator.comparingInt(t.columns::indexOf));
+        p.shownColumns = shown.stream().map(c -> c.name).toList();
+        p.hiddenColumns = t.columns.size() - shown.size();
+        String cols = String.join(", ", shown.stream().map(c -> "\"" + c.name + "\"").toList());
+        for (SheetStore.Column c : shown) p.headers.add(c.header);
+        limit = Math.max(1, Math.min(limit, MAX_CELLS_PER_PART / Math.max(1, shown.size())));
+        String base = " FROM \"" + t.name + "\"" + where;
+        String filter = dropTotals ? (where.isEmpty() ? " WHERE " : " AND ") + "NOT \"" + SheetStore.TOTAL_COL + "\"" : "";
+        try {
+            try (PreparedStatement ps = store.db.prepareStatement("SELECT count(*)" + base + filter)) {
+                for (int i = 0; i < params.size(); i++) ps.setObject(i + 1, params.get(i));
+                ResultSet rs = ps.executeQuery(); rs.next(); p.total = rs.getInt(1);
+            }
+            if (dropTotals) try (PreparedStatement ps = store.db.prepareStatement("SELECT count(*)" + base
+                    + (where.isEmpty() ? " WHERE " : " AND ") + "\"" + SheetStore.TOTAL_COL + "\"")) {
+                for (int i = 0; i < params.size(); i++) ps.setObject(i + 1, params.get(i));
+                ResultSet rs = ps.executeQuery(); rs.next(); p.leftOutTotals = rs.getInt(1);
+            }
+            try (PreparedStatement ps = store.db.prepareStatement("SELECT " + cols + base + filter + " LIMIT " + Math.max(1, Math.min(limit, 500)))) {
+                for (int i = 0; i < params.size(); i++) ps.setObject(i + 1, params.get(i));
+                ResultSet rs = ps.executeQuery();
+                int n = shown.size();
+                while (rs.next()) {
+                    List<String> row = new ArrayList<>(n);
+                    for (int i = 1; i <= n; i++) {
+                        Object o = rs.getObject(i);
+                        String v = o == null ? "" : (o instanceof BigDecimal b ? b.stripTrailingZeros().toPlainString() : o.toString());
+                        row.add(v.length() > 200 ? v.substring(0, 200) + "…" : v);
+                    }
+                    p.rows.add(row);
+                }
+            }
+        } catch (java.sql.SQLException e) { throw new RecipeError("query failed: " + e.getMessage()); }
+        return p;
+    }
+
     private static boolean namesTotal(JsonNode w) {
         if (w == null || !w.isObject()) return false;
         for (JsonNode v : w) {

@@ -91,6 +91,31 @@ public class SelfTest {
             ok(t.compareTo(new BigDecimal("150")) == 0, "the Total row can still be read by name");
             BigDecimal w = new RecipeRunner(st).run(RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"w\",\"column\":\"cost\"}"));
             ok(w.compareTo(new BigDecimal("42")) == 0, "a Windows CSV with semicolons and euro signs is read");
+
+            // ---- rows used behind a figure (batch 1)
+            var parts = new RecipeRunner(st).rowsUsed(RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"q\",\"column\":\"sales\"}"), 50);
+            ok(parts.size() == 1 && parts.get(0).total == 2 && parts.get(0).rows.size() == 2, "rows used: a sum lists its 2 rows, not the Total row");
+            ok(parts.size() == 1 && parts.get(0).leftOutTotals == 1, "rows used: says 1 Total row was left out");
+            ok(parts.size() == 1 && parts.get(0).headers.contains("Sales") && "sales".equals(parts.get(0).column), "rows used: shows the file's own column names and the column used");
+            var two = new RecipeRunner(st).rowsUsed(RecipeRunner.JSON.readTree(
+                    "{\"op\":\"share\",\"part\":{\"op\":\"value\",\"table\":\"q\",\"column\":\"sales\",\"where\":{\"region\":\"North\"}},\"whole\":{\"op\":\"sum\",\"table\":\"q\",\"column\":\"sales\"}}"), 50);
+            ok(two.size() == 2 && two.get(0).role.equals("The part") && two.get(0).total == 1 && two.get(1).role.equals("The whole"), "rows used: a share shows its part and its whole");
+            var lim = new RecipeRunner(st).rowsUsed(RecipeRunner.JSON.readTree("{\"op\":\"count\",\"table\":\"q\"}"), 1);
+            ok(lim.get(0).rows.size() == 1 && lim.get(0).total == 2, "rows used: the list is cut at the limit but the count stays true");
+            Path wide = dir.resolve("wide.csv");
+            StringBuilder wb = new StringBuilder();
+            for (int i = 0; i < 60; i++) wb.append(i == 0 ? "" : ",").append("c").append(i);
+            wb.append("\n");
+            for (int r = 0; r < 200; r++) { for (int i = 0; i < 60; i++) wb.append(i == 0 ? "" : ",").append(r + i); wb.append("\n"); }
+            Files.writeString(wide, wb.toString());
+            st.load(wide);
+            var wp = new RecipeRunner(st).rowsUsed(RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"wide\",\"column\":\"c59\"}"), 100);
+            ok(wp.get(0).headers.size() == RecipeRunner.MAX_SHOWN_COLUMNS && wp.get(0).headers.contains("c59") && wp.get(0).hiddenColumns == 20, "rows used: a wide sheet shows 40 columns, always with the one used");
+            ok(wp.get(0).rows.size() * wp.get(0).headers.size() <= RecipeRunner.MAX_CELLS_PER_PART && wp.get(0).total == 200, "rows used: a big sheet is cut to a safe size, but the count stays true");
+            boolean refused = false;
+            try { new RecipeRunner(st).rowsUsed(RecipeRunner.JSON.readTree("{\"op\":\"sum\",\"table\":\"q\",\"column\":\"sales\\\" ; DROP TABLE q; --\"}"), 5); }
+            catch (com.tallyproof.recipe.RecipeError e) { refused = true; }
+            ok(refused, "rows used: a made-up column name is refused, never run");
         }
         CheckServiceLikeCleanup.delete(dir);
 

@@ -24,6 +24,17 @@ public interface Repos {
         @Query("select count(c) from CheckJob c where c.userId = ?1 and (c.status = com.tallyproof.web.model.CheckJob.Status.QUEUED or c.status = com.tallyproof.web.model.CheckJob.Status.RUNNING)")
         long countWaiting(UUID userId);
         List<CheckJob> findByStatusIn(Collection<CheckJob.Status> s);
+        /** checks from anyone still waiting or running that were sent in before this one, for "n ahead of you" */
+        @Query("select count(c) from CheckJob c where c.createdAt < ?1 and (c.status = com.tallyproof.web.model.CheckJob.Status.QUEUED or c.status = com.tallyproof.web.model.CheckJob.Status.RUNNING)")
+        long countAhead(Instant createdAt);
+        /** this month's finished checks, for the totals at the top of the dashboard */
+        @Query("select coalesce(sum(c.matched),0), coalesce(sum(c.wrong),0), coalesce(sum(c.notChecked),0) from CheckJob c where c.userId = ?1 and c.createdAt >= ?2 and c.status = com.tallyproof.web.model.CheckJob.Status.DONE")
+        List<Object[]> figureTotalsSince(UUID userId, Instant since);
+        long countByNotifiedAtAfter(Instant t);
+        @org.springframework.data.jpa.repository.Modifying
+        @org.springframework.transaction.annotation.Transactional
+        @Query("update CheckJob c set c.notify = ?2 where c.id = ?1")
+        int setNotify(UUID id, Boolean on);
     }
     interface Files extends JpaRepository<StoredFile, UUID> {
         List<StoredFile> findByCheckId(UUID checkId);

@@ -20,4 +20,9 @@ public class CheckJob {
     public String error;
     public int matched, wrong, notChecked;
     @Column(length = 8_000_000) public String resultsJson;
+    // progress, for the live wait time (nullable so older rows still load)
+    public String stage;            // read, find, check
+    public Instant startedAt, stageStartedAt;
+    @Column(name = "notify_when_ready") public Boolean notify;   // email the owner when the check is ready
+    public Instant notifiedAt;
 }

@@ -41,7 +41,8 @@ jobs:
           export TALLYPROOF_FILES_KEY="$(head -c 32 /dev/urandom | base64)"
           export SPRING_PROFILES_ACTIVE=postgres TALLYPROOF_SECURE_COOKIES=false TALLYPROOF_WORKERS=1
           export DATABASE_URL="postgresql://tallyproof:${PGPASSWORD}@localhost:5432/tallyproof?sslmode=disable"
-          nohup java -jar web/target/tallyproof-web.jar --tallyproof.data-dir=/tmp/tp-data > /tmp/app.log 2>&1 &
+          # the test delay lets the flow test see a check while it is still running (live wait time)
+          nohup java -Dtallyproof.testDelayMs=900 -jar web/target/tallyproof-web.jar --tallyproof.data-dir=/tmp/tp-data > /tmp/app.log 2>&1 &
           for i in $(seq 1 90); do curl -sf localhost:8080/api/health && break; sleep 1; done
       - name: Full flow test
         run: |

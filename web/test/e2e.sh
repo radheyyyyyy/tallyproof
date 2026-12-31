@@ -129,6 +129,44 @@ ok "$(waitdone $J/c $m6)" DONE "a report with no figures finishes"
 done_n=$($C -b $J/c $B/api/checks | python3 -c 'import json,sys; print(sum(1 for c in json.load(sys.stdin) if c["status"]!="FAILED"))')
 ok "$($C -b $J/c $B/api/me | python3 -c 'import json,sys; print(json.load(sys.stdin)["used"])')" "$done_n" "a failed check doesn't use up the free allowance"
 
+# ---- batch 1: live wait time, email when ready, rows used, plain-steps recipes
+# (carol again: sign-in emails are limited to 5 per 10 minutes from one address)
+d1=$($C -b $J/c $H -F report=@$T/cases/case03/report.pdf -F sheets=@$T/cases/case03/source.xlsx -F notify=true $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+d2=$($C -b $J/c $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$($C -b $J/c $B/api/checks/$d2 | python3 -c 'import json,sys; d=json.load(sys.stdin); p=d.get("progress") or {}; print(d["status"], p.get("stage"), p.get("ahead",0) >= 1, p.get("secondsLeft",0) > 0)')" "QUEUED wait True True" "a check waiting in line says how many are ahead and about how long"
+ok "$($C -b $J/c $B/api/checks/$d1 | python3 -c 'import json,sys; d=json.load(sys.stdin); p=d.get("progress") or {}; print(d["status"], p.get("stage") in ("read","find","check"), p.get("steps"), p.get("secondsLeft",0) > 0, d["notify"])')" "RUNNING True 3 True True" "a running check says its step and seconds left, and remembers the email choice"
+ok "$($C -b $J/c $B/api/checks | python3 -c 'import json,sys; print(all("progress" in c for c in json.load(sys.stdin) if c["status"] in ("QUEUED","RUNNING")))')" True "the dashboard list carries the progress too"
+ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d '{"on":true}' $B/api/checks/$d2/notify)" 200 "email can be switched on while a check waits"
+ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"on":true}' $B/api/checks/$d2/notify)" 404 "another person can't switch on someone else's email"
+ok "$(waitdone $J/c $d1) $(waitdone $J/c $d2)" "DONE DONE" "both checks finish"
+sleep 1
+ok "$(grep -ac "CHECK READY EMAIL for carol@example.com: Your Tallyproof check is ready" $LOG)" 2 "one ready email for each check that asked (both, even the one switched on while waiting)"
+ok "$(grep -a -A1 "CHECK READY EMAIL for carol@example.com" $LOG | grep -c "/app.html#$d1")" 1 "the email links to the check inside the signed-in app"
+ok "$($C -b $J/c $B/api/checks/$d1 | python3 -c 'import json,sys; d=json.load(sys.stdin); print("progress" in d, "notifiedAt" in d)')" "False True" "a finished check has no progress and records that the email went"
+ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d '{"on":true}' $B/api/checks/$d1/notify)" 409 "a finished check can't ask for an email"
+ok "$($C -b $J/c $B/api/me | python3 -c 'import json,sys; print(json.load(sys.stdin)["month"]["wrong"])')" "$($C -b $J/c $B/api/checks | python3 -c 'import json,sys; print(sum(c["wrong"] for c in json.load(sys.stdin) if c["status"]=="DONE"))')" "the month's totals add up the finished checks"
+$C -b $J/c $B/api/checks/$d1/columns > $J/cols.json
+ok "$(python3 -c 'import json; t=json.load(open("'$J'/cols.json")); print(len(t)>0 and all(len(x["columns"])>0 and "header" in x["columns"][0] for x in t))')" True "the recipe editor gets each table's columns, with the file's own names"
+ok "$(code -b $J/b $B/api/checks/$d1/columns)" 404 "another person can't list someone else's columns"
+fn=$($C -b $J/c $B/api/checks/$d1 | python3 -c 'import json,sys; print([f["n"] for f in json.load(sys.stdin)["figures"] if f.get("recipe")][0])')
+$C -b $J/c $B/api/checks/$d1/figures/$fn/rows > $J/rows.json
+ok "$(python3 -c 'import json; p=json.load(open("'$J'/rows.json")); print(len(p)>0 and all(x["total"]>=len(x["rows"])>0 and len(x["headers"])==len(x["rows"][0]) for x in p))')" True "rows used: each part lists its rows under the file's column names"
+ok "$(code -b $J/b $B/api/checks/$d1/figures/$fn/rows)" 404 "another person can't see someone else's rows"
+ok "$(code -b $J/c $B/api/checks/$d1/figures/9999/rows)" 404 "a figure that doesn't exist has no rows"
+tbl=$(python3 -c 'import json; print(json.load(open("'$J'/cols.json"))[0]["name"])')
+ok "$($C -b $J/c $H -H 'Content-Type: application/json' -d "{\"recipe\":{\"op\":\"count\",\"table\":\"$tbl\"}}" $B/api/checks/$d1/rows | python3 -c 'import json,sys; p=json.load(sys.stdin); print(p[0]["total"] > 0)')" True "rows for a recipe being edited, before re-checking with it"
+ok "$($C -b $J/c $H -H 'Content-Type: application/json' -d "{\"recipe\":{\"op\":\"sum\",\"table\":\"$tbl\",\"column\":\"x\\\" ; DROP TABLE $tbl; --\"}}" $B/api/checks/$d1/rows | python3 -c 'import json,sys; e=json.load(sys.stdin).get("error",""); print("no column" in e, "query failed" in e)')" "True False" "a made-up column in an edited recipe is refused by name, never run"
+ok "$($C -b $J/c $H -H 'Content-Type: application/json' -d "{\"recipe\":{\"op\":\"sum\",\"table\":\"$tbl\",\"column\":\"x\",\"where\":{\"a\":{\"exec\":1}}}}" -o /dev/null -w '%{http_code}' $B/api/checks/$d1/rows)" 400 "an unknown comparison in a filter is refused"
+deep=$(python3 -c 'import json; r={"op":"count","table":"'$tbl'"}
+for i in range(20): r={"op":"diff","a":r,"b":{"op":"count","table":"'$tbl'"}}
+print(json.dumps({"recipe":r}))')
+ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d "$deep" $B/api/checks/$d1/rows)" 400 "a recipe nested too deeply is refused"
+ok "$(code -b $J/c $H -X POST $B/api/checks/$d2/delete-files)" 200 "files deleted on the second check"
+ok "$(code -b $J/c $B/api/checks/$d2/columns) $(code -b $J/c $B/api/checks/$d2/figures/0/rows)" "410 410" "no columns or rows once the files are deleted"
+for k in $(seq 1 3); do $C -b $J/c $B/api/checks/$d1/figures/$fn/rows -o /dev/null & done; wait
+ok "$(code -b $J/c $B/api/checks/$d1/figures/$fn/rows)" 200 "several looks at once still work"
+ok "$(find $DATA/uploads -type f 2>/dev/null | wc -l)" 0 "looking at rows leaves no opened files on disk"
+
 # free tier: 10 a month
 for i in $(seq 3 10); do
   r=$($C -b $J/a $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')

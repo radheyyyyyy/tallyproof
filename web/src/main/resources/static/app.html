@@ -7,63 +7,109 @@
 <link rel="stylesheet" href="/style.css">
 <title>My checks | Tallyproof</title>
 </head>
-<body>
+<body class="appbody">
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/app.html"><svg viewBox="0 0 256 256" fill="none" aria-hidden="true"><g transform="translate(-6 0)"><path d="M106 30V154A44 44 0 0 0 150 198H152M60 86H170" stroke="currentColor" stroke-width="34" stroke-linecap="round"/><rect x="178" y="172" width="52" height="52" rx="11" fill="#0E9F6E"/></g></svg> Tallyproof</a>
   <nav class="nav"><span class="who" id="who"></span><button class="theme" id="theme" type="button" aria-label="Switch theme">☾</button><button class="quiet small" id="logout">Sign out</button></nav>
 </header>
-<main class="narrow">
+<main class="wide" id="main">
+
+  <!-- ===================== dashboard ===================== -->
   <div id="home">
-    <div class="apphead">
-      <h1>Check a report</h1>
+    <div class="dashhead">
+      <div>
+        <p class="eyebrow" id="monthname">This month</p>
+        <h1>Your checks</h1>
+      </div>
       <div class="usage"><span class="hint" id="usage"></span><div class="meter"><i id="meterbar"></i></div></div>
     </div>
-    <div class="card">
-      <form id="upload">
-        <div class="drops">
+
+    <section class="kpis" id="kpis" aria-label="This month at a glance">
+      <div class="kpi"><span>Checks run</span><b id="k-checks">0</b><small id="k-checks-sub">of 10 free</small></div>
+      <div class="kpi"><span>Figures checked</span><b id="k-figs">0</b><small>in finished checks</small></div>
+      <div class="kpi bad"><span>Wrong figures found</span><b id="k-wrong">0</b><small>caught before they went out</small></div>
+      <div class="kpi ok"><span>Match rate</span><b id="k-rate">–</b><small>of figures that could be checked</small></div>
+    </section>
+
+    <div class="dashgrid">
+      <section class="card newcheck" aria-labelledby="newh">
+        <div class="cardhead"><h2 id="newh">New check</h2></div>
+        <form id="upload">
           <label class="drop" id="dropreport" for="report">
             <svg class="ico" viewBox="0 0 40 48" fill="none" aria-hidden="true"><path d="M6 4h20l10 10v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.4"/><path d="M26 4v10h10M11 24h18M11 31h18M11 38h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            <b>Your report</b>
-            <span class="types">PDF, Word, text or Markdown</span>
-            <span class="picked" id="reportname"></span>
+            <span class="droptext"><b>1. Your report</b><span class="types">PDF, Word, text or Markdown</span><span class="picked" id="reportname"></span></span>
             <input type="file" id="report" accept=".pdf,.docx,.txt,.md" required>
           </label>
           <label class="drop" id="dropsheets" for="sheets">
             <svg class="ico" viewBox="0 0 40 48" fill="none" aria-hidden="true"><rect x="4" y="6" width="32" height="36" rx="3" stroke="currentColor" stroke-width="2.4"/><path d="M4 17h32M4 28h32M15 6v36M26 6v36" stroke="currentColor" stroke-width="2.4"/><rect x="26" y="28" width="10" height="11" fill="#0E9F6E"/></svg>
-            <b>Source spreadsheets</b>
-            <span class="types">Excel or CSV, 1 to 5 files</span>
-            <span class="picked" id="sheetsname"></span>
+            <span class="droptext"><b>2. Its spreadsheets</b><span class="types">Excel or CSV, 1 to 5 files</span><span class="picked" id="sheetsname"></span></span>
             <input type="file" id="sheets" accept=".xlsx,.csv" multiple required>
           </label>
+          <label class="checkline" for="notifyme"><input type="checkbox" id="notifyme"> Email me when it's ready</label>
+          <button type="submit" id="send" class="accent wide-btn">Check the figures</button>
+          <p class="hint small-note">Each sheet becomes a table, and its first row should hold the column names. Files are kept encrypted for 24 hours, then deleted.</p>
+          <div class="msg" id="umsg"></div>
+        </form>
+      </section>
+
+      <section class="card recent" aria-labelledby="recenth">
+        <div class="cardhead">
+          <h2 id="recenth">Recent checks</h2>
+          <div class="tabs" id="listfilter" role="group" aria-label="Show">
+            <button type="button" class="tab" data-f="all" aria-pressed="true">All</button>
+            <button type="button" class="tab" data-f="wrong" aria-pressed="false">Has wrong figures</button>
+            <button type="button" class="tab" data-f="running" aria-pressed="false">Running</button>
+          </div>
         </div>
-        <div class="formfoot">
-          <span class="hint">Each sheet becomes a table. The first row must hold the column names.</span>
-          <button type="submit" id="send" class="accent">Check the figures</button>
-        </div>
-        <div class="msg" id="umsg"></div>
-      </form>
+        <ul class="list checklist" id="checks"></ul>
+      </section>
     </div>
-    <div class="card"><div class="cardhead"><h2>My checks</h2></div><ul class="list" id="checks"></ul></div>
   </div>
 
+  <!-- ===================== one check ===================== -->
   <div id="one" class="hidden">
-    <a href="/app.html" id="back" class="back">Back to all checks</a>
+    <a href="/app.html" id="back" class="back">← All checks</a>
     <h1 class="page" id="title"></h1>
     <p class="meta" id="meta"></p>
+
+    <section class="card progress hidden" id="progress" aria-live="polite">
+      <div class="cardhead"><h2>Checking your report</h2><span class="eta" id="eta"></span></div>
+      <ol class="steps" id="steps"></ol>
+      <div class="bar"><i id="progbar"></i></div>
+      <label class="checkline" for="notifyrun"><input type="checkbox" id="notifyrun"> Email me when it's ready, so I can close this page</label>
+      <div class="msg" id="nmsg"></div>
+    </section>
+
     <div class="counts" id="counts"></div>
-    <div class="card" id="proofs">
-      <div class="cardhead"><h2>Share a proof link</h2><span class="hint">Ends after 90 days</span></div>
-      <p class="hint">Anyone with the link sees which figures match and how each was checked. You can turn a link off at any time.</p>
-      <label class="checkline"><input type="checkbox" id="shownums"> Show the numbers (unticked: only the marks and the method)</label>
-      <button id="mkproof" class="accent">Make a proof link</button>
-      <div class="msg" id="pmsg"></div>
-      <ul class="list" id="links"></ul>
+
+    <div class="workspace hidden" id="workspace">
+      <section class="figlist" aria-label="Figures">
+        <div class="tabs" id="figfilter" role="group" aria-label="Show"></div>
+        <div id="figs"></div>
+      </section>
+      <aside class="pane" id="pane"></aside>
     </div>
-    <div class="card"><div class="cardhead"><h2>Every figure</h2><span class="hint">Wrong ones first</span></div><div id="figs"></div></div>
-    <div class="card" id="filesbox"><div class="cardhead"><h2>Your files</h2><button class="danger small" id="delfiles">Delete my files now</button></div><p class="hint" id="files"></p></div>
+
+    <div class="twocol lower">
+      <section class="card" id="proofs">
+        <div class="cardhead"><h2>Share a proof link</h2><span class="hint">Ends after 90 days</span></div>
+        <p class="hint">Anyone with the link sees which figures match and how each was checked. You can turn a link off at any time.</p>
+        <label class="checkline"><input type="checkbox" id="shownums"> Show the numbers (unticked: only the marks and the method)</label>
+        <button id="mkproof" class="accent">Make a proof link</button>
+        <div class="msg" id="pmsg"></div>
+        <ul class="list" id="links"></ul>
+      </section>
+      <section class="card" id="filesbox">
+        <div class="cardhead"><h2>Your files</h2></div>
+        <p class="hint" id="files"></p>
+        <button class="danger small" id="delfiles">Delete my files now</button>
+      </section>
+    </div>
   </div>
 </main>
 <script src="/common.js"></script>
+<script src="/recipe-editor.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
