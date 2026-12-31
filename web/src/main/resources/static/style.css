@@ -212,7 +212,7 @@ footer a { color: var(--slate); }
 .stat b { display: block; font: 600 44px/1.05 var(--display); letter-spacing: -.02em; }
 .stat span { display: block; color: var(--slate); font-size: 15px; }
 .stat.ok b { color: var(--tick); } .stat.bad b { color: var(--pencil); } .stat.na b { color: var(--unsure); }
-@media (max-width: 600px) { #counts.counts { grid-template-columns: 1fr; } .stat { flex-direction: row; align-items: baseline; gap: 10px; } .stat b { font-size: 32px; } }
+@media (max-width: 600px) { #counts.counts { gap: 8px; } #counts .stat { padding: 12px; } #counts .stat b { font-size: 30px; } #counts .stat span { font-size: 13.5px; line-height: 1.3; } }
 .back { display: inline-flex; margin-top: 30px; color: var(--slate); text-decoration: none; font-size: 15px; }
 .back:hover { color: var(--ink); }
 .meta { font-size: 14px; color: var(--quiet); margin: 8px 0 0; }

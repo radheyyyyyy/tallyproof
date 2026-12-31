@@ -233,7 +233,12 @@ function drawFigs() {
   const tabs = $('figfilter'); tabs.replaceChildren();
   for (const [k, name] of [['all', 'All'], ['WRONG', 'Wrong'], ['NOT_CHECKED', "Can't tell yet"], ['MATCHED', 'Match']]) {
     const b = el('button', { type: 'button', class: 'tab', 'aria-pressed': String(figFilter === k), text: name + ' ' + n[k] });
-    b.addEventListener('click', () => { figFilter = k; drawFigs(); });
+    b.addEventListener('click', () => {
+      figFilter = k;
+      const v = visibleFigs();
+      if (v.length && !v.some(x => x.n === selected)) { selected = v[0].n; paneTab = 'result'; drawFigs(); if (window.innerWidth >= 900) drawPane(); }
+      else drawFigs();
+    });
     tabs.append(b);
   }
   const box = $('figs'); box.replaceChildren();
@@ -249,10 +254,15 @@ async function tables() {
   return tablesCache[check.id];
 }
 
+// the sheets' number written like the report's figure: $22.92, 16.15%, ₹1,240
+function inStyle(f, v) {
+  const t = f.figure || '', pre = (t.match(/^[^0-9\-−(]*/) || [''])[0].trim(), pct = /%/.test(t);
+  return (pre && !/[a-z]/i.test(pre) ? pre : '') + nice(v) + (pct ? '%' : '');
+}
 function verdictLine(f) {
   if (f.setAside) return el('p', { class: 'say na' }, 'You set this number aside: it isn\'t a figure to check, so it isn\'t counted.');
-  if (f.verdict === 'WRONG') return el('p', { class: 'say bad' }, 'The report says ', el('b', { text: f.figure }), f.sourceValue ? ', but the sheets give ' : '.', f.sourceValue ? el('b', { text: nice(f.sourceValue) }) : '', f.sourceValue ? '.' : '');
-  if (f.verdict === 'MATCHED') return el('p', { class: 'say ok' }, 'The sheets give ', el('b', { text: nice(f.sourceValue) }), ', which agrees with ', el('b', { text: f.figure }), '.');
+  if (f.verdict === 'WRONG') return el('p', { class: 'say bad' }, 'The report says ', el('b', { text: f.figure }), f.sourceValue ? ', but the sheets give ' : '.', f.sourceValue ? el('b', { text: inStyle(f, f.sourceValue) }) : '', f.sourceValue ? '.' : '');
+  if (f.verdict === 'MATCHED') return el('p', { class: 'say ok' }, 'The sheets give ', el('b', { text: inStyle(f, f.sourceValue) }), ', which agrees with ', el('b', { text: f.figure }), '.');
   return el('p', { class: 'say na' }, 'Tallyproof can\'t tell yet where this number comes from' + (f.note ? ' (' + f.note + ')' : '') + '.');
 }
 
@@ -334,6 +344,7 @@ async function drawPane() {
   R.append(verdictLine(f));
   if (f.cause) R.append(el('p', { class: 'cause' }, el('b', { text: 'Likely cause: ' }), f.cause + '.'));
   const sent = el('div', { class: 'quote ' + f.verdict }); sent.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end)); R.append(sent);
+  const stepsSlot = el('div'); R.append(stepsSlot);
   const actions = el('div', { class: 'row actions' });
   if (f.suggestedSentence || f.suggestion) {
     const fixText = f.suggestedSentence || f.suggestion;
@@ -352,7 +363,7 @@ async function drawPane() {
   try { tbl = await tables(); } catch (e) { tbl = null; }
   if (stale()) return;
   wait.remove();
-  if (f.verdict === 'NOT_CHECKED') R.append(nextSteps(f, tbl));
+  if (f.verdict === 'NOT_CHECKED') stepsSlot.replaceWith(nextSteps(f, tbl));
   R.append(reviewBox(f));
 
   // ---- how it's worked out, and changing it
@@ -549,6 +560,7 @@ async function route() {
   if (isDemo()) {
     const signedIn = await loadMe();
     $('logout').classList.toggle('hidden', !signedIn); $('signup').classList.toggle('hidden', !!signedIn);
+    const cta = document.querySelector('#demobar a'); cta.href = signedIn ? '/app.html' : '/#signin'; cta.textContent = signedIn ? 'Check one of my reports' : 'Check my own report';
     openCheck('sample');
     return;
   }
