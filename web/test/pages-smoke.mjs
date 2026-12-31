@@ -100,6 +100,7 @@ ok(d.querySelector('#signup') && !d.querySelector('#signup').classList.contains(
 ok(/two digits look swapped/.test(d.querySelector('#pane').textContent) || /Likely cause/.test(d.querySelector('#pane').textContent), 'the sample opens on a wrong figure with its likely cause');
 { const s2 = await page('/sample'); ok(!s2.querySelector('#demobar').classList.contains('hidden') && s2.querySelectorAll('#figs .fig').length === 11, 'the sample also opens at its own address, /sample'); }
 ok(d.querySelector('#signinlink') && !d.querySelector('#signinlink').classList.contains('hidden') && d.querySelector('#brandlink').getAttribute('href') === '/', 'signed out, the sample header offers Sign in and the logo goes home');
+ok(d.querySelector('#back').getAttribute('href') === '/' && /home/.test(d.querySelector('#back').textContent), 'signed out, the sample\'s back link goes home, not to an empty list');
 { // signed out, every Sign in link on the home page leads to the email box and puts the cursor in it
   const h = await page('/');
   const links = ['#navsignin', '#footsignin', '#ctatop'].map(q => h.querySelector(q));

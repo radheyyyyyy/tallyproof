@@ -64,7 +64,7 @@ final class EmailLayout {
         return "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:18px 0 4px\"><tr>"
                 + stat(matched, matched == 1 ? "figure matches" : "figures match", TICK, TICK_WASH)
                 + stat(wrong, wrong == 1 ? "figure is wrong" : "figures are wrong", PENCIL, PENCIL_WASH)
-                + stat(notChecked, "couldn't be checked", SLATE, UNSURE_WASH)
+                + stat(notChecked, "not checked", SLATE, UNSURE_WASH)
                 + "</tr></table>";
     }
 

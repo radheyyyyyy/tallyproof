@@ -617,11 +617,13 @@ async function route() {
     const signedIn = await loadMe();
     $('logout').classList.toggle('hidden', !signedIn); $('signup').classList.toggle('hidden', !!signedIn); $('signinlink').classList.toggle('hidden', !!signedIn);
     $('brandlink').href = signedIn ? '/app.html' : '/';
+    $('back').href = signedIn ? '/app.html' : '/'; $('back').textContent = signedIn ? '← All checks' : '← Tickfig home';
     const cta = document.querySelector('#demobar a'); cta.href = signedIn ? '/app.html' : '/#signin'; cta.textContent = signedIn ? 'Check one of my reports' : 'Check my own report';
     openCheck('sample');
     return;
   }
   $('logout').classList.remove('hidden'); $('signup').classList.add('hidden'); $('signinlink').classList.add('hidden');
+  $('brandlink').href = '/app.html'; $('back').href = '/app.html'; $('back').textContent = '← All checks';
   if (id) {
     const [cid, extra] = id.split(':');
     loadMe(); loadClients();

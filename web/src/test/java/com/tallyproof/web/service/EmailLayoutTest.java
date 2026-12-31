@@ -32,7 +32,7 @@ class EmailLayoutTest {
     @Test
     void statsNameEachCountInWords() {
         String s = EmailLayout.stats(1, 2, 0);
-        assertTrue(s.contains("figure matches") && s.contains("figures are wrong") && s.contains("couldn&#39;t be checked"));
+        assertTrue(s.contains("figure matches") && s.contains("figures are wrong") && s.contains("not checked"));
     }
 
     /** writes the two emails as files, to look at them (mvn test -Dtickfig.emailPreview=/some/folder) */
