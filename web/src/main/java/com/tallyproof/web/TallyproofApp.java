@@ -14,6 +14,7 @@ public class TallyproofApp {
     public static void main(String[] args) throws Exception {
         if (args.length > 0 && args[0].equals("--keygen")) { keygen(); return; }
         databaseUrlFromHost();
+        baseUrlFromHost();
         SpringApplication.run(TallyproofApp.class, args);
     }
 
@@ -26,6 +27,16 @@ public class TallyproofApp {
         System.out.println("TALLYPROOF_SIGNING_PUBLIC_KEY=" + b64.encodeToString(kp.getPublic().getEncoded()));
         System.out.println("TALLYPROOF_FILES_KEY=" + b64.encodeToString(g.generateKey().getEncoded()));
         System.out.println("# Keep these secret and never change them: old proof links and kept files depend on them.");
+    }
+
+    /**
+     * Render gives every service its own public address (RENDER_EXTERNAL_URL), which can differ from the name
+     * asked for (e.g. tallyproof-f3kk.onrender.com). Use it unless a custom domain is set as the base address.
+     */
+    static void baseUrlFromHost() {
+        String render = System.getenv("RENDER_EXTERNAL_URL"), set = System.getenv("TALLYPROOF_BASE_URL");
+        if (render == null || !render.startsWith("https://")) return;
+        if (set == null || set.isBlank() || set.contains(".onrender.com")) System.setProperty("tallyproof.base-url", render);
     }
 
     /**
