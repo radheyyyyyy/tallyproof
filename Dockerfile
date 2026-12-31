@@ -6,7 +6,7 @@ COPY engine engine
 COPY web web
 RUN mvn -B -q -DskipTests package -pl web -am
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN useradd --system --uid 10001 tallyproof
 WORKDIR /app
 COPY --from=build /src/web/target/tallyproof-web.jar app.jar
