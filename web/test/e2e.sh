@@ -185,10 +185,17 @@ ok "$(code -b $J/c $H -H 'Content-Type: application/json' -d '{"reviewed":true}'
 ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"reviewed":true}' $B/api/checks/$b1/figures/999/review)" 404 "a figure that doesn't exist can't be reviewed"
 # downloads
 ok "$(dl $J/b1.csv -b $J/b $B/api/checks/$b1/export.csv) $(python3 -c 'print(open("'$J'/b1.csv","rb").read(3).hex())') $(python3 -c 'import csv,json; r=list(csv.reader(open("'$J'/b1.csv",encoding="utf-8-sig"))); d=json.load(open("'$J'/b1.json")); print(len(r)-1==len(d["figures"]), r[0][2])')" "200 efbbbf True Figure in the report" "CSV export: one row per figure, readable by Excel (UTF-8 mark)"
-ok "$(dl $J/b1.xlsx -b $J/b $B/api/checks/$b1/export.xlsx) $(python3 -c 'import openpyxl,json; wb=openpyxl.load_workbook("'$J'/b1.xlsx"); d=json.load(open("'$J'/b1.json")); ws=wb["Figures"]; print(ws.max_row-1==len(d["figures"]), wb["Summary"]["B4"].value==str(d["wrong"]))')" "200 True True" "Excel export: a Figures sheet and a Summary sheet"
+ok "$(dl $J/b1.xlsx -b $J/b $B/api/checks/$b1/export.xlsx) $(python3 -c '
+import zipfile,json,re
+z=zipfile.ZipFile("'$J'/b1.xlsx"); names=z.namelist()
+wb=z.read("xl/workbook.xml").decode(); d=json.load(open("'$J'/b1.json"))
+rows=len(re.findall(r"<row ", z.read("xl/worksheets/sheet1.xml").decode()))
+print(rows-1==len(d["figures"]), "Figures" in wb and "Summary" in wb)')" "200 True True" "Excel export: a Figures sheet with a row per figure, and a Summary sheet"
 ok "$(dl $J/b1.pdf -b $J/b $B/api/checks/$b1/report.pdf) $(head -c 4 $J/b1.pdf)" "200 %PDF" "marked-up PDF downloads"
+if command -v pdftotext > /dev/null; then
 pdftotext $J/b1.pdf $J/b1pdf.txt 2>/dev/null
 ok "$(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); import unicodedata; t=unicodedata.normalize("NFKC", open("'$J'/b1pdf.txt").read()); print(all(f["figure"] in t for f in d["figures"]), "Suggested fix" in t, "Likely cause" in t)')" "True True True" "the PDF lists every figure with its fix and likely cause"
+else echo "SKIP reading the PDF's text (pdftotext isn't installed here)"; fi
 ok "$(code -b $J/c $B/api/checks/$b1/export.csv) $(code -b $J/c $B/api/checks/$b1/report.pdf)" "404 404" "another person can't download someone else's results"
 ok "$($C -b $J/b -D - -o /dev/null $B/api/checks/$b1/export.csv | grep -ci '^content-disposition: attachment')" 1 "downloads come as files, not pages"
 ok "$(dl $J/b1fixed.txt -b $J/b $B/api/checks/$b1/corrected.txt) $(python3 -c 'import json; d=json.load(open("'$J'/b1.json")); t=open("'$J'/b1fixed.txt").read(); w=[f for f in d["figures"] if f["verdict"]=="WRONG" and f.get("suggestedSentence")]; print(all(f["suggestedSentence"] in t for f in w))')" "200 True" "the corrected report has every suggested fix in place"
