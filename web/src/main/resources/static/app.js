@@ -48,7 +48,7 @@ async function loadMe() {
   try {
     me = await api('/api/me');
     $('who').textContent = me.email;
-    $('monthname').textContent = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    $('monthname').textContent = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }); // the free checks are counted by the UTC month, so the label follows it
     $('usage').textContent = 'Free plan: ' + me.used + ' of ' + me.limit + ' checks used this month.' + (me.ai ? '' : ' Checked by built-in rules for now, without AI.');
     $('meterbar').style.width = Math.min(100, Math.round(100 * me.used / Math.max(1, me.limit))) + '%';
     const m = me.month || { matched: 0, wrong: 0, notChecked: 0 };

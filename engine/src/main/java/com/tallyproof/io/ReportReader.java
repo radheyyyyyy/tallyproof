@@ -27,7 +27,7 @@ public class ReportReader {
     private static String readAll(Path f) throws Exception {
         String n = f.getFileName().toString().toLowerCase(Locale.ROOT);
         if (n.endsWith(".txt") || n.endsWith(".md")) {
-            try { return Files.readString(f, StandardCharsets.UTF_8); }
+            try { String t = Files.readString(f, StandardCharsets.UTF_8); return n.endsWith(".md") ? Markdown.toPlain(t) : t; }
             catch (java.nio.charset.MalformedInputException e) { throw new Unreadable("The report isn't plain text (UTF-8)."); }
         }
         if (n.endsWith(".docx")) SheetStore.zipLimits();

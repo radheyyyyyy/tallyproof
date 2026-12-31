@@ -178,6 +178,15 @@ public class SelfTest {
         }
         CheckServiceLikeCleanup.delete(tdir);
 
+        // ---- Markdown reports read as people read them (found checking a .md report on the live site)
+        {
+            String plain = com.tallyproof.io.Markdown.toPlain("# Q2 review\n\n- Search spend was **$26.5k**.\n- Net result was $10,520.\n\n| Channel | Spend |\n|---|---|\n| Search | $26.4k |\n");
+            Report mr = new Report("m.md", plain);
+            ok(mr.sentences.contains("Search spend was $26.5k.") && mr.sentences.contains("Net result was $10,520."), "Markdown list items lose their - and ** and stand alone");
+            ok(mr.sentences.contains("Channel: Search; Spend: $26.4k"), "a Markdown table row reads as one line that names its columns");
+            ok(mr.sentences.stream().noneMatch(x -> x.contains("|") || x.contains("---")), "no table pipes or rules are left");
+        }
+
         System.out.println("self-test: " + pass + " passed, " + fail + " failed");
         return fail;
     }
