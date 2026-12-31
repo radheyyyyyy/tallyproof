@@ -35,42 +35,41 @@ function start() {
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.set(0, 3.2, 13);
-  camera.lookAt(0, -0.2, 0);
+  camera.lookAt(0, 0, 0);
   const world = new Group(); scene.add(world);
 
   // the field of cells: one instanced mesh, one draw call
-  const COLS = 7, ROWS = 5, S = 0.86, GAP = 0.16, P = S + GAP;
+  const COLS = 6, ROWS = 5, S = 0.86, GAP = 0.16, P = S + GAP;
   const field = new Group(); world.add(field);
-  field.position.set(0, -1.55, 0);
-  field.rotation.set(-1.02, 0, -0.5);
-  const cellMat = new MeshPhysicalMaterial({ roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18 });
+  field.position.set(0, -1.75, 0);
+  field.rotation.set(-1.0, 0, -0.55);
+  const cellMat = new MeshPhysicalMaterial({ roughness: 0.28, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
   const cells = new InstancedMesh(new RoundedBoxGeometry(S, S, 0.34, 4, 0.12), cellMat, COLS * ROWS);
   field.add(cells);
   const at = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) at.push(new Vector3((c - (COLS - 1) / 2) * P, ((ROWS - 1) / 2 - r) * P, 0));
-  const SOURCES = [1 * COLS + 4, 3 * COLS + 2];          // the two cells the figure came from
+  const SOURCES = [1 * COLS + 4, 3 * COLS + 1];          // the two cells the figure came from
   const dummy = new Object3D(), tint = new Color(), base = new Color(), glow = new Color();
 
   // the glass card with the figure on it
   const card = new Group(); world.add(card);
-  card.position.set(0.15, 1.55, 1.4);
-  const glass = new Mesh(new RoundedBoxGeometry(3.7, 2.05, 0.16, 5, 0.18), new MeshPhysicalMaterial({
-    roughness: 0.12, transmission: 1, thickness: 0.6, ior: 1.45, clearcoat: 1, clearcoatRoughness: 0.08
-  }));
-  card.add(glass);
+  card.position.set(0.1, 1.95, 1.2);
+  const cardMat = new MeshPhysicalMaterial({ roughness: 0.45, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  const slab = new Mesh(new RoundedBoxGeometry(3.7, 2.05, 0.14, 5, 0.16), cardMat);
+  card.add(slab);
   const cvs = document.createElement('canvas'); cvs.width = 740; cvs.height = 410;
   const tex = new CanvasTexture(cvs); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
-  const face = new Mesh(new PlaneGeometry(3.7, 2.05), new MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
-  face.position.z = 0.09; card.add(face);
+  const face = new Mesh(new PlaneGeometry(3.5, 1.94), new MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
+  face.position.z = 0.075; card.add(face);
 
   // the trace lines from the card into the two cells
   field.updateMatrixWorld(true);
   const lineMat = new MeshBasicMaterial({ toneMapped: false, transparent: true });
   const traces = SOURCES.map((i, k) => {
     const end = field.localToWorld(at[i].clone().setZ(0.2));
-    const startP = new Vector3(card.position.x + (k ? -0.55 : 0.55), card.position.y - 1.0, card.position.z);
+    const startP = new Vector3(card.position.x + (k ? -0.55 : 0.55), card.position.y - 1.02, card.position.z);
     const mid = startP.clone().lerp(end, 0.5).add(new Vector3(k ? -0.9 : 0.9, 0.35, 0.6));
-    const m = new Mesh(new TubeGeometry(new CatmullRomCurve3([startP, mid, end]), 80, 0.028, 8, false), lineMat);
+    const m = new Mesh(new TubeGeometry(new CatmullRomCurve3([startP, mid, end]), 80, 0.035, 8, false), lineMat);
     world.add(m);
     return m;
   });
@@ -78,10 +77,10 @@ function start() {
   let colors = {}, lastPhase = -1;
   function readColors() {
     colors = {
-      cell: css('--cell-3d') || '#eef2f6', ok: css('--tick') || '#0e9f6e', bad: css('--pencil') || '#d92d3a',
+      cell: css('--cell-3d') || '#12294a', paper: css('--paper-3d') || '#ffffff', ok: css('--tick') || '#0e9f6e', bad: css('--pencil') || '#d92d3a',
       ink: css('--ink') || '#0b1f3a', slate: css('--slate') || '#4a5b72', trace: css('--trace-line') || '#2b6cff'
     };
-    base.set(colors.cell); glow.set(colors.ok); lineMat.color.set(colors.trace);
+    base.set(colors.cell); glow.set(colors.ok); lineMat.color.set(colors.trace); cardMat.color.set(colors.paper);
     lastPhase = -1;
   }
   function drawCard(phase) {                              // 0 = the report's figure, 1 = checked against the sheet
@@ -128,7 +127,7 @@ function start() {
     }
     cells.instanceMatrix.needsUpdate = true; cells.instanceColor.needsUpdate = true;
     px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-    card.position.y = 1.55 + (reduce ? 0 : Math.sin(time * 0.9) * 0.08);
+    card.position.y = 1.95 + (reduce ? 0 : Math.sin(time * 0.9) * 0.08);
     card.rotation.set(-0.08 + py * 0.12, -0.18 + px * 0.3, 0.02);
     world.rotation.set(py * 0.06, px * 0.12, 0);
     renderer.render(scene, camera);
