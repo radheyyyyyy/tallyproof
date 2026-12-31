@@ -49,10 +49,13 @@ ok(d0.querySelector('#kpis').classList.contains('hidden') && d0.querySelector('#
   ok(/isn't a report or a spreadsheet/.test(d0.querySelector('#umsg').textContent), 'a file of the wrong kind is named, with how to go on');
   d0.querySelector('#picked li:last-child .x').click();
   ok(d0.querySelectorAll('#picked li').length === 3 && d0.querySelector('#umsg').textContent === '', 'the × removes a file');
+  const ev3 = new w.Event('drop', { bubbles: true, cancelable: true }); ev3.dataTransfer = { files: [new w.File(['x'], 'april.docx'), new w.File(['x'], 'may.md')] }; drop.dispatchEvent(ev3);
+  ok(d0.querySelector('#send').textContent === 'Check 3 reports against 2 sheets', 'several reports can go together against the same sheets (' + d0.querySelector('#send').textContent + ')');
 }
 const fd = new FormData();
 fd.append('report', new Blob([fs.readFileSync(T + '/cases/case02/report.docx')]), 'report.docx');
 fd.append('sheets', new Blob([fs.readFileSync(T + '/cases/case02/source.xlsx')]), 'source.xlsx');
+fd.append('client', 'Mehta Traders');
 const { id } = await api('/api/checks', { method: 'POST', body: fd });
 for (let k = 0; k < 30; k++) { const c = await api('/api/checks/' + id); if (c.status === 'DONE') break; await sleep(1000); }
 const { token: pt } = await api('/api/checks/' + id + '/proofs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ showNumbers: true }) });
@@ -64,11 +67,16 @@ d = await page('/app.html');
 ok(d.querySelectorAll('#checks li').length >= 1 && /\d+ of 10 checks/.test(d.querySelector('#usage').textContent), 'my checks list and usage draw');
 ok(d.querySelectorAll('#kpis .kpi').length === 4 && Number(d.querySelector('#k-figs').textContent) >= check.figures.length, 'the month totals draw at the top of the dashboard');
 ok(d.querySelector('#checks .mini') !== null, 'each finished check shows its right/wrong bar');
+ok(d.querySelector('#q') !== null && d.querySelector('#checks .clientchip').textContent === 'Mehta Traders' && [...d.querySelectorAll('#clientfilter option')].some(o => o.value === 'Mehta Traders'), 'search box, client filter and the client on each check');
+ok(d.querySelector('#checks a.nextmonth').getAttribute('href') === '#' + id + ':next', "each finished check offers next month's report");
 d = await page('/app.html#' + id);
 ok(d.querySelectorAll('#figs .fig').length === check.figures.length, 'results screen draws every figure (' + check.figures.length + ')');
 ok(d.querySelectorAll('#figs .fig.WRONG mark').length === check.wrong, 'wrong figures are marked in their sentence');
 ok(d.querySelector('#counts').textContent.includes(check.matched + ' match'), 'counts draw');
 ok(d.querySelectorAll('#links li').length === 1, 'proof link listed with copy and turn-off');
+ok([...d.querySelectorAll('#links a')].some(a => a.getAttribute('href').startsWith('https://wa.me/?text=') && decodeURIComponent(a.getAttribute('href')).includes(pt)), 'a proof link can be shared on WhatsApp');
+ok(check.wrong === 0 || (d.querySelector('#figs .fig .chip.bad') && /off by|too big/.test(d.querySelector('#figs .fig .chip.bad').textContent)), 'wrong figures say how far off they are');
+{ const offs = [...d.querySelectorAll('#figs .fig.WRONG .chip.bad')].map(x => x.textContent); ok(offs.length === check.wrong, 'every wrong figure in the list is marked with its size (' + offs.join(', ') + ')'); }
 ok(d.querySelectorAll('#figfilter .tab').length === 4 && d.querySelector('#figs .fig.on') !== null, 'figure filter tabs draw and one figure is chosen');
 ok(d.querySelectorAll('#pane .rsteps li').length >= 1, 'the chosen figure shows how it was checked as plain steps');
 ok(d.querySelectorAll('#pane table.rows tbody tr').length >= 1, 'the chosen figure shows the rows it used');
@@ -98,6 +106,7 @@ ok(/This is the sample/.test(d.querySelector('#pane').textContent), 'changes in 
 cookie = saved;
 d = await page('/p/' + pt);
 ok(d.querySelector('#sig').textContent.startsWith('Signed by Tallyproof'), 'public proof page shows the signature check');
+ok(d.querySelector('#waShare').getAttribute('href').startsWith('https://wa.me/?text='), 'the public proof page can be passed on by WhatsApp');
 ok(d.querySelectorAll('#figs .fig').length === check.figures.length, 'public proof page draws every figure');
 d = await page('/p/not-a-real-token');
 ok(!d.querySelector('#gone').classList.contains('hidden'), 'a bad proof link says it is not available');

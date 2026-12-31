@@ -38,10 +38,13 @@
         <form id="upload">
           <label class="drop big" id="dropall" for="allfiles">
             <svg class="ico" viewBox="0 0 40 48" fill="none" aria-hidden="true"><path d="M6 4h20l10 10v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.4"/><path d="M20 36V20M13 27l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="droptext"><b>Drop the report and its spreadsheets here</b><span class="types">All at once, or press to pick them. A PDF, Word, text or Markdown report, and 1 to 5 Excel or CSV sheets.</span></span>
+            <span class="droptext"><b>Drop the report and its spreadsheets here</b><span class="types">All at once, or press to pick them. 1 to 5 reports (PDF, Word, text or Markdown) and the 1 to 5 Excel or CSV sheets behind them.</span></span>
             <input type="file" id="allfiles" multiple accept=".pdf,.docx,.txt,.md,.xlsx,.csv">
           </label>
           <ul class="picked-list" id="picked" aria-live="polite"></ul>
+          <label class="field" for="client"><span>Client or project (optional)</span>
+            <input type="text" id="client" list="clientlist" maxlength="80" autocomplete="off" placeholder="Like Mehta Traders, or Q4 board pack"></label>
+          <datalist id="clientlist"></datalist>
           <label class="checkline" for="notifyme"><input type="checkbox" id="notifyme"> Email me when it's ready</label>
           <details class="more"><summary>More options</summary>
             <label class="field" for="strictness"><span>How close is close enough?</span>
@@ -61,6 +64,10 @@
             <button type="button" class="tab" data-f="wrong" aria-pressed="false">Has wrong figures</button>
             <button type="button" class="tab" data-f="running" aria-pressed="false">Running</button>
           </div>
+        </div>
+        <div class="searchrow">
+          <input type="search" id="q" aria-label="Search your checks" placeholder="Search by report or client" autocomplete="off" maxlength="100">
+          <select id="clientfilter" aria-label="Client or project"><option value="">All clients</option></select>
         </div>
         <ul class="list checklist" id="checks"></ul>
       </section>
@@ -112,17 +119,19 @@
         <button type="button" class="quiet small" id="sharebtn">Share a proof link</button>
         <button type="button" class="accent small" id="newverbtn" aria-expanded="false" aria-controls="newver">Upload a new version</button>
       </div>
-      <details class="menu right" id="setmenu"><summary class="button quiet small">How close is close enough?</summary>
+      <details class="menu right" id="setmenu"><summary class="button quiet small">Settings</summary>
         <div class="menulist pad">
-          <select id="strict" aria-label="How close is close enough"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select>
+          <label class="field" for="strict"><span>How close is close enough?</span><select id="strict"><option value="exact">Exact to the digits written</option><option value="half">Within 0.5%</option><option value="two">Within 2%</option></select></label>
           <button type="button" class="quiet small" id="recheck">Check all figures again</button>
+          <label class="field" for="clientedit"><span>Client or project</span><input type="text" id="clientedit" list="clientlist" maxlength="80" autocomplete="off" placeholder="None yet"></label>
+          <button type="button" class="quiet small" id="clientsave">Save the client</button>
         </div>
       </details>
       <div class="msg" id="tmsg" aria-live="polite"></div>
     </div>
 
     <section class="card hidden" id="newver" aria-labelledby="newverh">
-      <div class="cardhead"><h2 id="newverh">Upload a new version</h2><span class="hint">Shows what got fixed and what's still wrong</span></div>
+      <div class="cardhead"><h2 id="newverh">Upload a new version or next month's report</h2><span class="hint">Figures you set by hand keep their setting, and you see what got fixed</span></div>
       <form id="newverform">
         <label class="drop" id="dropnv" for="nvreport">
           <span class="droptext"><b>The new version of the report</b><span class="types">PDF, Word, text or Markdown</span><span class="picked" id="nvreportname"></span></span>

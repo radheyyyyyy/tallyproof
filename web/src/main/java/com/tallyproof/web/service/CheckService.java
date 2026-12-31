@@ -181,17 +181,28 @@ public class CheckService {
      * A new check. previous, when given, is an earlier check of the same person that this report replaces;
      * with no sheets uploaded, its spreadsheets are used again (while they are still kept).
      */
-    public synchronized CheckJob submit(UUID user, Upload report, List<Upload> sheets, boolean notify, String strictness, CheckJob previous) throws IOException {
+    public CheckJob submit(UUID user, Upload report, List<Upload> sheets, boolean notify, String strictness, CheckJob previous) throws IOException {
+        return submit(user, report, sheets, notify, strictness, previous, null, null);
+    }
+
+    /** the most checks one person may have waiting or running at once (several reports can be sent together) */
+    public static final int MAX_WAITING = 5;
+
+    /** sheetsFrom: another check of the same person whose spreadsheets this report is checked against (many reports at once) */
+    public synchronized CheckJob submit(UUID user, Upload report, List<Upload> sheets, boolean notify, String strictness, CheckJob previous,
+                                        CheckJob sheetsFrom, String client) throws IOException {
         if (previous != null && !previous.userId.equals(user)) throw new IllegalArgumentException("no such check");
+        if (sheetsFrom != null && !sheetsFrom.userId.equals(user)) throw new IllegalArgumentException("no such check");
+        CheckJob source = previous != null ? previous : sheetsFrom;
         List<StoredFile> reused = List.of();
         if (sheets.isEmpty()) {
-            if (previous == null) throw new IllegalArgumentException("Add 1 to " + MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
-            reused = files.findSheetsOf(previous.id);
+            if (source == null) throw new IllegalArgumentException("Add 1 to " + MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
+            reused = files.findSheetsOf(source.id);
             if (reused.isEmpty()) throw new IllegalArgumentException("The earlier check's spreadsheets were deleted, so add them again.");
         }
         if (usedThisMonth(user) >= props.freeChecksPerMonth())
             throw new QuotaException("You've used your " + props.freeChecksPerMonth() + " free checks this month.");
-        if (checks.countWaiting(user) >= 2) throw new BusyException("You already have 2 checks waiting. Try again when they finish.");
+        if (checks.countWaiting(user) >= MAX_WAITING) throw new BusyException("You already have " + MAX_WAITING + " checks waiting. Try again when they finish.");
         CheckJob j = new CheckJob();
         j.userId = user;
         j.reportName = safeName(report.name());
@@ -209,14 +220,16 @@ public class CheckService {
             for (StoredFile old : reused) {   // the same sealed bytes, filed under the new check
                 StoredFile f = new StoredFile(); f.checkId = j.id; f.path = old.path; f.sealed = old.sealed; stored.add(f);
             }
-            if (!reused.isEmpty()) sh = (ArrayNode) json.readTree(previous.sheetsJson);
+            if (!reused.isEmpty()) sh = (ArrayNode) json.readTree(source.sheetsJson);
         } catch (Exception e) { throw new IOException("could not store the files", e); }
         j.sheetsJson = sh.toString();
         j.notify = notify;
         j.strictness = strictness != null && STRICTNESS.contains(strictness) ? strictness : "exact";
         if (previous != null) j.previousId = previous.id;
-        event(j, previous == null ? "Uploaded " + j.reportName : "Uploaded " + j.reportName + " as a new version of " + previous.reportName
-                + (reused.isEmpty() ? "" : ", with the same spreadsheets"));
+        j.client = cleanClient(client);
+        if (j.client == null && previous != null) j.client = previous.client;
+        event(j, previous == null ? "Uploaded " + j.reportName + (sheetsFrom != null && !reused.isEmpty() ? ", with the spreadsheets of " + sheetsFrom.reportName : "")
+                : "Uploaded " + j.reportName + " as a new version of " + previous.reportName + (reused.isEmpty() ? "" : ", with the same spreadsheets"));
         checks.save(j);
         files.saveAll(stored);
         try { pool.execute(() -> run(j.id)); }
@@ -287,14 +300,46 @@ public class CheckService {
                 }
             } else { plans = new RuleWriter().write(r, store); writer = "rules (no AI)"; }
             stage(j, "check");
+            // the owner's own settings from the earlier version: a figure in the same place keeps its hand-set check
+            Map<String, JsonNode> mine = new HashMap<>();
+            Set<String> asideKeys = new HashSet<>();
+            CheckJob prev = j.previousId == null ? null : checks.findById(j.previousId).filter(p -> p.userId.equals(j.userId)).orElse(null);
+            if (prev != null) for (JsonNode f : results(prev)) {
+                String k = key(f);
+                if (f.path("fixed").asBoolean(false) && f.hasNonNull("recipe")) mine.putIfAbsent(k, f.get("recipe"));
+                if (f.path("setAside").asBoolean(false)) asideKeys.add(k);
+            }
+            List<String> placeKeys = new ArrayList<>();   // key of each planned figure, in plan order
+            if (!mine.isEmpty()) {
+                List<Planned> kept = new ArrayList<>();
+                for (Planned p : plans) {
+                    String k = keyIn(r, p);
+                    JsonNode rec = k == null ? null : mine.get(k);
+                    kept.add(rec != null ? new Planned(p.sentence, p.text, REUSED, rec, null) : p);
+                }
+                // figures the writer skipped but the owner had set by hand
+                Set<String> planned = new HashSet<>(); for (Planned p : kept) { String k = keyIn(r, p); if (k != null) planned.add(k); }
+                for (int i = 0; i < r.sentences.size(); i++) for (Figure fg : ff.find(i, r.sentences.get(i))) {
+                    String k = key(r.sentences.get(i), fg.start);
+                    if (mine.containsKey(k) && planned.add(k)) kept.add(new Planned(i, fg.text, REUSED, mine.get(k), null));
+                }
+                plans = kept;
+            }
             List<Result> res = new Checker(store, Checker.slackFor(j.strictness)).check(r, plans);
             j.writer = writer;
-            j.resultsJson = toJson(res).toString();
-            j.matched = (int) res.stream().filter(x -> x.verdict == Result.Verdict.MATCHED).count();
-            j.wrong = (int) res.stream().filter(x -> x.verdict == Result.Verdict.WRONG).count();
-            j.notChecked = res.size() - j.matched - j.wrong;
+            ArrayNode out = toJson(res);
+            int reusedN = 0;
+            for (JsonNode x : out) {
+                ObjectNode fo = (ObjectNode) x;
+                if (REUSED.equals(fo.path("label").asText())) { fo.put("fixed", true).put("reused", true); reusedN++; }
+                if (!asideKeys.isEmpty() && "NOT_CHECKED".equals(fo.path("verdict").asText()) && asideKeys.contains(key(fo))) { fo.put("setAside", true).put("reused", true); reusedN++; }
+            }
+            j.reusedCount = reusedN;
+            j.resultsJson = out.toString();
+            recount(j, out);
             j.status = CheckJob.Status.DONE;
             event(j, "Checked: " + j.matched + " match, " + j.wrong + " wrong, " + j.notChecked + " couldn't be checked");
+            if (reusedN > 0) event(j, "Kept " + reusedN + (reusedN == 1 ? " figure" : " figures") + " checked your way, as in " + prev.reportName);
         } catch (Exception e) {
             log.warn("check {} failed", id, e);
             j.status = CheckJob.Status.FAILED;
@@ -527,12 +572,40 @@ public class CheckService {
         return out;
     }
 
-    /** a figure's place in the report, ignoring the numbers themselves, so "rose 12%" and "rose 14%" are the same place */
-    static String key(JsonNode f) {
-        String s = f.path("sentenceText").asText();
-        int a = f.path("start").asInt(-1);
+    static final String REUSED = "kept from your earlier version";
+
+    /** a figure's place in the report, ignoring the numbers and month names, so "rose 12% in May" and "rose 14% in June" are the same place */
+    static String key(JsonNode f) { return key(f.path("sentenceText").asText(), f.path("start").asInt(-1)); }
+
+    static String key(String s, int a) {
         String before = a >= 0 && a <= s.length() ? s.substring(0, a) : s;
-        return before.toLowerCase(Locale.ROOT).replaceAll("[\\d.,%$€£₹-]+", "#").replaceAll("\\s+", " ").trim();
+        return before.toLowerCase(Locale.ROOT)
+                .replaceAll("\\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\b", "@")
+                .replaceAll("[\\d.,%$€£₹-]+", "#").replaceAll("\\s+", " ").trim();
+    }
+
+    /** the place of a planned figure, found by its text in its sentence */
+    static String keyIn(Report r, Planned p) {
+        if (p.sentence < 0 || p.sentence >= r.sentences.size() || p.text == null) return null;
+        String s = r.sentences.get(p.sentence);
+        int a = s.indexOf(p.text);
+        return a < 0 ? null : key(s, a);
+    }
+
+    /** a client or project name: trimmed, plain characters, at most 80; empty means none */
+    public static String cleanClient(String c) {
+        if (c == null) return null;
+        String t = c.replaceAll("[\\p{Cntrl}\\p{Cf}]", "").replaceAll("\\s+", " ").trim();
+        if (t.isEmpty()) return null;
+        return t.length() > 80 ? t.substring(0, 80).trim() : t;
+    }
+
+    public void setClient(CheckJob j, String client) {
+        String c = cleanClient(client);
+        if (java.util.Objects.equals(c, j.client)) return;
+        event(j, c == null ? "Removed the client" : "Filed under " + c);
+        j.client = c;
+        checks.save(j);
     }
 
     /** opening the files means loading them into memory, so only a few such looks run at once on the small server */
@@ -611,6 +684,8 @@ public class CheckService {
             if (x.label != null) o.put("label", x.label);
             if (x.recipe != null) { o.set("recipe", x.recipe); o.put("recipeWords", RecipeWords.say(x.recipe)); }
             if (x.cause != null) o.put("cause", x.cause);
+            BigDecimal off = offBy(x);
+            if (off != null) o.put("offBy", off.doubleValue());
             if (x.suggestion != null) {
                 o.put("suggestion", x.suggestion);
                 String fixed = Corrector.inSentence(x.sentenceText, x.figure, x.suggestion);
@@ -619,6 +694,15 @@ public class CheckService {
             ArrayNode c = o.putArray("cells"); x.cells.forEach(c::add);
         }
         return a;
+    }
+
+    /** how far a wrong figure is from the sheets, in percent of the sheets' number (signs ignored for changes) */
+    static BigDecimal offBy(Result x) {
+        if (x.verdict != Result.Verdict.WRONG || x.figure == null || x.figure.value == null || x.computed == null) return null;
+        BigDecimal a = x.figure.value, b = x.computed;
+        if (x.recipe != null && Checker.isChange(x.recipe) && x.figure.signHint == 0) { a = a.abs(); b = b.abs(); }
+        if (b.signum() == 0) return null;
+        return a.subtract(b).abs().divide(b.abs(), new MathContext(10)).multiply(BigDecimal.valueOf(100)).setScale(1, java.math.RoundingMode.HALF_UP);
     }
 
     static String show(BigDecimal v) {

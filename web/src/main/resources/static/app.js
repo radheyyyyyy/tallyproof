@@ -67,11 +67,22 @@ function miniBar(c) {
   return b;
 }
 
+let everHad = false;
+async function loadClients() {
+  const cs = await api('/api/clients').catch(() => []);
+  const dl = $('clientlist'); dl.replaceChildren(...cs.map(c => el('option', { value: c.name })));
+  const sel = $('clientfilter'), keep = sel.value;
+  sel.replaceChildren(el('option', { value: '', text: 'All clients' }), ...cs.map(c => el('option', { value: c.name, text: c.name + ' (' + c.checks + ')' })));
+  sel.value = cs.some(c => c.name === keep) ? keep : '';
+  sel.classList.toggle('hidden', !cs.length);
+}
 async function loadList() {
   clearTimeout(listPoll);
-  const list = await api('/api/checks');
+  const q = $('q').value.trim(), cl = $('clientfilter').value;
+  const list = await api('/api/checks' + (q || cl ? '?' + new URLSearchParams({ q, client: cl }) : ''));
+  if (list.length || q || cl) everHad = true;
   // first visit: only the upload box (and the sample); the totals and the list come with the first check
-  const first = !list.length;
+  const first = !list.length && !everHad;
   $('kpis').classList.toggle('hidden', first);
   $('recent').classList.toggle('hidden', first);
   $('dashgrid').classList.toggle('solo', first);
@@ -81,7 +92,7 @@ async function loadList() {
   if (running) listPoll = setTimeout(() => { if (!current) { loadList(); loadMe(); } }, 2500);
   if (first) return;
   const shown = list.filter(c => listFilter === 'all' || (listFilter === 'wrong' ? c.status === 'DONE' && c.wrong > 0 : c.status === 'QUEUED' || c.status === 'RUNNING'));
-  if (!shown.length) ul.append(el('li', { class: 'hint center-text', text: listFilter === 'wrong' ? 'No check has wrong figures. Nice.' : 'Nothing is running right now.' }));
+  if (!shown.length) ul.append(el('li', { class: 'hint center-text', text: (q || cl) && !list.length ? 'No checks match that search.' : listFilter === 'wrong' ? 'No check has wrong figures. Nice.' : 'Nothing is running right now.' }));
   for (const c of shown) {
     let state;
     if (c.status === 'DONE') state = el('span', { class: 'state' }, miniBar(c), el('span', { class: 'counts' },
@@ -94,7 +105,9 @@ async function loadList() {
       state = el('span', { class: 'state running' }, el('span', { class: 'hint' }, el('span', { class: 'spinner' }), stageLine(c.progress)), bar, eta,
         c.notify ? el('span', { class: 'hint', text: 'We\'ll email you when it\'s ready.' }) : null);
     }
-    ul.append(el('li', {}, el('span', { class: 'name' }, el('a', { href: '#' + c.id, text: c.report }), el('div', { class: 'hint', text: when(c.createdAt) })), state));
+    ul.append(el('li', {}, el('span', { class: 'name' }, el('a', { href: '#' + c.id, text: c.report }),
+      el('div', { class: 'hint' }, when(c.createdAt), c.client ? el('span', { class: 'clientchip', text: c.client }) : null,
+        c.status === 'DONE' ? el('a', { class: 'nextmonth', href: '#' + c.id + ':next', text: 'Next month\'s report' }) : null)), state));
   }
   startCountdown();
 }
@@ -109,6 +122,9 @@ function startCountdown() {
   }, 1000);
 }
 
+let qTimer = null;
+$('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(loadList, 250); });
+$('clientfilter').addEventListener('change', loadList);
 for (const b of document.querySelectorAll('#listfilter .tab')) b.addEventListener('click', () => {
   listFilter = b.dataset.f;
   for (const x of document.querySelectorAll('#listfilter .tab')) x.setAttribute('aria-pressed', String(x === b));
@@ -135,12 +151,13 @@ function drawPicked() {
   if (!picked.length) why = '';
   else if (other.length) why = other[0].name + " isn't a report or a spreadsheet. Remove it to go on.";
   else if (reports.length === 0) why = 'Add the report too: a PDF, Word, text or Markdown file.';
-  else if (reports.length > 1) why = 'Pick one report at a time. Remove ' + (reports.length - 1) + (reports.length === 2 ? ' of them.' : ' others.');
+  else if (reports.length > 5) why = 'Up to 5 reports at a time. Remove ' + (reports.length - 5) + '.';
+  else if (me && reports.length > Math.max(0, me.limit - me.used)) why = 'You have ' + Math.max(0, me.limit - me.used) + ' free checks left this month, so pick at most that many reports.';
   else if (sheets.length === 0) why = 'Add the spreadsheets its numbers came from (Excel or CSV).';
   else if (sheets.length > 5) why = 'Up to 5 spreadsheets at a time.';
   else if (picked.reduce((n, f) => n + f.size, 0) > 30 * 1024 * 1024) why = 'These files are too big: 30 MB in all at most.';
   const m = $('umsg'); m.className = 'msg' + (why ? ' warn' : ''); m.textContent = why;
-  $('send').textContent = !why && reports.length === 1 ? 'Check 1 report against ' + sheets.length + (sheets.length === 1 ? ' sheet' : ' sheets') : 'Check the figures';
+  $('send').textContent = !why && reports.length ? 'Check ' + reports.length + (reports.length === 1 ? ' report' : ' reports') + ' against ' + sheets.length + (sheets.length === 1 ? ' sheet' : ' sheets') : 'Check the figures';
   return why;
 }
 $('allfiles').addEventListener('change', () => { addFiles([...$('allfiles').files]); $('allfiles').value = ''; });
@@ -155,14 +172,34 @@ $('upload').addEventListener('submit', async (e) => {
   const m = $('umsg');
   if (!picked.length) { m.className = 'msg warn'; m.textContent = 'Drop the report and its spreadsheets in the box first.'; return; }
   if (why) return;
-  const fd = new FormData();
-  fd.append('report', picked.find(f => REPORT_EXT.includes(ext(f.name))));
-  for (const f of picked.filter(f => SHEET_EXT.includes(ext(f.name)))) fd.append('sheets', f);
-  if ($('notifyme').checked) fd.append('notify', 'true');
-  fd.append('strictness', $('strictness').value);
+  const reports = picked.filter(f => REPORT_EXT.includes(ext(f.name))), sheets = picked.filter(f => SHEET_EXT.includes(ext(f.name)));
+  const form = (report, sameAs) => {
+    const fd = new FormData();
+    fd.append('report', report);
+    if (sameAs) fd.append('sameSheetsAs', sameAs); else for (const f of sheets) fd.append('sheets', f);
+    if ($('notifyme').checked) fd.append('notify', 'true');
+    fd.append('strictness', $('strictness').value);
+    if ($('client').value.trim()) fd.append('client', $('client').value.trim());
+    return fd;
+  };
   $('send').disabled = true;
-  try { const r = await api('/api/checks', { method: 'POST', body: fd }); picked = []; drawPicked(); location.hash = r.id; }
-  catch (err) { m.className = 'msg error'; m.textContent = err.message; }
+  const ids = [];
+  try {
+    // the first report carries the spreadsheets; the others are checked against the same stored copy
+    const r = await api('/api/checks', { method: 'POST', body: form(reports[0], null) }); ids.push(r.id);
+    for (let i = 1; i < reports.length; i++) {
+      m.className = 'msg'; m.textContent = 'Sending report ' + (i + 1) + ' of ' + reports.length + '…';
+      ids.push((await api('/api/checks', { method: 'POST', body: form(reports[i], ids[0]) })).id);
+    }
+    picked = []; drawPicked(); $('client').value = '';
+    if (ids.length === 1) location.hash = ids[0];
+    else { m.className = 'msg'; m.textContent = ids.length + ' checks started. They run one after another; each shows its own progress below.'; loadList(); loadMe(); loadClients(); }
+  }
+  catch (err) {
+    m.className = 'msg error';
+    m.textContent = (ids.length ? ids.length + ' of ' + reports.length + ' reports were sent. The next one was refused: ' : '') + err.message;
+    if (ids.length) { picked = picked.filter(f => !reports.slice(0, ids.length).includes(f)); drawPicked(); m.className = 'msg error'; loadList(); loadMe(); }
+  }
   finally { $('send').disabled = false; }
 });
 
@@ -195,9 +232,14 @@ $('notifyrun').addEventListener('change', async () => {
 });
 $('failhelp').addEventListener('click', () => { const h = $('filehelp'); const open = h.classList.toggle('hidden') === false; $('failhelp').setAttribute('aria-expanded', String(open)); });
 
+// wrong figures first, the biggest mistake at the top; then can't tell; then matches; each in report order
+const ORDER = { WRONG: 0, NOT_CHECKED: 1, MATCHED: 2 };
+function byImportance(a, b) {
+  return ORDER[a.verdict] - ORDER[b.verdict] || (a.setAside ? 1 : 0) - (b.setAside ? 1 : 0) || (b.offBy ?? -1) - (a.offBy ?? -1) || a.n - b.n;
+}
+function offWords(x) { return x >= 100 ? Math.round(x / 100 + 1) + '× too big' : 'off by ' + (x >= 10 ? Math.round(x) : x) + '%'; }
 function visibleFigs() {
-  const order = { WRONG: 0, NOT_CHECKED: 1, MATCHED: 2 };
-  return [...(check.figures || [])].sort((a, b) => order[a.verdict] - order[b.verdict] || a.n - b.n)
+  return [...(check.figures || [])].sort(byImportance)
     .filter(f => figFilter === 'all' || f.verdict === figFilter);
 }
 
@@ -218,9 +260,11 @@ function figRow(f) {
   const d = el('div', { class: 'fig ' + f.verdict + (selected === f.n ? ' on' : '') + (f.setAside ? ' aside' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(selected === f.n), 'data-n': String(f.n) });
   const cmp = check.compare ? (check.compare.fixed.some(x => x.n === f.n) ? 'fixed since the last version' : check.compare.newWrong.some(x => x.n === f.n) ? 'new problem' : null) : null;
   d.append(el('div', { class: 'row' }, el('span', { class: 'badge ' + f.verdict, text: f.setAside ? 'Set aside' : VERDICT_APP[f.verdict] }), el('b', { text: f.figure }),
+    f.offBy != null ? el('span', { class: 'chip bad', text: offWords(f.offBy) }) : null,
     f.reviewed ? el('span', { class: 'tickmark', title: 'Reviewed', text: '✓ reviewed' }) : null,
+    f.reused ? el('span', { class: 'hint', text: 'set as last time' }) : null,
     cmp ? el('span', { class: 'chip ' + (cmp === 'new problem' ? 'bad' : 'ok'), text: cmp }) : null,
-    f.fixed ? el('span', { class: 'hint', text: 'changed by you' }) : null));
+    f.fixed && !f.reused ? el('span', { class: 'hint', text: 'changed by you' }) : null));
   d.append(sentenceWithFigure(f.sentenceText || '', f.figure, f.start, f.end));
   d.addEventListener('click', () => pick(f.n));
   d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(f.n); } });
@@ -242,8 +286,7 @@ function drawFigs() {
     tabs.append(b);
   }
   const box = $('figs'); box.replaceChildren();
-  const order = { WRONG: 0, NOT_CHECKED: 1, MATCHED: 2 };
-  const list = [...figs].sort((a, b) => order[a.verdict] - order[b.verdict] || a.n - b.n);
+  const list = [...figs].sort(byImportance);
   for (const f of list) { const r = figRow(f); if (figFilter !== 'all' && f.verdict !== figFilter) r.classList.add('hidden'); box.append(r); }
   if (!figs.length) box.append(el('p', { class: 'hint', text: 'No figures were found in this report.' }));
 }
@@ -451,6 +494,7 @@ function drawTools(c) {
   for (const a of ['dlpdf', 'dlxlsx', 'dlcsv', 'dlfixed']) $(a).setAttribute('download', '');
   $('dlfixed').classList.toggle('hidden', !c.filesKept || !c.wrong);
   $('strict').value = c.strictness || 'exact';
+  $('clientedit').value = c.client || '';
   $('nvsheetshint').textContent = c.filesKept ? 'Leave empty to use the same spreadsheets' : 'Add them again: the earlier ones were deleted';
   $('nvsheets').required = !c.filesKept;
 }
@@ -463,6 +507,11 @@ $('recheck').addEventListener('click', async () => {
   try { const r = await capi('/api/checks/' + current + '/strictness', { method: 'POST', json: { level: $('strict').value } }); m.textContent = 'Done: ' + r.matched + ' match, ' + r.wrong + ' wrong.'; $('setmenu').open = false; await openCheck(current, true); }
   catch (e) { m.className = 'msg ' + (e.demo ? 'warn' : 'error'); m.textContent = e.status === 410 ? 'Your files were deleted, so the figures can\'t be checked again.' : e.message; }
   finally { $('recheck').disabled = false; }
+});
+$('clientsave').addEventListener('click', async () => {
+  const m = $('tmsg'); m.className = 'msg'; m.textContent = '';
+  try { const r = await capi('/api/checks/' + current + '/client', { method: 'POST', json: { client: $('clientedit').value } }); m.textContent = r.client ? 'Filed under ' + r.client + '.' : 'No client now.'; $('setmenu').open = false; await openCheck(current, true); }
+  catch (e) { m.className = 'msg ' + (e.demo ? 'warn' : 'error'); m.textContent = e.message; }
 });
 $('sharebtn').addEventListener('click', () => { if (isDemo()) { demoNote(); return; } $('proofs').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('mkproof').focus({ preventScroll: true }); });
 $('newverbtn').addEventListener('click', () => {
@@ -487,6 +536,11 @@ $('newverform').addEventListener('submit', async (e) => {
   finally { $('nvsend').disabled = false; }
 });
 
+function shareText(c, url) {
+  const t = c.matched + c.wrong;
+  return c.report + ': ' + c.matched + ' of ' + t + ' figures checked against the spreadsheets agree.' + (c.wrong ? ' ' + c.wrong + ' need a fix.' : '') + ' See how each was checked' + (url ? ': ' + url : '.');
+}
+
 async function openCheck(id, keepSelection) {
   current = id;
   $('home').classList.add('hidden'); $('one').classList.remove('hidden');
@@ -498,14 +552,14 @@ async function openCheck(id, keepSelection) {
   const demo = isDemo();
   $('demobar').classList.toggle('hidden', !demo);
   $('title').textContent = c.report;
-  $('meta').textContent = (demo ? 'Sample check' : 'Checked ' + when(c.createdAt)) + (c.writer ? '. Checked by ' + (/^rules/.test(c.writer) ? 'built-in rules' : 'AI that points to the cells, with the sums done in code') : '');
+  $('meta').textContent = (c.client ? c.client + '. ' : '') + (demo ? 'Sample check' : 'Checked ' + when(c.createdAt)) + (c.writer ? '. Checked by ' + (/^rules/.test(c.writer) ? 'built-in rules' : 'AI that points to the cells, with the sums done in code') : '');
   drawProgress(c);
   $('failbox').classList.toggle('hidden', c.status !== 'FAILED');
   if (c.status === 'FAILED') $('failmsg').textContent = c.error || 'This check couldn\'t run.';
   const counts = $('counts'); counts.replaceChildren();
   const asideN = (c.figures || []).filter(f => f.setAside).length;
   if (c.status === 'DONE') counts.append(stat('ok', c.matched, ' match the sheets'), stat('bad', c.wrong, ' wrong'), stat('na', c.notChecked, " can't tell yet"),
-    el('div', { class: 'reviewed-line hint', text: 'Reviewed ' + (c.reviewed || 0) + ' of ' + (c.figures || []).length + ' figures' + (asideN ? '. ' + asideN + ' set aside as not figures' : '') + ((c.strictness && c.strictness !== 'exact') ? '. Close enough: ' + (c.strictness === 'half' ? 'within 0.5%' : 'within 2%') : '') }));
+    el('div', { class: 'reviewed-line hint', text: 'Reviewed ' + (c.reviewed || 0) + ' of ' + (c.figures || []).length + ' figures' + (asideN ? '. ' + asideN + ' set aside as not figures' : '') + (c.reused ? '. ' + c.reused + ' set the way you had them last time' : '') + ((c.strictness && c.strictness !== 'exact') ? '. Close enough: ' + (c.strictness === 'half' ? 'within 0.5%' : 'within 2%') : '') }));
   else if (c.status !== 'FAILED') { clearTimeout(poll); poll = setTimeout(() => openCheck(id, true), 2000); }
   const done = c.status === 'DONE';
   drawCompare(c); drawTools(c); drawHistory(c);
@@ -515,7 +569,7 @@ async function openCheck(id, keepSelection) {
   $('historybox').classList.toggle('hidden', demo);
   if (done) {
     const figs = c.figures || [];
-    if (selected === null || !figs.some(f => f.n === selected)) { const first = figs.find(f => f.verdict === 'WRONG') || figs.find(f => f.verdict === 'NOT_CHECKED') || figs[0]; selected = first ? first.n : null; }
+    if (selected === null || !figs.some(f => f.n === selected)) { const first = [...figs].sort(byImportance)[0]; selected = first ? first.n : null; }
     drawFigs(); drawPane();
   }
   const links = $('links'); links.replaceChildren();
@@ -523,6 +577,8 @@ async function openCheck(id, keepSelection) {
     links.append(el('li', {},
       el('span', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: l.url }), el('div', { class: 'hint', text: (l.showNumbers ? 'Numbers shown' : 'Numbers hidden') + ', ' + (l.active ? 'ends ' + when(l.expires) : 'turned off or ended') })),
       l.active ? el('span', { class: 'row' },
+        el('a', { class: 'button quiet small', href: 'https://wa.me/?text=' + encodeURIComponent(shareText(c, l.url)), target: '_blank', rel: 'noopener', text: 'WhatsApp' }),
+        navigator.share ? el('button', { class: 'quiet small', text: 'Share…', onclick: () => navigator.share({ title: c.report, text: shareText(c, ''), url: l.url }).catch(() => {}) }) : null,
         el('button', { class: 'quiet small', text: 'Copy', onclick: (e) => { navigator.clipboard.writeText(l.url); e.target.textContent = 'Copied ✓'; setTimeout(() => { e.target.textContent = 'Copy'; }, 1500); } }),
         el('button', { class: 'danger small', text: 'Turn off', onclick: async () => {
           if (!confirm('Turn off this proof link? Anyone who has it will no longer be able to open it.')) return;
@@ -565,8 +621,13 @@ async function route() {
     return;
   }
   $('logout').classList.remove('hidden'); $('signup').classList.add('hidden');
-  if (id) { loadMe(); openCheck(id).catch(e => { if (e.status === 401) location.href = '/'; }); }
-  else { $('one').classList.add('hidden'); $('home').classList.remove('hidden'); current = null; check = null; loadMe(); loadList(); }
+  if (id) {
+    const [cid, extra] = id.split(':');
+    loadMe(); loadClients();
+    openCheck(cid).then(() => { if (extra === 'next' && check && check.status === 'DONE') { $('newver').classList.remove('hidden'); $('newverbtn').setAttribute('aria-expanded', 'true'); $('newver').scrollIntoView({ block: 'start' }); } })
+      .catch(e => { if (e.status === 401) location.href = '/'; });
+  }
+  else { $('one').classList.add('hidden'); $('home').classList.remove('hidden'); current = null; check = null; loadMe(); loadClients(); loadList(); }
 }
 window.addEventListener('hashchange', route);
 route();

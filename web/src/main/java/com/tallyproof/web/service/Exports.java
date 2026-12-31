@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class Exports {
     static final String[] HEAD = {"#", "Verdict", "Figure in the report", "Sentence", "The sheets give", "Suggested fix",
-            "Likely cause", "How it was checked", "Cells used", "Reviewed", "Review note"};
+            "Likely cause", "How it was checked", "Cells used", "Reviewed", "Review note", "Off by (%)"};
 
     static List<String[]> rows(JsonNode figures) {
         List<String[]> out = new ArrayList<>();
@@ -30,7 +30,8 @@ public class Exports {
                     f.path("figure").asText(), f.path("sentenceText").asText(), f.path("sourceValue").asText(""),
                     f.path("suggestion").asText(""), f.path("cause").asText(f.path("verdict").asText().equals("NOT_CHECKED") ? f.path("note").asText("") : ""),
                     f.path("recipeWords").asText(""), String.join("; ", cells),
-                    f.path("reviewed").asBoolean(false) ? "Yes" : "", f.path("reviewNote").asText("")});
+                    f.path("reviewed").asBoolean(false) ? "Yes" : "", f.path("reviewNote").asText(""),
+                    f.hasNonNull("offBy") ? f.get("offBy").asText() : ""});
         }
         return out;
     }
@@ -69,7 +70,7 @@ public class Exports {
                 Row x = s.createRow(r++);
                 for (int i = 0; i < row.length; i++) { Cell c = x.createCell(i, CellType.STRING); c.setCellValue(row[i]); c.setCellStyle(wrap); }
             }
-            int[] widths = {5, 14, 18, 60, 16, 18, 50, 50, 50, 10, 30};
+            int[] widths = {5, 14, 18, 60, 16, 18, 50, 50, 50, 10, 30, 11};
             for (int i = 0; i < widths.length; i++) s.setColumnWidth(i, widths[i] * 256);
             s.createFreezePane(0, 1);
             s.setAutoFilter(new org.apache.poi.ss.util.CellRangeAddress(0, Math.max(0, r - 1), 0, HEAD.length - 1));

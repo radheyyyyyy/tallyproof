@@ -261,6 +261,29 @@ ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"aside":true}' $B
 ok "$($C -b $J/b $B/api/checks/$g1 | python3 -c 'import json,sys; d=json.load(sys.stdin); f=[x for x in d["figures"] if x["n"]=='$un'][0]; print(d["matched"], d["wrong"], d["notChecked"], f.get("setAside"), any("aside" in e["what"] for e in d["history"]))')" "6 4 0 True True" "set aside, it no longer counts as can't tell, and the history says so"
 ok "$(code -b $J/b $H -H 'Content-Type: application/json' -d '{"aside":false}' $B/api/checks/$g1/figures/$un/set-aside) $($C -b $J/b $B/api/checks/$g1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["notChecked"])')" "200 1" "putting it back counts it again"
 
+# batch 3: biggest mistakes first, clients and search, many reports at once, next month's report
+ok "$(python3 -c 'import json; d=json.load(open("'$J'/g1.json")); w=[f for f in d["figures"] if f["verdict"]=="WRONG"]; print(all(f.get("offBy",0)>0 for f in w), all("offBy" not in f for f in d["figures"] if f["verdict"]!="WRONG"), max(w,key=lambda f:f["offBy"])["figure"])')" "True True 61%" "each wrong figure says how far off it is, and 61% against 16% is the biggest"
+$C -b $J/b $B/api/checks/$g1/export.csv -o $J/g1.csv
+ok "$(python3 -c 'import csv; r=list(csv.reader(open("'$J'/g1.csv",encoding="utf-8-sig"))); print(r[0][-1])')" "Off by (%)" "the CSV has an off-by column"
+c1=$($C -b $J/b $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx -F "client=  Mehta   Traders " $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $c1)" DONE "a check filed under a client runs"
+ok "$($C -b $J/b $B/api/checks/$c1 | python3 -c 'import json,sys; print(json.load(sys.stdin).get("client"))')" "Mehta Traders" "the client name is kept, with spaces tidied"
+c2=$($C -b $J/b $H -F report=@$J/extra.txt -F sameSheetsAs=$c1 -F "client=Mehta Traders" $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $c2)" DONE "a second report runs against the first one's spreadsheets, without uploading them again"
+ok "$($C -b $J/b $B/api/checks/$c2 | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["matched"], d["wrong"], d["notChecked"], "previousId" in d, d["sheets"][0]["name"])')" "6 4 1 False source.xlsx" "it is checked as its own report, not as a new version"
+ok "$(code -b $J/a $H -F report=@$J/extra.txt -F sameSheetsAs=$c1 $B/api/checks)" 404 "another person can't use someone else's spreadsheets"
+ok "$($C -b $J/b "$B/api/checks?q=MEHTA" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))') $($C -b $J/b "$B/api/checks?q=extra" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))') $($C -b $J/b "$B/api/checks?q=%25" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))') $($C -b $J/a "$B/api/checks?q=mehta" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" "2 2 0 0" "search finds by client or report name, any case; a % is just a character; nobody sees another's checks"
+ok "$($C -b $J/b "$B/api/checks?client=Mehta%20Traders" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))') $($C -b $J/b $B/api/clients | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)))')" '2 [{"name": "Mehta Traders", "checks": 2}]' "the client filter and the list of clients"
+ok "$($C -b $J/b $H -H 'Content-Type: application/json' -d '{"client":"Patel \u0007& Sons"}' $B/api/checks/$c2/client) $(code -b $J/a $H -H 'Content-Type: application/json' -d '{"client":"x"}' $B/api/checks/$c2/client) $(code -b $J/b $H -H 'Content-Type: application/json' -d '{"client":5}' $B/api/checks/$c2/client)" '{"client":"Patel & Sons"} 404 400' "the owner can rename the client (hidden characters dropped); others can't; it must be text"
+# next month's report: the figures you set by hand keep their setting
+mt2=$(python3 -c 'import json; print([f["n"] for f in json.load(open("'$J'/g1.json"))["figures"] if f["verdict"]=="MATCHED" and f["figure"]=="658"][0])')
+body=$(python3 -c 'import json; f=[x for x in json.load(open("'$J'/g1.json"))["figures"] if x["figure"]=="658"][0]; r=f["recipe"]; r["op"]="max"; print(json.dumps({"recipe":r}))')
+ok "$($C -b $J/b $H -H 'Content-Type: application/json' -d "$body" $B/api/checks/$g1/figures/$mt2/fix | python3 -c 'import json,sys; print(json.load(sys.stdin)["verdict"])') $(code -b $J/b $H -H 'Content-Type: application/json' -d '{"aside":true}' $B/api/checks/$g1/figures/$un/set-aside)" "WRONG 200" "on last month's check one figure is set by hand and one is set aside"
+sed 's/1,240/1,315/; s/658 new/702 new/' $J/extra.txt > $J/next.txt
+g2=$($C -b $J/b $H -F report=@$J/next.txt -F previous=$g1 $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')
+ok "$(waitdone $J/b $g2)" DONE "next month's report runs with the same spreadsheets"
+ok "$($C -b $J/b $B/api/checks/$g2 | python3 -c 'import json,sys; d=json.load(sys.stdin); fs=d["figures"]; a=[f for f in fs if f["figure"]=="702"][0]; b=[f for f in fs if f["figure"]=="1,315"][0]; print(d.get("reused"), a.get("reused"), a["recipe"]["op"], b.get("setAside"), d["notChecked"], any("checked your way" in e["what"] for e in d["history"]))')" "2 True max True 0 True" "the hand-set figure and the set-aside one keep their settings, though their numbers changed"
+
 # free tier: 10 a month
 for i in $(seq 3 10); do
   r=$($C -b $J/a $H -F report=@$T/cases/case01/report.txt -F sheets=@$T/cases/case01/source.xlsx $B/api/checks | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')

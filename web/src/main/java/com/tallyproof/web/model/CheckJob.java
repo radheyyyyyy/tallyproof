@@ -30,4 +30,7 @@ public class CheckJob {
     public UUID previousId;         // the earlier version this report replaces
     @Column(length = 2_000_000) public String historyJson;   // [{at, what}], newest last
     public Integer figuresFound;    // numbers spotted in the report so far, shown while the check runs
+    // batch 3
+    @Column(length = 80) public String client;   // the client or project it belongs to, the owner's own words
+    public Integer reusedCount;     // figures whose hand-set check was carried over from the earlier version
 }

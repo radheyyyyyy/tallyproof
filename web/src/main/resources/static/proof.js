@@ -25,6 +25,8 @@ async function load() {
     if (f.note && f.verdict !== 'MATCHED') d.append(el('div', { class: 'detail', text: f.note }));
     $('figs').append(d);
   }
+  const share = $('waShare');
+  if (share) share.href = 'https://wa.me/?text=' + encodeURIComponent(rec.report + ': ' + c.matched + ' of ' + checked + ' figures checked against the spreadsheets agree. See how each was checked: ' + location.href);
   const prints = $('prints');
   prints.append(el('div', { class: 'mono', text: 'Report ' + rec.report + ': ' + rec.reportSha256 }));
   for (const s of rec.sheets) prints.append(el('div', { class: 'mono', text: 'Sheet ' + s.name + ': ' + s.sha256 }));

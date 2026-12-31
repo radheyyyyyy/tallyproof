@@ -108,6 +108,8 @@ public class Api {
                                     @RequestParam(value = "notify", required = false) String notify,
                                     @RequestParam(value = "strictness", required = false) String strictness,
                                     @RequestParam(value = "previous", required = false) String previous,
+                                    @RequestParam(value = "sameSheetsAs", required = false) String sameSheetsAs,
+                                    @RequestParam(value = "client", required = false) String client,
                                     HttpServletRequest req) throws Exception {
         if (report.isEmpty() || !CheckService.REPORT_TYPES.contains(CheckService.ext(report.getOriginalFilename())))
             return err(HttpStatus.BAD_REQUEST, "The report must be a .pdf, .docx, .txt or .md file.");
@@ -122,8 +124,17 @@ public class Api {
             prev = p.get();
             if (strictness == null || strictness.isBlank()) strictness = prev.strictness;
         }
+        CheckJob from = null;
+        if (sameSheetsAs != null && !sameSheetsAs.isBlank()) {
+            UUID fid;
+            try { fid = UUID.fromString(sameSheetsAs.trim()); } catch (IllegalArgumentException e) { return err(HttpStatus.BAD_REQUEST, "That earlier check doesn't exist."); }
+            Optional<CheckJob> f = mine(fid, req);
+            if (f.isEmpty()) return err(HttpStatus.NOT_FOUND, "That earlier check doesn't exist.");
+            from = f.get();
+        }
+        if (client != null && client.length() > 200) return err(HttpStatus.BAD_REQUEST, "Keep the client or project name under 80 characters.");
         List<MultipartFile> real = sheets == null ? List.of() : sheets.stream().filter(f -> !f.isEmpty()).toList();
-        if ((real.isEmpty() && prev == null) || real.size() > CheckService.MAX_SHEETS) return err(HttpStatus.BAD_REQUEST, "Add 1 to " + CheckService.MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
+        if ((real.isEmpty() && prev == null && from == null) || real.size() > CheckService.MAX_SHEETS) return err(HttpStatus.BAD_REQUEST, "Add 1 to " + CheckService.MAX_SHEETS + " spreadsheets (.xlsx or .csv).");
         for (MultipartFile f : real) if (!CheckService.SHEET_TYPES.contains(CheckService.ext(f.getOriginalFilename())))
             return err(HttpStatus.BAD_REQUEST, "Spreadsheets must be .xlsx or .csv files: " + CheckService.safeName(f.getOriginalFilename()));
         byte[] reportBytes = report.getBytes();
@@ -137,7 +148,7 @@ public class Api {
             sh.add(new CheckService.Upload(f.getOriginalFilename(), b));
         }
         try {
-            CheckJob j = checks.submit(user(req), new CheckService.Upload(report.getOriginalFilename(), reportBytes), sh, "true".equals(notify), strictness, prev);
+            CheckJob j = checks.submit(user(req), new CheckService.Upload(report.getOriginalFilename(), reportBytes), sh, "true".equals(notify), strictness, prev, from, client);
             return ResponseEntity.ok(Map.of("id", j.id.toString()));
         } catch (CheckService.QuotaException e) { return err(HttpStatus.PAYMENT_REQUIRED, e.getMessage()); }
         catch (CheckService.BusyException e) { return err(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage()); }
@@ -154,16 +165,43 @@ public class Api {
         if (j.previousId != null) o.put("previousId", j.previousId.toString());
         if (j.notifiedAt != null) o.put("notifiedAt", j.notifiedAt.toString());
         if (j.figuresFound != null) o.put("figuresFound", j.figuresFound);
+        if (j.client != null) o.put("client", j.client);
+        if (j.reusedCount != null && j.reusedCount > 0) o.put("reused", j.reusedCount);
         checks.progress(j).ifPresent(p -> o.putObject("progress").put("stage", p.stage()).put("step", p.step()).put("steps", p.steps())
                 .put("secondsLeft", p.secondsLeft()).put("ahead", p.ahead()));
         return o;
     }
 
     @GetMapping("/api/checks")
-    public ArrayNode list(HttpServletRequest req) {
+    public ArrayNode list(@RequestParam(value = "q", required = false) String q, @RequestParam(value = "client", required = false) String client, HttpServletRequest req) {
         ArrayNode a = json.createArrayNode();
-        for (CheckJob j : checkRepo.findTop50ByUserIdOrderByCreatedAtDesc(user(req))) a.add(summary(j));
+        String qq = q == null ? "" : q.trim().toLowerCase(Locale.ROOT);
+        if (qq.length() > 100) qq = qq.substring(0, 100);
+        qq = qq.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+        String cl = CheckService.cleanClient(client);
+        List<CheckJob> found = qq.isEmpty() && cl == null ? checkRepo.findTop50ByUserIdOrderByCreatedAtDesc(user(req))
+                : checkRepo.search(user(req), qq, cl == null ? "" : cl, org.springframework.data.domain.PageRequest.of(0, 100));
+        for (CheckJob j : found) a.add(summary(j));
         return a;
+    }
+
+    /** the person's clients or projects, most recently used first, with how many checks each has */
+    @GetMapping("/api/clients")
+    public ArrayNode clients(HttpServletRequest req) {
+        ArrayNode a = json.createArrayNode();
+        for (Object[] r : checkRepo.clientsOf(user(req))) a.addObject().put("name", (String) r[0]).put("checks", ((Number) r[1]).longValue());
+        return a;
+    }
+
+    @PostMapping("/api/checks/{id}/client")
+    public ResponseEntity<?> client(@PathVariable UUID id, @RequestBody Map<String, Object> body, HttpServletRequest req) {
+        Optional<CheckJob> o = mine(id, req);
+        if (o.isEmpty()) return err(HttpStatus.NOT_FOUND, "Check not found.");
+        Object c = body.get("client");
+        if (c != null && !(c instanceof String)) return err(HttpStatus.BAD_REQUEST, "The client or project name must be text.");
+        if (c != null && ((String) c).length() > 200) return err(HttpStatus.BAD_REQUEST, "Keep the client or project name under 80 characters.");
+        checks.setClient(o.get(), (String) c);
+        return ResponseEntity.ok(Map.of("client", o.get().client == null ? "" : o.get().client));
     }
 
     private Optional<CheckJob> mine(UUID id, HttpServletRequest req) {

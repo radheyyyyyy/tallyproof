@@ -482,6 +482,16 @@ label.inline { margin: 0; font-size: 14px; color: var(--slate); font-weight: 400
   .toolbar > .row { width: 100%; }
 }
 
+/* batch 3: clients, search, next month, biggest mistakes first */
+.searchrow { display: flex; gap: 8px; margin: 0 0 8px; flex-wrap: wrap; }
+.searchrow input[type=search] { flex: 1 1 220px; width: auto; height: 38px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14.5px; }
+.searchrow input[type=search]:focus { outline: 0; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 16%, transparent); }
+.searchrow select { flex: 0 1 200px; width: auto; height: 38px; }
+.clientchip { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 6px; background: var(--mist); border: 1px solid var(--rule); color: var(--slate); font-size: 12.5px; line-height: 20px; max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.nextmonth { margin-left: 10px; font-size: 13px; color: var(--focus); }
+#upload .field { margin: 12px 0 0; }
+.menulist.pad .field { margin: 0; }
+.sharerow { margin: 12px 0 0; }
 /* ---------- motion: one entrance for the first screen only ---------- */
 .enter { animation: enter .9s cubic-bezier(.2,.7,.2,1) both; }
 .enter.later { animation-delay: .15s; } .enter.last { animation-delay: .3s; }

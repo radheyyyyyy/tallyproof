@@ -82,7 +82,9 @@ public class PdfReport {
         List<JsonNode> order = new ArrayList<>();
         figures.forEach(order::add);
         Map<String, Integer> rank = Map.of("WRONG", 0, "NOT_CHECKED", 1, "MATCHED", 2);
-        order.sort(Comparator.comparingInt((JsonNode f) -> rank.getOrDefault(f.path("verdict").asText(), 3)).thenComparingInt(f -> f.path("n").asInt()));
+        // wrong figures first, the biggest mistake at the top, then the rest in report order
+        order.sort(Comparator.comparingInt((JsonNode f) -> rank.getOrDefault(f.path("verdict").asText(), 3))
+                .thenComparing((JsonNode f) -> -f.path("offBy").asDouble(-1)).thenComparingInt(f -> f.path("n").asInt()));
         for (JsonNode f : order) figure(f);
         if (order.isEmpty()) text(reg, 11, SLATE, M, y, "No figures were found in this report.");
     }

@@ -21,6 +21,12 @@ public interface Repos {
     interface Sessions extends JpaRepository<WebSession, String> { void deleteByExpiresAtBefore(Instant t); }
     interface Checks extends JpaRepository<CheckJob, UUID> {
         List<CheckJob> findTop50ByUserIdOrderByCreatedAtDesc(UUID userId);
+        /** search by report name or client (q is already lower-case with % and _ escaped), optionally one client only */
+        @Query("select c from CheckJob c where c.userId = :u and (:q = '' or lower(c.reportName) like concat('%', :q, '%') escape '\\' or lower(coalesce(c.client, '')) like concat('%', :q, '%') escape '\\') and (:cl = '' or c.client = :cl) order by c.createdAt desc")
+        List<CheckJob> search(@org.springframework.data.repository.query.Param("u") UUID u, @org.springframework.data.repository.query.Param("q") String q,
+                              @org.springframework.data.repository.query.Param("cl") String client, org.springframework.data.domain.Pageable page);
+        @Query("select c.client, count(c) from CheckJob c where c.userId = ?1 and c.client is not null group by c.client order by max(c.createdAt) desc")
+        List<Object[]> clientsOf(UUID userId);
         @Query("select count(c) from CheckJob c where c.userId = ?1 and c.createdAt >= ?2 and c.status <> com.tallyproof.web.model.CheckJob.Status.FAILED")
         long countUsedSince(UUID userId, Instant since);
         @Query("select count(c) from CheckJob c where c.userId = ?1 and (c.status = com.tallyproof.web.model.CheckJob.Status.QUEUED or c.status = com.tallyproof.web.model.CheckJob.Status.RUNNING)")

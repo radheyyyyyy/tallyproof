@@ -96,7 +96,7 @@ public class Checker {
         r.suggestion = Corrector.suggest(r.figure, r.computed, r.recipe);
     }
 
-    static boolean isChange(JsonNode recipe) {
+    public static boolean isChange(JsonNode recipe) {
         String op = recipe.path("op").asText();
         return op.equals("pct_change") || op.equals("pp_change") || op.equals("cagr") || op.equals("diff");
     }

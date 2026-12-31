@@ -91,3 +91,18 @@ handle first use, uploads, waiting, results and errors.
 9. **First visit.** No empty totals or list until the first check; just the upload box and the sample link.
 10. **Errors and waiting.** A failed check shows what happened, Upload again, and which files work. While a check runs it
     shows how many figures it has found so far. J and K move between figures.
+
+## Batch 3 (Dec 31)
+
+- **Clients and search:** a check can be filed under a client or project (80 characters, hidden characters dropped),
+  renamed in Settings, and a new version keeps it. The dashboard searches report and client names (any case; % and _
+  are plain characters) and filters by client. `GET /api/checks?q=&client=`, `GET /api/clients`, `POST /api/checks/{id}/client`.
+- **Many reports at once:** drop up to 5 reports with their sheets. The first upload carries the sheets; the others pass
+  `sameSheetsAs` and are checked against the same stored copy, each as its own report. Up to 5 checks may wait per person.
+- **WhatsApp:** each live proof link has a WhatsApp button (wa.me with a plain message) and, where the phone offers it, the
+  phone's own Share sheet; the public proof page has one too. Only the link and the counts go in the message.
+- **Next month's report:** "Next month's report" on each finished check opens the new-version form. Figures set by hand,
+  and numbers set aside, keep that setting in the new version when they sit in the same place in the sentence (numbers and
+  month names ignored), even though their values changed.
+- **Biggest mistakes first:** each wrong figure carries `offBy`, how far it is from the sheets in percent; the list, the
+  PDF and the first figure opened put the biggest first. The CSV and Excel files have an "Off by (%)" column.
